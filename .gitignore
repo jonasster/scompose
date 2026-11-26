@@ -20,3 +20,6 @@ playwright-report/
 tutorials/.data/
 tutorials/.cache/
 tutorials/out/
+
+# README image capture (docs/readme)
+docs/readme/.data/

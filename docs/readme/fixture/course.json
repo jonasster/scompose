@@ -1,0 +1,900 @@
+{
+  "media": {
+    "vr88zdz7cwle": "cover.svg",
+    "rjy3650cforo": "goggles.svg",
+    "gyzmzfdrypvs": "fume.svg"
+  },
+  "doc": {
+    "schemaVersion": 2,
+    "id": "rhhnjw44rx",
+    "title": "Lab safety basics",
+    "description": "The rules for working safely with chemicals, equipment and waste, so you and your colleagues go home unharmed.",
+    "author": "SCOmposer",
+    "language": "en",
+    "theme": {
+      "accent": "#2050d8",
+      "fonts": {
+        "heading": "bricolage",
+        "body": "instrument-sans",
+        "detail": "instrument-sans"
+      },
+      "shape": "round",
+      "coverImage": "media:vr88zdz7cwle",
+      "style": "poster"
+    },
+    "settings": {
+      "navigation": "free",
+      "completion": {
+        "mode": "both",
+        "lessonPercent": 100
+      },
+      "scormVersion": "1.2"
+    },
+    "outline": [
+      {
+        "id": "x000000000",
+        "kind": "section",
+        "title": "The basics"
+      },
+      {
+        "id": "x000000001",
+        "kind": "lesson",
+        "lessonType": "blocks",
+        "title": "Before you start",
+        "blocks": [
+          {
+            "id": "25dkie79kn",
+            "type": "glance",
+            "objective": "Explain the three most important lab rules and use them when you work.",
+            "duration": "10 min",
+            "risk": "medium",
+            "needs": "Safety goggles, lab coat, nitrile gloves",
+            "items": [
+              {
+                "id": "oh2jwzpbg8",
+                "label": "Before",
+                "value": "Lab induction"
+              }
+            ]
+          },
+          {
+            "id": "x000000002",
+            "type": "text",
+            "variant": "heading-paragraph",
+            "heading": "Why safety matters",
+            "html": "<p>Every year, lab accidents happen that a few simple habits would have prevented. This lesson covers the rules that protect you and the people around you.</p><p>It takes about <strong>10 minutes</strong>. Take your time, and try the knowledge check at the end.</p>"
+          },
+          {
+            "id": "yadzlsjqzj",
+            "type": "sidenote",
+            "kind": "term",
+            "title": "Safety data sheet",
+            "html": "<p>The supplier’s document with the hazards, handling and first aid for one chemical.</p>"
+          },
+          {
+            "id": "i7lqvxvxr2",
+            "type": "sidenote",
+            "kind": "reference",
+            "title": "",
+            "html": "<p>Health and Safety Executive (2024). <em>Working safely with solvents</em>.</p>"
+          },
+          {
+            "id": "x000000003",
+            "type": "statement",
+            "variant": "bar",
+            "html": "<p>Safety isn't a rule. It's a habit.</p>"
+          },
+          {
+            "id": "x000000004",
+            "type": "image",
+            "variant": "text-left",
+            "src": "media:rjy3650cforo",
+            "alt": "Illustration of personal protective equipment",
+            "decorative": false,
+            "caption": "",
+            "html": "<h3>Protective equipment</h3><p>Goggles, lab coat and gloves are your first line of defence. Always check that they fit and are undamaged.</p>"
+          },
+          {
+            "id": "x000000005",
+            "type": "list",
+            "variant": "numbered",
+            "items": [
+              {
+                "id": "x000000006",
+                "html": "Read the safety data sheet before you open a new chemical."
+              },
+              {
+                "id": "x000000007",
+                "html": "Work in the fume hood with volatile substances."
+              },
+              {
+                "id": "x000000008",
+                "html": "Label every container with its contents and the date."
+              }
+            ]
+          },
+          {
+            "id": "x000000009",
+            "type": "statement",
+            "variant": "note",
+            "html": "<p>If in doubt, ask the lab manager before you start. That is always the right call.</p>"
+          },
+          {
+            "id": "5qsf52fles",
+            "type": "message",
+            "channel": "email",
+            "prompt": "Find the red flags before you decide what to do.",
+            "senderName": "IT Helpdesk",
+            "senderAddress": "support@uni-mail-help.com",
+            "subject": "Your password expires in 2 hours",
+            "html": "<p>Your account will be locked today. Confirm your password now to keep access to email and Moodle.</p>",
+            "linkLabel": "Keep my password",
+            "linkUrl": "http://uni-mail-help.com/login",
+            "attachment": "Password_policy.pdf.exe",
+            "flags": [
+              {
+                "id": "34je90txfy",
+                "part": "sender",
+                "text": "The sender’s domain is not the university’s own."
+              },
+              {
+                "id": "5b59mi9d75",
+                "part": "subject",
+                "text": "A deadline in hours is a pressure tactic."
+              },
+              {
+                "id": "6mpxytmmsf",
+                "part": "link",
+                "text": "The button leads somewhere other than the university login."
+              },
+              {
+                "id": "ync8gwbmnw",
+                "part": "attachment",
+                "text": "A .pdf.exe file is a program pretending to be a document."
+              }
+            ]
+          },
+          {
+            "id": "4y42qygan9",
+            "type": "message",
+            "channel": "sms",
+            "prompt": "",
+            "senderName": "PostNord",
+            "senderAddress": "+45 91 23 45 67",
+            "subject": "",
+            "html": "<p>Your parcel could not be delivered. Pay the 12 kr. customs fee to book a new delivery:</p>",
+            "linkLabel": "postnord-dk.help/pay",
+            "linkUrl": "https://postnord-dk.help/pay",
+            "attachment": "",
+            "flags": [
+              {
+                "id": "2vfabv66ez",
+                "part": "sender",
+                "text": "A normal mobile number, not the company’s short code."
+              },
+              {
+                "id": "4l6zacapo1",
+                "part": "link",
+                "text": "The address only looks like the real one."
+              }
+            ]
+          },
+          {
+            "id": "x00000000a",
+            "type": "continue",
+            "mode": "button",
+            "label": ""
+          },
+          {
+            "id": "x00000000b",
+            "type": "divider",
+            "variant": "numbered",
+            "label": "Equipment"
+          },
+          {
+            "id": "x00000000c",
+            "type": "accordion",
+            "items": [
+              {
+                "id": "x00000000d",
+                "title": "The fume hood",
+                "html": "<p>Keep the sash as low as possible, and place equipment at least 15 cm inside the hood.</p>"
+              },
+              {
+                "id": "x00000000e",
+                "title": "Eyewash and emergency shower",
+                "html": "<p>Know where they are. Rinse for at least 15 minutes after a splash to the eyes.</p>"
+              },
+              {
+                "id": "x00000000f",
+                "title": "Fire extinguisher",
+                "html": "<p>Use CO₂ extinguishers on electrical fires, and powder on most other fires.</p>"
+              }
+            ]
+          },
+          {
+            "id": "x00000000g",
+            "type": "quote",
+            "variant": "centered",
+            "html": "<p>Most accidents aren't caused by dangerous substances. They're caused by being in a hurry.</p>",
+            "attribution": "Lab manager"
+          },
+          {
+            "id": "x00000000h",
+            "type": "image",
+            "variant": "full",
+            "src": "media:gyzmzfdrypvs",
+            "alt": "Illustration of a fume hood",
+            "decorative": false,
+            "caption": "A correctly set fume hood removes fumes effectively.",
+            "html": ""
+          },
+          {
+            "id": "x00000000i",
+            "type": "tabs",
+            "items": [
+              {
+                "id": "x00000000j",
+                "title": "Flammable",
+                "html": "<p>Store in a fire cabinet, away from heat sources.</p>"
+              },
+              {
+                "id": "x00000000k",
+                "title": "Corrosive",
+                "html": "<p>Store low, in a spill tray, with acids and bases kept apart.</p>"
+              },
+              {
+                "id": "x00000000l",
+                "title": "Toxic",
+                "html": "<p>Keep locked away. Always wear gloves and log what you use.</p>"
+              }
+            ]
+          },
+          {
+            "id": "x00000000m",
+            "type": "list",
+            "variant": "checkbox",
+            "items": [
+              {
+                "id": "x00000000n",
+                "html": "I know where the emergency shower is"
+              },
+              {
+                "id": "x00000000o",
+                "html": "I have read the safety data sheet"
+              },
+              {
+                "id": "x00000000p",
+                "html": "I am wearing my protective equipment"
+              }
+            ]
+          },
+          {
+            "id": "x00000000q",
+            "type": "knowledge-check",
+            "question": {
+              "id": "x00000000r",
+              "prompt": "<p>A chemical splashes into your eyes. What do you do first?</p>",
+              "feedbackCorrect": "Exactly. That is the safe way to handle it.",
+              "feedbackIncorrect": "Not quite. Have another look at the section on equipment.",
+              "kind": "single",
+              "choices": [
+                {
+                  "id": "x00000000s",
+                  "text": "Rinse at the eyewash for at least 15 minutes",
+                  "correct": true,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000000t",
+                  "text": "Wipe your eyes with a tissue",
+                  "correct": false,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000000u",
+                  "text": "Wait and see if it passes",
+                  "correct": false,
+                  "feedback": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "x00000000v",
+            "style": {
+              "background": "light",
+              "padding": "lg"
+            },
+            "type": "statement",
+            "variant": "large",
+            "html": "<p>Well done. You're ready for the lab.</p>"
+          }
+        ]
+      },
+      {
+        "id": "hfmzsbofnm",
+        "kind": "section",
+        "title": "Section"
+      },
+      {
+        "id": "x00000000w",
+        "kind": "lesson",
+        "lessonType": "blocks",
+        "title": "Waste and clean-up",
+        "blocks": [
+          {
+            "id": "x00000000x",
+            "type": "text",
+            "variant": "heading",
+            "heading": "Sort it right",
+            "html": ""
+          },
+          {
+            "id": "x00000000y",
+            "type": "text",
+            "variant": "paragraph",
+            "heading": "",
+            "html": "<p>Never pour chemical waste down the sink. Use the labelled containers and write the contents on the label.</p>"
+          },
+          {
+            "id": "x00000000z",
+            "style": {
+              "background": "accent",
+              "padding": "lg"
+            },
+            "type": "statement",
+            "variant": "bar",
+            "html": "<p>One wrongly sorted item can stop the whole collection.</p>"
+          },
+          {
+            "id": "x000000010",
+            "type": "list",
+            "variant": "bulleted",
+            "items": [
+              {
+                "id": "x000000011",
+                "html": "Organic solvents in the red can"
+              },
+              {
+                "id": "x000000012",
+                "html": "Halogenated substances kept separate"
+              },
+              {
+                "id": "x000000013",
+                "html": "Sharps in the sharps container"
+              }
+            ]
+          },
+          {
+            "id": "x000000014",
+            "type": "audio",
+            "src": "",
+            "caption": "Listen: how to label waste correctly",
+            "transcript": "<p>Always write the contents, the date and your initials.</p>"
+          },
+          {
+            "id": "x000000015",
+            "style": {
+              "background": "dark",
+              "padding": "lg"
+            },
+            "type": "quote",
+            "variant": "large",
+            "html": "<p>Clean up as if the next person were you.</p>",
+            "attribution": "Unknown"
+          }
+        ]
+      },
+      {
+        "id": "51z2fuwwtq",
+        "kind": "lesson",
+        "lessonType": "blocks",
+        "title": "A spill at the fume hood",
+        "blocks": [
+          {
+            "id": "eul0oxz0k6",
+            "type": "text",
+            "variant": "paragraph",
+            "heading": "",
+            "html": "<p>Each choice leads somewhere different. You can start over as often as you like.</p>"
+          },
+          {
+            "id": "nx6q9v848g",
+            "type": "scenario",
+            "title": "A spill at the fume hood",
+            "characters": [
+              {
+                "id": "g3by1gg45x",
+                "name": "Maria, lab manager",
+                "image": ""
+              }
+            ],
+            "startSceneId": "6cs2qmmge6",
+            "scenes": [
+              {
+                "id": "6cs2qmmge6",
+                "kind": "scene",
+                "title": "The spill",
+                "background": "",
+                "characterId": "g3by1gg45x",
+                "html": "<p>A beaker of acetone tips over inside the fume hood, and some of it runs onto the bench. What do you do first?</p>",
+                "choices": [
+                  {
+                    "id": "rpjnyqages",
+                    "text": "Warn the people nearby and keep the sash down",
+                    "feedback": "Good. The people nearby need to know first.",
+                    "next": "u4om6qwyfl",
+                    "points": 2
+                  },
+                  {
+                    "id": "83j002m6ow",
+                    "text": "Wipe it up quickly with paper towels",
+                    "feedback": "Acetone fumes are flammable. Speed is not the priority yet.",
+                    "next": "80doopc24q",
+                    "points": 0
+                  }
+                ],
+                "outcome": "neutral",
+                "pos": {
+                  "x": 0,
+                  "y": 140
+                }
+              },
+              {
+                "id": "u4om6qwyfl",
+                "kind": "scene",
+                "title": "Contain it",
+                "background": "",
+                "characterId": "g3by1gg45x",
+                "html": "<p>Everyone has stepped back. The spill is small, but it is spreading towards a hot plate.</p>",
+                "choices": [
+                  {
+                    "id": "z7x6k94mha",
+                    "text": "Switch off the hot plate and use the spill kit",
+                    "feedback": "",
+                    "next": "0u2gqhimnm",
+                    "points": 2
+                  },
+                  {
+                    "id": "dc9hxrtl47",
+                    "text": "Open the window to air the room",
+                    "feedback": "",
+                    "next": "zdwmgk9lu6",
+                    "points": 1
+                  }
+                ],
+                "outcome": "neutral",
+                "pos": {
+                  "x": 440,
+                  "y": 0
+                }
+              },
+              {
+                "id": "80doopc24q",
+                "kind": "scene",
+                "title": "Fumes",
+                "background": "",
+                "characterId": "g3by1gg45x",
+                "html": "<p>The paper towels are soaked and the smell is strong. A colleague asks what happened.</p>",
+                "choices": [
+                  {
+                    "id": "6sq0fmvaiq",
+                    "text": "Stop, warn everyone and fetch the spill kit",
+                    "feedback": "",
+                    "next": "zdwmgk9lu6",
+                    "points": 1
+                  },
+                  {
+                    "id": "65972i1l4z",
+                    "text": "Put the towels in the bin and carry on",
+                    "feedback": "",
+                    "next": "lsq7jds1kw",
+                    "points": 0
+                  }
+                ],
+                "outcome": "neutral",
+                "pos": {
+                  "x": 440,
+                  "y": 300
+                }
+              },
+              {
+                "id": "0u2gqhimnm",
+                "kind": "ending",
+                "title": "Handled safely",
+                "background": "",
+                "characterId": null,
+                "html": "<p>The spill is contained, nobody was exposed, and the hot plate is off. Report the incident to the lab manager.</p>",
+                "choices": [],
+                "outcome": "success",
+                "pos": {
+                  "x": 880,
+                  "y": -40
+                }
+              },
+              {
+                "id": "zdwmgk9lu6",
+                "kind": "ending",
+                "title": "Safe, but slow",
+                "background": "",
+                "characterId": null,
+                "html": "<p>Nobody was hurt, but the fumes spread further than they had to. Next time, contain the spill first.</p>",
+                "choices": [],
+                "outcome": "neutral",
+                "pos": {
+                  "x": 880,
+                  "y": 170
+                }
+              },
+              {
+                "id": "lsq7jds1kw",
+                "kind": "ending",
+                "title": "Fire risk",
+                "background": "",
+                "characterId": null,
+                "html": "<p>Acetone-soaked paper in an open bin is a fire risk. Use the spill kit and the sealed waste container.</p>",
+                "choices": [],
+                "outcome": "failure",
+                "pos": {
+                  "x": 880,
+                  "y": 380
+                }
+              }
+            ],
+            "requireSuccess": false,
+            "showScore": true
+          }
+        ]
+      },
+      {
+        "id": "c000000000",
+        "kind": "lesson",
+        "lessonType": "blocks",
+        "title": "Three kinds of risk",
+        "blocks": [
+          {
+            "id": "c000000001",
+            "type": "text",
+            "variant": "heading-paragraph",
+            "heading": "Three kinds of risk",
+            "html": "<p>Each kind of risk calls for different precautions.</p>"
+          },
+          {
+            "id": "c000000002",
+            "type": "columns",
+            "layout": "33-33-33",
+            "align": "stretch",
+            "width": "wide",
+            "columns": [
+              {
+                "id": "c000000004",
+                "blocks": [
+                  {
+                    "id": "c000000003",
+                    "type": "statement",
+                    "variant": "note",
+                    "html": "<p><strong>Chemical.</strong> Corrosive, toxic and flammable substances.</p>"
+                  }
+                ]
+              },
+              {
+                "id": "c000000006",
+                "blocks": [
+                  {
+                    "id": "c000000005",
+                    "type": "statement",
+                    "variant": "note",
+                    "html": "<p><strong>Biological.</strong> Bacteria, viruses and cell samples.</p>"
+                  }
+                ]
+              },
+              {
+                "id": "c000000008",
+                "blocks": [
+                  {
+                    "id": "c000000007",
+                    "type": "statement",
+                    "variant": "note",
+                    "html": "<p><strong>Physical.</strong> Heat, pressure, radiation and sharp objects.</p>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c000000009",
+            "type": "columns",
+            "layout": "25-50-25",
+            "align": "center",
+            "width": "wide",
+            "columns": [
+              {
+                "id": "c00000000b",
+                "blocks": [
+                  {
+                    "id": "c00000000a",
+                    "type": "image",
+                    "variant": "centered",
+                    "src": "media:rjy3650cforo",
+                    "alt": "Protective equipment",
+                    "decorative": false,
+                    "caption": "",
+                    "html": ""
+                  }
+                ]
+              },
+              {
+                "id": "c00000000h",
+                "blocks": [
+                  {
+                    "id": "c00000000c",
+                    "type": "text",
+                    "variant": "subheading",
+                    "heading": "Protective equipment",
+                    "html": ""
+                  },
+                  {
+                    "id": "c00000000d",
+                    "type": "text",
+                    "variant": "paragraph",
+                    "heading": "",
+                    "html": "<p>Goggles, lab coat and gloves are your first line of defence. Always check that they fit and are undamaged.</p>"
+                  },
+                  {
+                    "id": "c00000000e",
+                    "type": "list",
+                    "variant": "bulleted",
+                    "items": [
+                      {
+                        "id": "c00000000f",
+                        "html": "Goggles protect against splashes"
+                      },
+                      {
+                        "id": "c00000000g",
+                        "html": "Button your lab coat all the way"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "iczar3ru5o",
+                "blocks": [
+                  {
+                    "id": "nbohy3x4cm",
+                    "type": "quote",
+                    "variant": "centered",
+                    "html": "<p>Plan before you pour.</p>",
+                    "attribution": "Name"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c00000000i",
+            "style": {
+              "background": "light",
+              "padding": "lg"
+            },
+            "type": "columns",
+            "layout": "50-25-25",
+            "align": "stretch",
+            "width": "wide",
+            "columns": [
+              {
+                "id": "c00000000l",
+                "blocks": [
+                  {
+                    "id": "c00000000j",
+                    "type": "text",
+                    "variant": "subheading",
+                    "heading": "Before the experiment",
+                    "html": ""
+                  },
+                  {
+                    "id": "c00000000k",
+                    "type": "text",
+                    "variant": "paragraph",
+                    "heading": "",
+                    "html": "<p>Read the safety data sheet, check your equipment, and make sure the emergency equipment is within reach.</p>"
+                  }
+                ]
+              },
+              {
+                "id": "c00000000n",
+                "blocks": [
+                  {
+                    "id": "c00000000m",
+                    "style": {
+                      "background": "accent",
+                      "padding": "md"
+                    },
+                    "type": "quote",
+                    "variant": "centered",
+                    "html": "<p>Plan before you pour.</p>",
+                    "attribution": "Rule of thumb"
+                  }
+                ]
+              },
+              {
+                "id": "c00000000q",
+                "blocks": [
+                  {
+                    "id": "c00000000o",
+                    "type": "divider",
+                    "variant": "numbered",
+                    "label": "Ready"
+                  },
+                  {
+                    "id": "c00000000p",
+                    "type": "text",
+                    "variant": "paragraph",
+                    "heading": "",
+                    "html": "<p>Three steps, and you're ready to begin.</p>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c00000000r",
+            "type": "columns",
+            "layout": "50-50",
+            "align": "start",
+            "width": "wide",
+            "columns": [
+              {
+                "id": "c00000000w",
+                "blocks": [
+                  {
+                    "id": "c00000000s",
+                    "type": "knowledge-check",
+                    "question": {
+                      "id": "c00000000t",
+                      "prompt": "<p>Change your gloves if they get splashed.</p>",
+                      "feedbackCorrect": "Yes.",
+                      "feedbackIncorrect": "Yes, always.",
+                      "kind": "truefalse",
+                      "choices": [
+                        {
+                          "id": "c00000000u",
+                          "text": "True",
+                          "correct": true,
+                          "feedback": ""
+                        },
+                        {
+                          "id": "c00000000v",
+                          "text": "False",
+                          "correct": false,
+                          "feedback": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "c000000010",
+                "blocks": [
+                  {
+                    "id": "c00000000x",
+                    "type": "accordion",
+                    "items": [
+                      {
+                        "id": "c00000000y",
+                        "title": "When do I change them?",
+                        "html": "<p>After a splash, if they tear, or after 30 minutes.</p>"
+                      },
+                      {
+                        "id": "c00000000z",
+                        "title": "Where do they go?",
+                        "html": "<p>In the yellow waste bin.</p>"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "x000000016",
+        "kind": "section",
+        "title": "Wrapping up"
+      },
+      {
+        "id": "x000000017",
+        "kind": "lesson",
+        "lessonType": "quiz",
+        "title": "Final quiz",
+        "quiz": {
+          "questions": [
+            {
+              "id": "x000000018",
+              "prompt": "<p>Where do you work with volatile substances?</p>",
+              "feedbackCorrect": "Exactly. That is the safe way to handle it.",
+              "feedbackIncorrect": "Not quite. Have another look at the section on equipment.",
+              "kind": "single",
+              "choices": [
+                {
+                  "id": "x000000019",
+                  "text": "In the fume hood",
+                  "correct": true,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000001a",
+                  "text": "By an open window",
+                  "correct": false,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000001b",
+                  "text": "At the bench, wearing gloves",
+                  "correct": false,
+                  "feedback": ""
+                }
+              ]
+            },
+            {
+              "id": "x00000001c",
+              "prompt": "<p>Which protective equipment is always required?</p>",
+              "feedbackCorrect": "Exactly. That is the safe way to handle it.",
+              "feedbackIncorrect": "Not quite. Have another look at the section on equipment.",
+              "kind": "multiple",
+              "choices": [
+                {
+                  "id": "x00000001d",
+                  "text": "Safety goggles",
+                  "correct": true,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000001e",
+                  "text": "Lab coat",
+                  "correct": true,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000001f",
+                  "text": "Ear protection",
+                  "correct": false,
+                  "feedback": ""
+                }
+              ]
+            },
+            {
+              "id": "x00000001g",
+              "prompt": "<p>Chemical waste may be poured down the sink if it is diluted.</p>",
+              "feedbackCorrect": "Exactly. That is the safe way to handle it.",
+              "feedbackIncorrect": "Not quite. Have another look at the section on equipment.",
+              "kind": "truefalse",
+              "choices": [
+                {
+                  "id": "x00000001h",
+                  "text": "True",
+                  "correct": false,
+                  "feedback": ""
+                },
+                {
+                  "id": "x00000001i",
+                  "text": "False",
+                  "correct": true,
+                  "feedback": ""
+                }
+              ]
+            }
+          ],
+          "passPercent": 60,
+          "attempts": 0,
+          "shuffle": false,
+          "revealAnswers": true,
+          "drawCount": 0
+        }
+      }
+    ]
+  }
+}

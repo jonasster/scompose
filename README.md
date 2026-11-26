@@ -1,14 +1,74 @@
-# SCOmposer
+<p align="center">
+  <img src="docs/images/banner.png" alt="SCOmposer. Blocks in. SCORM out. Self-hosted authoring for interactive e-learning." width="100%">
+</p>
 
-An authoring tool for interactive online courses. Authors build lessons from ready-made blocks, preview them on any screen, and download a **SCORM 1.2** or **SCORM 2004 (4th edition)** package that runs in Moodle or any other LMS.
+<p align="center">
+  <a href="https://github.com/jonasster/scomposer/actions/workflows/ci.yml"><img src="https://github.com/jonasster/scomposer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff5a36" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/SCORM-1.2%20%7C%202004-2b4bff" alt="SCORM 1.2 and 2004">
+  <img src="https://img.shields.io/badge/tested%20in-Moodle-3ddbb0" alt="Tested in Moodle">
+  <img src="https://img.shields.io/badge/self--hosted-Docker%20%7C%20Node%20%7C%20Workers-ffc93c" alt="Self-hosted with Docker, Node or Cloudflare Workers">
+</p>
 
-SCOmposer was built at Aalborg University for its course teams, where teaching runs in Moodle, and is shared under the [MIT license](LICENSE) so others can run their own. It is **self-hosted**: you install it on a server you control, and courses, media and accounts stay with you.
+<p align="center">
+  <a href="#quick-start-docker">Quick start</a> ·
+  <a href="#course-styles">Course styles</a> ·
+  <a href="docs/SELF-HOSTING.md">Self-hosting</a> ·
+  <a href="brands/README.md">Your brand</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-- 30 block types, with more than 50 variants in the insert menu: text and layout, media (upload or YouTube, Vimeo, Panopto, Kaltura), interactive blocks (accordion, tabs, flashcards, labeled graphic, process, timeline, interactive video, branching scenarios) and eight question types, as knowledge checks or graded quizzes with question banks.
-- Preview on desktop, tablet and phone. What authors see in the editor is what learners get.
-- Review links for subject experts (comments without an account), an accessibility check, version history, edit locks, a shared block library.
-- Course styles, an organisation brand with an optional admin lock, and Danish and English in the editor and in courses.
-- Tracking: completion, score and pass/fail, resume, and each graded answer, through the standard SCORM API.
+SCOmposer is an authoring tool for interactive online courses. Authors build lessons from ready-made blocks, preview them on any screen, and download a **SCORM 1.2** or **SCORM 2004 (4th edition)** package that runs in Moodle or any other LMS.
+
+It was built at Aalborg University for its course teams, where teaching runs in Moodle, and is shared under the [MIT license](LICENSE) so others can run their own. It is **self-hosted**: you install it on a server you control, and courses, media and accounts stay with you.
+
+<p align="center">
+  <img src="docs/images/editor.jpg" alt="The editor: the course outline on the left, a lesson in the middle with one block selected, and that block's settings on the right." width="100%">
+  <br><sub>The editor: outline, lesson and block settings. The canvas uses the same player learners get.</sub>
+</p>
+
+## What you get
+
+<table>
+  <tr>
+    <td width="62%" valign="top">
+
+**Lessons from blocks.** 30 block types with more than 50 variants: text and layout, media (upload, or YouTube, Vimeo, Panopto and Kaltura), accordion, tabs, flashcards, labeled graphic, process, timeline, interactive video, branching scenarios, and eight question types as knowledge checks or graded quizzes with question banks.
+
+**Made for course teams.** Preview on desktop, tablet and phone. Send review links to subject experts, who comment without an account. An accessibility check, version history, edit locks and a shared block library.
+
+**Your look.** Five course styles, your organisation's colours from a [brand file](brands/README.md), and an admin lock that keeps courses on brand. Danish and English in the editor and in courses.
+
+**Tracking that works in the LMS.** Completion (lessons, quizzes or both), score and pass/fail, resume where the learner left off, and each graded answer, through the standard SCORM API.
+
+**Runs anywhere.** Docker, plain Node.js with SQLite, or Cloudflare Workers with D1 and R2.
+
+</td>
+    <td width="38%" align="center" valign="top">
+      <img src="docs/images/phone.jpg" alt="A branching scenario lesson on a phone, in the Poster style." width="260">
+      <br><sub>A branching scenario on a phone</sub>
+    </td>
+  </tr>
+</table>
+
+## Course styles
+
+Each course has a style (Course settings → Design) that sets typography, palette, layout and motion together. Authors can switch at any time and the content stays the same. Here is the same lesson in all five:
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/style-campus.jpg" alt="The same lesson in the Campus style."><br><b>Campus</b><br><sub>Your organisation's look: brand colours and a font pair. The only style allowed under the brand lock.<br><i>Barlow, Geist or Inter pairs</i></sub></td>
+    <td width="33%" valign="top"><img src="docs/images/style-folio.jpg" alt="The same lesson in the Folio style."><br><b>Folio</b><br><sub>Reading-heavy courses: numbered sections and figures, notes in the margin.<br><i>Newsreader + Public Sans</i></sub></td>
+    <td width="33%" valign="top"><img src="docs/images/style-field.jpg" alt="The same lesson in the Field guide style."><br><b>Field guide</b><br><sub>Procedures and safety: numbered step cards, caution signs in ISO 7010 colours.<br><i>Archivo + Atkinson Hyperlegible Next</i></sub></td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/images/style-signal.jpg" alt="The same lesson in the Signal style."><br><b>Signal</b><br><sub>IT security awareness: dark by default (with a light version), coaching feedback on decisions.<br><i>IBM Plex Sans + IBM Plex Mono</i></sub></td>
+    <td width="33%" valign="top"><img src="docs/images/style-poster.jpg" alt="The same lesson in the Poster style."><br><b>Poster</b><br><sub>Campaigns and onboarding: bold colour bands, statements as posters, answers as tiles.<br><i>Bricolage Grotesque + Instrument Sans</i></sub></td>
+    <td width="33%" valign="top"><img src="apps/editor/public/landing/scenario.webp" alt="The scenario editor: a map of scenes connected by choices, leading to three endings."><br><b>Branching scenarios</b><br><sub>Drawn as a map of scenes, choices and endings. Each choice can give points and feedback.</sub></td>
+  </tr>
+</table>
+
+The registry is `packages/schema/src/styles.ts` and the CSS is in `packages/player/src/styles/`. Every accent colour of a style reaches 4.5:1 contrast on that style's page (a unit test checks them).
 
 ## Quick start (Docker)
 
@@ -37,6 +97,7 @@ Open http://localhost:5173. If `ADMIN_PASSWORD` is empty, a random password is p
 pnpm test         # unit and API tests
 pnpm typecheck
 pnpm e2e          # end-to-end tests in a browser (see e2e/README.md)
+pnpm readme:images  # recaptures the README banner and screenshots into docs/images
 ```
 
 ## Make it yours
@@ -70,20 +131,6 @@ A course is **one versioned JSON document** (`packages/schema`). The same React 
 - **Answers:** each graded question in `cmi.interactions.n`.
 
 Testing in Moodle: [docs/MOODLE-TEST.md](docs/MOODLE-TEST.md) has a checklist and the activity settings that work.
-
-## Course styles
-
-Each course has a style (Course settings → Design) that sets typography, palette, layout and motion together. Authors can switch at any time; the content stays the same.
-
-| Style | For | Typefaces |
-| --- | --- | --- |
-| **Campus** | Your organisation's look: brand colours and a font pair. The only style allowed under the brand lock | Barlow, Geist, Inter pairs |
-| **Folio** | Reading-heavy courses: numbered sections and figures, notes in the margin | Newsreader + Public Sans |
-| **Field guide** | Procedures and safety: numbered step cards, caution signs (ISO 7010 colours) | Archivo + Atkinson Hyperlegible Next |
-| **Signal** | IT security awareness: dark by default, coaching feedback on decisions | IBM Plex Sans + IBM Plex Mono |
-| **Poster** | Campaigns and onboarding: bold colour bands, answers as tiles | Bricolage Grotesque + Instrument Sans |
-
-The registry is `packages/schema/src/styles.ts` and the CSS is in `packages/player/src/styles/`. Every accent colour of a style reaches 4.5:1 contrast on that style's page (a unit test checks them).
 
 ## Contributing
 
