@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Field guide: practical procedures and safety. Wide headings, solid borders, big numbered
+   steps, callouts in the ISO 7010 sign colours, and a hazard stripe as the one ornament.
+   ========================================================================== */
+.sb-player[data-sb-style="field"] {
+  --sb-ink: #22262a;
+  --sb-muted: #4c535a;
+  --sb-faint: #727980;
+  --sb-bg: #f3f4f1;
+  --sb-card: #ffffff;
+  --sb-surface: #e8eae5;
+  --sb-tint: color-mix(in srgb, var(--sb-accent) 7%, #ffffff);
+  --sb-tint-strong: color-mix(in srgb, var(--sb-accent) 14%, #ffffff);
+  --sb-line: #c9cdc6;
+  --sb-line-strong: #22262a;
+  --sb-caution: #ffd400;
+  --sb-mandatory: #1d4fd8;
+  --sb-safe: #0a7a4b;
+  --sb-correct: #0a7a4b;
+  --sb-correct-bg: #e3f3ea;
+  --sb-shadow-sm: none;
+  --sb-shadow: none;
+  --sb-shadow-lg: none;
+  --sb-hazard: repeating-linear-gradient(-45deg, var(--sb-caution) 0 10px, var(--sb-ink) 10px 20px);
+
+  & h1, & h2, & h3, & h4 { font-stretch: 112%; line-height: 1.05; }
+  & .sb-eyebrow { font-weight: 700; letter-spacing: 0.08em; font-stretch: 100%; }
+
+  /* ---- Cover: a manual on graph paper ---- */
+  & .sb-cover-hero:not(.has-image) { background: var(--sb-bg); color: var(--sb-ink); }
+  & .sb-cover-hero:not(.has-image) .sb-cover-glow { display: none; }
+  & .sb-cover-hero::after {
+    background-image: linear-gradient(rgba(34, 38, 42, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 38, 42, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px; mask-image: none;
+  }
+  & .sb-cover-hero.has-image::after { display: none; }
+  & .sb-cover-hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--sb-hazard); z-index: 0; }
+  & .sb-cover-title { font-stretch: 118%; font-weight: 850; letter-spacing: -0.015em; }
+  & .sb-cover-hero:not(.has-image) .sb-cover-eyebrow { opacity: 1; }
+  & .sb-cover-hero:not(.has-image) .sb-btn-light { background: var(--sb-ink); color: #fff; border-color: var(--sb-ink); box-shadow: none; }
+  & .sb-cover-hero:not(.has-image) .sb-pring-track { stroke: var(--sb-line); }
+  & .sb-cover-hero:not(.has-image) .sb-pring-value { stroke: var(--sb-ink); }
+  & .sb-cover-outline .sb-outline-lesson { border: 2px solid var(--sb-ink); box-shadow: none; }
+  & .sb-cover-outline .sb-outline-lesson:hover:not(:disabled) { box-shadow: 0 4px 0 var(--sb-ink); }
+  & .sb-outline-status { border-radius: 4px; font-family: var(--sb-font-heading); }
+  & .sb-outline-lesson.is-done .sb-outline-status { background: var(--sb-safe); border-color: var(--sb-safe); color: #fff; }
+
+  /* ---- Lesson header: a label tab and a hazard stripe ---- */
+  & .sb-lesson-header .sb-eyebrow { display: inline-block; background: var(--sb-ink); color: #fff; padding: 5px 10px; border-radius: 3px; }
+  & .sb-lesson-title { font-weight: 850; }
+  & .sb-lesson-header::after { width: 132px; height: 12px; border-radius: 2px; background: var(--sb-hazard); }
+
+  /* ---- Steps: numbered lists become procedure cards ---- */
+  & .sb-list-numbered { gap: 10px; }
+  & .sb-list-numbered li { padding: 14px 16px 14px 74px; min-height: 60px; background: var(--sb-card); border: 2px solid var(--sb-ink); border-radius: 6px; }
+  & .sb-list-numbered li::before {
+    left: 10px; top: 10px; width: 44px; height: 40px; border-radius: 4px; border: 0;
+    background: var(--sb-ink); color: #fff; font-family: var(--sb-font-heading); font-size: 1.35rem; font-weight: 900; font-stretch: 100%;
+  }
+  & .sb-list-bulleted li::before { border-radius: 1px; transform: none; box-shadow: none; background: var(--sb-ink); width: 8px; height: 8px; }
+  & .sb-list-checkbox label { border: 2px solid var(--sb-ink); border-radius: 6px; }
+  & .sb-check { border-radius: 3px; border-color: var(--sb-ink); }
+  & .is-checked .sb-check { background: var(--sb-safe); border-color: var(--sb-safe); }
+  & .is-checked label { background: var(--sb-correct-bg); border-color: var(--sb-safe); }
+
+  /* ---- Callouts as safety signs ---- */
+  /* Note = caution (yellow triangle). */
+  & .sb-statement-note { background: var(--sb-caution); border: 2px solid var(--sb-ink); border-radius: 6px; color: var(--sb-ink); font-weight: 600; align-items: center; }
+  & .sb-note-icon { width: 42px; height: 38px; border-radius: 0; background: var(--sb-ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); position: relative; }
+  & .sb-note-icon svg { display: none; }
+  & .sb-note-icon::after { content: "!"; position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; color: var(--sb-caution); font-family: var(--sb-font-heading); font-weight: 900; font-size: 1.25rem; line-height: 1; }
+  /* Bar = mandatory (blue panel). */
+  & .sb-statement-bar { background: var(--sb-mandatory); color: #fff; border-radius: 6px; padding: 18px 22px 18px 70px; font-weight: 700; font-stretch: 100%; }
+  & .sb-statement-bar::before { left: 18px; top: 50%; bottom: auto; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: #fff; }
+  & .sb-statement-bar::after { content: "i"; position: absolute; left: 18px; top: 50%; width: 34px; margin-top: -0.6em; text-align: center; color: var(--sb-mandatory); font-family: var(--sb-font-heading); font-weight: 900; font-size: 1.25rem; line-height: 1.2; }
+  /* Bordered = a framed rule. */
+  & .sb-statement-bordered { border: 3px solid var(--sb-ink); border-radius: 6px; padding: 28px 24px; font-stretch: 100%; font-weight: 700; }
+  & .sb-statement-bordered::before, & .sb-statement-bordered::after { display: none; }
+  & .sb-statement-large { background: none; color: var(--sb-ink); font-weight: 850; }
+  & .sb-quote-line { background: var(--sb-caution); height: 4px; }
+
+  /* ---- Media and cards: solid borders, no soft shadows ---- */
+  & .sb-img-frame, & .sb-video-frame, & .sb-embed { border: 2px solid var(--sb-ink); }
+  & .sb-image-full .sb-img-frame { border-width: 2px 0; }
+  & .sb-acc-item, & .sb-tl-card, & .sb-process, & .sb-scn, & .sb-quiz-card, & .sb-audio-card, & .sb-table-scroll, & .sb-cell-card { border: 2px solid var(--sb-ink); }
+  & .sb-acc-item.is-open { box-shadow: 0 4px 0 var(--sb-ink); }
+  & .sb-acc-icon, & .sb-acc-icon.is-open { border-radius: 4px; }
+  & .sb-process-track { height: 8px; background: var(--sb-surface); }
+  & .sb-process-track span { background: var(--sb-hazard); }
+  & .sb-tl-dot { border-radius: 3px; border-color: var(--sb-ink); }
+  & .sb-timeline::before { background: var(--sb-ink); }
+  & .sb-table-scroll th { background: var(--sb-ink); color: #fff; }
+
+  /* ---- Questions ---- */
+  & .sb-kc { border: 2px solid var(--sb-ink); box-shadow: none; padding: 30px; }
+  & .sb-kc::before { height: 8px; background: var(--sb-hazard); }
+  & .sb-kc.was-correct::before { background: var(--sb-safe); }
+  & .sb-choice { border: 2px solid var(--sb-line); }
+  & .sb-choice:hover:not(:has(.sb-choice-input:disabled)) { border-color: var(--sb-ink); box-shadow: 0 3px 0 var(--sb-ink); }
+  & .sb-choice-key, & .sb-choice:not(.is-multi) .sb-choice-key { border-radius: 4px; font-family: var(--sb-font-heading); }
+  & .sb-choice.is-picked { border-color: var(--sb-ink); }
+  & .sb-choice.is-picked .sb-choice-key { background: var(--sb-ink); border-color: var(--sb-ink); color: #fff; }
+  & .sb-feedback { border: 2px solid currentColor; }
+
+  /* ---- Buttons: solid and square ---- */
+  & .sb-btn { border-width: 2px; box-shadow: none; font-weight: 700; }
+  & .sb-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 3px 0 var(--sb-ink); }
+  & .sb-next-card { background: var(--sb-ink); color: #fff; border-radius: 6px; box-shadow: none; }
+  & .sb-next-card::before { background: none; border-top: 8px solid transparent; border-image: var(--sb-hazard) 8; }
+  & .sb-next-arrow { background: var(--sb-caution); color: var(--sb-ink); border-radius: 4px; }
+  & .sb-lesson-done, & .sb-finish { border: 2px solid var(--sb-safe); }
+  & .sb-reading span { background: var(--sb-hazard); }
+}
+
+/* ---- New blocks in Field guide ---- */
+/* Lesson at a glance: a bento panel. The objective gets the biggest cell; risk uses the sign colours. */
+.sb-player[data-sb-style="field"] {
+  & .sb-glance-cell { border: 2px solid var(--sb-ink); border-radius: 6px; }
+  & .sb-glance-goal { background: var(--sb-card); }
+  & .sb-glance-label { color: var(--sb-ink); font-family: var(--sb-font-heading); font-stretch: 100%; }
+  & .sb-glance-objective { font-stretch: 100%; font-weight: 700; }
+  & .sb-glance-cell.is-time .sb-glance-value { font-size: 1.9rem; font-weight: 900; font-stretch: 100%; }
+  & .sb-glance-cell.is-risk { border-left-width: 2px; }
+  & .is-risk-low { background: var(--sb-safe); border-color: var(--sb-ink); }
+  & .is-risk-medium { background: var(--sb-caution); border-color: var(--sb-ink); }
+  & .is-risk-high { background: #d7263d; border-color: var(--sb-ink); }
+  & .is-risk-low .sb-glance-label, & .is-risk-low .sb-glance-value,
+  & .is-risk-high .sb-glance-label, & .is-risk-high .sb-glance-value { color: #fff; }
+  & .is-risk-medium .sb-glance-value { color: var(--sb-ink); }
+  & .sb-glance-cell.is-risk .sb-glance-value { font-family: var(--sb-font-heading); font-size: 1.4rem; font-weight: 900; font-stretch: 100%; }
+  /* Margin note: a label tag on a card. */
+  & .sb-sidenote { border: 2px solid var(--sb-ink); border-radius: 6px; padding: 12px 14px; background: var(--sb-card); color: var(--sb-ink); }
+  & .sb-sidenote-label { display: inline-block; background: var(--sb-ink); color: #fff; padding: 2px 8px; border-radius: 3px; }
+  & .sb-sidenote-term .sb-sidenote-label { background: transparent; color: var(--sb-ink); padding: 0; font-stretch: 100%; }
+  & .sb-msg-email .sb-msg-frame, & .sb-msg-sms .sb-msg-frame { border: 2px solid var(--sb-ink); box-shadow: none; }
+}

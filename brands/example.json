@@ -1,0 +1,46 @@
+{
+  "name": "Example University",
+  "defaultAccent": "#1d3c78",
+  "colors": [
+    {
+      "hex": "#1d3c78",
+      "group": "primary",
+      "name": {
+        "da": "Universitetsblå",
+        "en": "University blue"
+      }
+    },
+    {
+      "hex": "#4b5563",
+      "group": "primary",
+      "name": {
+        "da": "Grå",
+        "en": "Grey"
+      }
+    },
+    {
+      "hex": "#0f766e",
+      "group": "secondary",
+      "name": {
+        "da": "Petrol",
+        "en": "Teal"
+      }
+    },
+    {
+      "hex": "#b45309",
+      "group": "secondary",
+      "name": {
+        "da": "Brændt orange",
+        "en": "Burnt orange"
+      }
+    },
+    {
+      "hex": "#f59e0b",
+      "group": "secondary",
+      "name": {
+        "da": "Rav",
+        "en": "Amber"
+      }
+    }
+  ]
+}

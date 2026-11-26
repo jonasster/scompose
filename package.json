@@ -1,0 +1,26 @@
+{
+  "name": "scomposer",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.17.0",
+  "scripts": {
+    "dev": "pnpm build:player && pnpm --parallel --filter @scomposer/server --filter @scomposer/editor dev",
+    "build:player": "pnpm --filter @scomposer/player build",
+    "build": "pnpm build:player && pnpm --filter @scomposer/editor build",
+    "start": "pnpm --filter @scomposer/server start",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "build:cf": "pnpm build && pnpm --filter @scomposer/server exec tsx scripts/prepare-assets.ts",
+    "dev:cf": "pnpm build:cf && pnpm --filter @scomposer/server exec wrangler dev",
+    "deploy:cf": "pnpm build:cf && pnpm --filter @scomposer/server exec wrangler deploy",
+    "e2e": "pnpm build && playwright test"
+  },
+  "devDependencies": {
+    "@scomposer/schema": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.10.2",
+    "jszip": "^3.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

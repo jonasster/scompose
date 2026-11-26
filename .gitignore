@@ -1,0 +1,22 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+coverage/
+.dev.vars
+.wrangler/
+.prod.secrets.json
+.env.live
+data-live/
+.cloudflared/
+
+# Playwright end-to-end tests
+e2e/.data/
+test-results/
+playwright-report/
+
+# Tutorial videos (rendered output, voice cache, demo data)
+tutorials/.data/
+tutorials/.cache/
+tutorials/out/

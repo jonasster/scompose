@@ -1,0 +1,28 @@
+# SCOmposer with Docker (see docs/SELF-HOSTING.md):
+#   cp .env.example .env    # then edit it
+#   docker compose up -d --build
+name: scomposer
+
+services:
+  app:
+    build: .
+    image: scomposer:latest
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3311"
+      DATA_DIR: ./data-live
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SOURCE_URL: ${SOURCE_URL:-}
+      BRAND_FILE: ${BRAND_FILE:-}
+    ports:
+      # Only reachable from this machine by default; put a reverse proxy with HTTPS in front.
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-3311}:3311"
+    volumes:
+      - scomposer-data:/app/apps/server/data-live
+
+volumes:
+  # The SQLite database and uploaded media. Back this up.
+  scomposer-data:

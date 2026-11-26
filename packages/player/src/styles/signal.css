@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Signal: short IT security modules. Deep navy (or light), a mono "brief" line, numbered
+   amber flags on inspectable graphics, decisions instead of quiz options, coaching feedback.
+   Red is kept for real damage; the accent marks what to look at.
+   ========================================================================== */
+.sb-player[data-sb-style="signal"] {
+  --sb-ink: #e6ebf2;
+  --sb-muted: #a9b4c6;
+  --sb-faint: #7d899d;
+  --sb-bg: #0f1724;
+  --sb-card: #172235;
+  --sb-surface: #131d2d;
+  --sb-tint: color-mix(in srgb, var(--sb-accent) 13%, #172235);
+  --sb-tint-strong: color-mix(in srgb, var(--sb-accent) 24%, #172235);
+  --sb-line: #26344b;
+  --sb-line-strong: #3a4c69;
+  --sb-correct: #3fd69a;
+  --sb-correct-bg: rgba(63, 214, 154, 0.12);
+  --sb-wrong: #ff7d7d;
+  --sb-wrong-bg: rgba(255, 93, 93, 0.12);
+  --sb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sb-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+  --sb-shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+  font-size: 17.5px;
+
+  & .sb-eyebrow { font-size: 0.78rem; letter-spacing: 0.02em; font-weight: 500; }
+  & code { color: var(--sb-accent); background: var(--sb-surface); }
+  & a { color: var(--sb-accent); }
+  & ::selection { background: color-mix(in srgb, var(--sb-accent) 35%, transparent); }
+
+  /* ---- Cover: a briefing screen ---- */
+  & .sb-cover-hero:not(.has-image) { background: var(--sb-bg); color: var(--sb-ink); }
+  & .sb-cover-hero:not(.has-image) .sb-cover-glow {
+    background: radial-gradient(45% 55% at 85% 15%, color-mix(in srgb, var(--sb-accent) 22%, transparent) 0%, transparent 70%);
+    opacity: 1; animation: none;
+  }
+  & .sb-cover-hero::after { background-image: radial-gradient(rgba(230, 235, 242, 0.09) 1px, transparent 1.5px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 75%); }
+  & .sb-cover-title { font-weight: 600; letter-spacing: -0.02em; }
+  & .sb-cover-hero:not(.has-image) .sb-cover-eyebrow { color: var(--sb-accent); opacity: 1; }
+  & .sb-btn-light { background: var(--sb-accent); color: var(--sb-on-accent); border-color: var(--sb-accent); }
+  & .sb-cover-outline .sb-outline-lesson { background: var(--sb-card); }
+  & .sb-cover-outline .sb-outline-lesson:hover:not(:disabled) { background: var(--sb-card); border-color: var(--sb-line-strong); }
+  & .sb-outline-status { font-family: var(--sb-font-detail); }
+  & .sb-outline-lesson.is-current .sb-outline-status { background: var(--sb-card); }
+  & .sb-sidebar { background: #0c1320; }
+  & .sb-topbar { border-bottom-color: var(--sb-line); }
+
+  /* ---- Lesson header: the brief line ---- */
+  & .sb-lesson-header .sb-eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--sb-line-strong); border-radius: 999px; padding: 4px 12px; color: var(--sb-ink); }
+  & .sb-lesson-header .sb-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sb-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sb-accent) 25%, transparent); }
+  & .sb-lesson-title { font-weight: 600; }
+  & .sb-lesson-header::after { width: 100%; height: 1px; background: var(--sb-line); animation: none; }
+
+  /* ---- Text ---- */
+  & .sb-prose strong { color: #fff; font-weight: 600; }
+  & .sb-statement-large { background: none; color: var(--sb-ink); }
+  & .sb-statement-bar::before { background: var(--sb-accent); width: 3px; }
+  & .sb-statement-bordered { border-color: var(--sb-line); }
+  & .sb-statement-bordered::before, & .sb-statement-bordered::after { background: var(--sb-accent); }
+  /* Notes = "rule of thumb" cards */
+  & .sb-statement-note { background: var(--sb-card); border: 1px solid var(--sb-line); border-left: 3px solid var(--sb-accent); border-radius: 4px var(--sb-radius) var(--sb-radius) 4px; }
+  & .sb-note-icon { background: color-mix(in srgb, var(--sb-accent) 18%, transparent); color: var(--sb-accent); border-radius: 8px; }
+  & .sb-quote-mark { color: var(--sb-accent); }
+
+  /* ---- Inspectable graphics: numbered amber flags ---- */
+  & .sb-lg-marker { border-color: var(--sb-bg); background: var(--sb-accent); color: var(--sb-on-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sb-accent) 30%, transparent); font-family: var(--sb-font-detail); }
+  & .sb-lg-marker.is-seen:not(.is-open) { background: color-mix(in srgb, var(--sb-accent) 55%, var(--sb-card)); }
+  & .sb-lg-card { background: var(--sb-card); color: var(--sb-ink); border: 1px solid var(--sb-line-strong); }
+  & .sb-img-frame { box-shadow: 0 0 0 1px var(--sb-line), var(--sb-shadow); }
+
+  /* ---- Decisions: options as cards side by side, coaching feedback ---- */
+  & .sb-kc { border-color: var(--sb-line); }
+  & .sb-kc::before { background: var(--sb-accent); height: 3px; }
+  & .sb-choices:not(.sb-choices-tf) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  & .sb-choice { background: var(--sb-surface); border-color: var(--sb-line); align-items: flex-start; }
+  & .sb-choice:hover:not(:has(.sb-choice-input:disabled)) { border-color: var(--sb-accent); }
+  & .sb-choice-key { background: transparent; border-color: var(--sb-line-strong); font-family: var(--sb-font-detail); font-weight: 500; }
+  & .sb-choice.is-picked { border-color: var(--sb-accent); background: var(--sb-tint); }
+  & .sb-feedback { background: var(--sb-card); border-left: 3px solid var(--sb-correct); border-radius: 0 var(--sb-radius) var(--sb-radius) 0; }
+  & .sb-feedback.is-wrong { border-left-color: var(--sb-accent); }
+  & .sb-feedback.is-wrong .sb-feedback-icon { background: var(--sb-accent); color: var(--sb-on-accent); }
+  & .is-wrong > div > strong { color: var(--sb-accent); }
+  & .sb-choice.is-wrong { animation: none; }
+
+  /* ---- Scenarios read like a chat or incident log ---- */
+  & .sb-scn { background: var(--sb-card); }
+  & .sb-scn-stage { background: radial-gradient(70% 70% at 100% 0%, color-mix(in srgb, var(--sb-accent) 14%, transparent), transparent 70%), var(--sb-surface); }
+  & .sb-scn-head .sb-eyebrow, & .sb-scn-step { background: var(--sb-card); color: var(--sb-muted); font-family: var(--sb-font-detail); }
+  & .sb-scn-bubble { background: var(--sb-card); border: 1px solid var(--sb-line-strong); border-radius: 4px var(--sb-radius-lg) var(--sb-radius-lg) var(--sb-radius-lg); }
+  & .sb-scn-character + .sb-scn-bubble.has-speaker::before { background: var(--sb-card); }
+  & .sb-scn-speaker { font-family: var(--sb-font-detail); }
+  & .sb-scn-controls { background: var(--sb-card); border-top-color: var(--sb-line); }
+  & .sb-scn-choice { background: var(--sb-surface); border-color: var(--sb-line); border-radius: 999px; padding-left: 20px; }
+
+  /* ---- Surfaces ---- */
+  & .sb-bg-light { background: var(--sb-surface); }
+  & .sb-bg-dark { background: #0a101b; }
+  & .sb-blank, & .sb-select { background: var(--sb-surface); color: var(--sb-ink); }
+  & .sb-dd-zone { background: color-mix(in srgb, var(--sb-bg) 55%, transparent); }
+  & .sb-next-card { background: var(--sb-card); color: var(--sb-ink); border: 1px solid var(--sb-line-strong); box-shadow: none; }
+  & .sb-next-card::before { background: radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--sb-accent) 18%, transparent), transparent 60%); }
+  & .sb-next-card .sb-eyebrow { color: var(--sb-accent); opacity: 1; }
+  & .sb-next-arrow { background: var(--sb-accent); color: var(--sb-on-accent); }
+  & .sb-reading span { background: var(--sb-accent); }
+  & .sb-quiz-stats > div { background: var(--sb-surface); }
+  & .sb-ring-pass { stroke: var(--sb-ink); }
+}
+
+/* Light variant, for LMS pages where a dark course would feel out of place. */
+.sb-player[data-sb-style="signal"][data-sb-mode="light"] {
+  --sb-ink: #0f1724;
+  --sb-muted: #47546a;
+  --sb-faint: #6c788c;
+  --sb-bg: #f5f7fa;
+  --sb-card: #ffffff;
+  --sb-surface: #edf1f6;
+  --sb-tint: color-mix(in srgb, var(--sb-accent) 9%, #ffffff);
+  --sb-tint-strong: color-mix(in srgb, var(--sb-accent) 18%, #ffffff);
+  --sb-line: #d8dfe9;
+  --sb-line-strong: #b9c4d4;
+  --sb-correct: #0f7a52;
+  --sb-correct-bg: #e4f5ed;
+  --sb-wrong: #c0392b;
+  --sb-wrong-bg: #fdecea;
+  --sb-shadow-sm: 0 1px 2px rgba(15, 23, 36, 0.06);
+  --sb-shadow: 0 1px 2px rgba(15, 23, 36, 0.05), 0 10px 26px -14px rgba(15, 23, 36, 0.25);
+  --sb-shadow-lg: 0 2px 6px rgba(15, 23, 36, 0.06), 0 28px 56px -26px rgba(15, 23, 36, 0.35);
+  color-scheme: light;
+
+  & .sb-prose strong { color: var(--sb-ink); }
+  & .sb-sidebar { background: #eef2f7; }
+  & .sb-bg-dark { background: #0f1724; }
+  & .sb-lg-marker { border-color: #fff; }
+}
+
+/* ---- New blocks in Signal ---- */
+.sb-player[data-sb-style="signal"] {
+  /* The message stays a light, realistic screen on the dark page; flags use the accent. */
+  & .sb-msg { --sb-flag: var(--sb-accent); }
+  & .sb-msg-email .sb-msg-frame { border-color: transparent; box-shadow: 0 0 0 1px var(--sb-line), 0 24px 60px -28px rgba(0, 0, 0, 0.8); }
+  & .sb-msg-sms .sb-msg-frame { border-color: transparent; }
+  & .sb-msg-prompt { color: var(--sb-ink); }
+  & .sb-msg-flags li { background: var(--sb-card); border: 1px solid var(--sb-line); border-radius: var(--sb-radius); padding: 10px 12px; }
+  /* Lesson at a glance as a brief card. */
+  & .sb-glance-cell { background: var(--sb-card); border-color: var(--sb-line); }
+  & .sb-glance-goal { background: var(--sb-tint); border-color: color-mix(in srgb, var(--sb-accent) 30%, transparent); }
+  & .sb-glance-label { font-weight: 500; letter-spacing: 0.02em; }
+  & .is-risk-medium { border-left-color: var(--sb-accent); }
+  & .is-risk-medium .sb-glance-value { color: var(--sb-accent); }
+  /* Margin note = rule of thumb. */
+  & .sb-sidenote { background: var(--sb-card); border: 1px solid var(--sb-line); border-left: 3px solid var(--sb-accent); border-radius: 4px var(--sb-radius) var(--sb-radius) 4px; padding: 12px 16px; color: var(--sb-muted); }
+}
+.sb-player[data-sb-style="signal"][data-sb-mode="light"] .sb-msg-email .sb-msg-frame { box-shadow: 0 0 0 1px var(--sb-line), var(--sb-shadow); }

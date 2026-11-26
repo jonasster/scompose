@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Poster: bold and friendly, for campaigns and broad audiences. Every lesson opens on its own
+   colour band, statements are poster cards, answers are chunky tiles that press down, and a
+   finished lesson gets a short confetti burst.
+   ========================================================================== */
+.sb-player[data-sb-style="poster"] {
+  --sb-ink: #121212;
+  --sb-muted: #4f4f55;
+  --sb-faint: #7a7a80;
+  --sb-bg: #ffffff;
+  --sb-card: #ffffff;
+  --sb-surface: #f4f4f1;
+  --sb-line: #e4e4e0;
+  --sb-line-strong: #121212;
+  /* the colour of the current lesson (set per lesson below) */
+  --sb-tone: #2050d8;
+  --sb-on-tone: #ffffff;
+  --sb-tone-soft: #e5ecff;
+  --sb-shadow-sm: none;
+  --sb-shadow: 0 5px 0 rgba(18, 18, 18, 0.1);
+  --sb-shadow-lg: 0 8px 0 rgba(18, 18, 18, 0.14);
+  font-size: 18.5px;
+
+  & h1, & h2, & h3, & h4 { font-stretch: 88%; line-height: 1; letter-spacing: -0.015em; }
+  & .sb-eyebrow { font-weight: 700; letter-spacing: 0; font-size: 0.85rem; }
+
+  & .sb-lesson[data-tone="0"] { --sb-tone: #2050d8; --sb-on-tone: #ffffff; --sb-tone-soft: #e5ecff; }
+  & .sb-lesson[data-tone="1"] { --sb-tone: #ff6b6b; --sb-on-tone: #121212; --sb-tone-soft: #ffe3e3; }
+  & .sb-lesson[data-tone="2"] { --sb-tone: #ffc145; --sb-on-tone: #121212; --sb-tone-soft: #fff1d6; }
+  & .sb-lesson[data-tone="3"] { --sb-tone: #b79cff; --sb-on-tone: #121212; --sb-tone-soft: #efe9ff; }
+
+  /* ---- Cover ---- */
+  & .sb-cover-hero:not(.has-image) { background: #2050d8; color: #fff; }
+  & .sb-cover-hero:not(.has-image) .sb-cover-glow { inset: auto -60px -80px auto; width: 340px; height: 340px; border-radius: 42% 58% 55% 45%; background: #ff6b6b; opacity: 1; }
+  & .sb-cover-hero:not(.has-image)::after { inset: 40px 12% auto auto; width: 120px; height: 120px; border-radius: 50%; background: #b79cff; mask-image: none; }
+  & .sb-cover-title { font-weight: 800; font-stretch: 84%; letter-spacing: -0.02em; line-height: 0.92; }
+  & .sb-cover-eyebrow { display: inline-block; background: #ffc145; color: #121212; opacity: 1; padding: 4px 12px; border-radius: 999px; }
+  & .sb-cover-outline .sb-outline-lesson { border: 2px solid var(--sb-ink); box-shadow: 0 4px 0 var(--sb-ink); border-radius: 18px; }
+  & .sb-cover-outline .sb-outline-lesson:hover:not(:disabled) { box-shadow: 0 7px 0 var(--sb-ink); }
+  & .sb-cover-outline li:nth-child(4n + 1) .sb-outline-status { background: #e5ecff; }
+  & .sb-cover-outline li:nth-child(4n + 2) .sb-outline-status { background: #ffe3e3; }
+  & .sb-cover-outline li:nth-child(4n + 3) .sb-outline-status { background: #fff1d6; }
+  & .sb-cover-outline li:nth-child(4n + 4) .sb-outline-status { background: #efe9ff; }
+  & .sb-outline-status { border-color: var(--sb-ink); color: var(--sb-ink); }
+
+  /* ---- Lesson header: a full-width colour band ---- */
+  /* The band spreads sideways with a box-shadow; the content column clips it so it stays clear of the sidebar. */
+  & .sb-content, &.canvas { overflow-x: clip; }
+  & .sb-lesson-header {
+    position: relative; isolation: isolate; color: var(--sb-on-tone);
+    background: var(--sb-tone); box-shadow: 0 0 0 100vmax var(--sb-tone); clip-path: inset(0 -100vmax);
+    padding-top: 72px; padding-bottom: 64px; margin-bottom: 40px;
+  }
+  & .sb-lesson-header::before {
+    content: ""; position: absolute; z-index: -1; right: 4%; bottom: -90px; width: 200px; height: 200px;
+    border-radius: 50%; background: color-mix(in srgb, var(--sb-tone) 60%, #ffffff); opacity: 0.55;
+  }
+  & .sb-lesson-header::after { display: none; }
+  & .sb-lesson-header .sb-eyebrow { display: inline-block; background: var(--sb-on-tone); color: var(--sb-tone); padding: 4px 12px; border-radius: 999px; }
+  & .sb-lesson-title { font-weight: 800; font-stretch: 84%; letter-spacing: -0.02em; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 0.94; max-width: 14ch; }
+
+  /* ---- Statements become posters ---- */
+  & .sb-statement-large { background: none; color: var(--sb-ink); font-weight: 800; font-stretch: 80%; letter-spacing: -0.03em; }
+  & .sb-statement-bordered {
+    border: 0; border-radius: 24px; padding: 34px 28px; background: #ffc145; color: #121212; rotate: -1.2deg;
+    font-weight: 800; font-stretch: 85%; letter-spacing: -0.02em;
+  }
+  & .sb-statement-bordered::before, & .sb-statement-bordered::after { display: none; }
+  & .sb-statement-bar { font-weight: 700; font-stretch: 90%; }
+  & .sb-statement-bar::before { width: 10px; border-radius: 10px; background: var(--sb-tone); }
+  & .sb-statement-note { background: var(--sb-tone-soft); border: 0; border-radius: 22px; }
+  & .sb-note-icon { background: var(--sb-tone); color: var(--sb-on-tone); border-radius: 50%; }
+  & .sb-quote blockquote { font-weight: 800; font-stretch: 85%; letter-spacing: -0.02em; }
+  & .sb-quote-mark { color: var(--sb-tone); }
+  & .sb-list-bulleted li::before { border-radius: 50%; transform: none; background: var(--sb-tone); box-shadow: none; width: 11px; height: 11px; }
+  & .sb-list-numbered li::before { background: var(--sb-tone); color: var(--sb-on-tone); border: 0; font-family: var(--sb-font-heading); font-weight: 800; }
+
+  /* ---- Answers as chunky tiles ---- */
+  & .sb-kc { border: 0; background: var(--sb-surface); border-radius: 28px; box-shadow: none; }
+  & .sb-kc::before { display: none; }
+  & .sb-choices:not(.sb-choices-tf) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  & .sb-choice { border: 0; border-radius: 20px; min-height: 76px; padding: 16px 18px; background: #fff; box-shadow: 0 5px 0 rgba(18, 18, 18, 0.12); font-weight: 600; }
+  & .sb-choices li:nth-child(4n + 1) .sb-choice { background: #e5ecff; }
+  & .sb-choices li:nth-child(4n + 2) .sb-choice { background: #ffe3e3; }
+  & .sb-choices li:nth-child(4n + 3) .sb-choice { background: #fff1d6; }
+  & .sb-choices li:nth-child(4n + 4) .sb-choice { background: #efe9ff; }
+  & .sb-choice:hover:not(:has(.sb-choice-input:disabled)) { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(18, 18, 18, 0.14); }
+  & .sb-choice:active:not(:has(.sb-choice-input:disabled)) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(18, 18, 18, 0.14); }
+  & .sb-choice-key { border: 0; background: rgba(255, 255, 255, 0.7); }
+  & .sb-choices li .sb-choice.is-picked { background: var(--sb-ink); color: #fff; }
+  & .sb-choice.is-picked .sb-choice-key { background: #fff; color: var(--sb-ink); }
+  & .sb-choices li .sb-choice.is-correct { background: #c8f2dc; color: var(--sb-ink); }
+  & .sb-choices li .sb-choice.is-wrong { background: #ffd0cc; color: var(--sb-ink); }
+  & .sb-feedback { border-radius: 20px; }
+
+  /* ---- Buttons and cards press like blocks ---- */
+  & .sb-btn { border: 2px solid var(--sb-ink); box-shadow: 0 5px 0 var(--sb-ink); font-weight: 700; }
+  & .sb-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--sb-ink); }
+  & .sb-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--sb-ink); }
+  & .sb-btn-ghost { box-shadow: 0 4px 0 var(--sb-ink); }
+  & .sb-cover .sb-btn-light { background: #ffc145; color: #121212; border-color: #121212; box-shadow: 0 5px 0 #121212; }
+  & .sb-acc-item, & .sb-tl-card, & .sb-process, & .sb-scn, & .sb-quiz-card { border: 2px solid var(--sb-ink); box-shadow: 0 5px 0 var(--sb-ink); }
+  & .sb-acc-item.is-open { box-shadow: 0 6px 0 var(--sb-ink); }
+  & .sb-img-frame { border-radius: 24px; box-shadow: none; }
+  & .sb-next-card { background: var(--sb-ink); color: #fff; border-radius: 24px; box-shadow: 0 6px 0 var(--sb-tone); }
+  & .sb-next-card::before { display: none; }
+  & .sb-next-arrow { background: var(--sb-tone); color: var(--sb-on-tone); }
+  & .sb-reading span { background: var(--sb-tone); height: 5px; }
+  & .sb-pring-value, & .sb-quiz-bar span, & .sb-process-track span, & .sb-watch-track span { stroke: var(--sb-tone); background: var(--sb-tone); }
+
+  /* ---- A finished lesson: a short confetti burst ---- */
+  & .sb-lesson-done { position: relative; overflow: visible; background: #c8f2dc; color: #0c5a35; }
+  & .sb-lesson-done::before, & .sb-lesson-done::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; opacity: 0;
+    box-shadow: -60px -30px 0 #2050d8, 52px -38px 0 #ff6b6b, -36px 34px 0 #ffc145, 70px 22px 0 #b79cff, -84px 8px 0 #ff6b6b, 14px -54px 0 #ffc145;
+  }
+  & .sb-lesson-done::after { rotate: 40deg; box-shadow: -50px -46px 0 #ffc145, 64px -12px 0 #2050d8, -70px 28px 0 #b79cff, 30px 44px 0 #ff6b6b; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-player[data-sb-style="poster"].sb-motion .sb-lesson-done::before,
+  .sb-player[data-sb-style="poster"].sb-motion .sb-lesson-done::after { animation: sb-poster-burst 1.1s 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .sb-player[data-sb-style="poster"].sb-motion .sb-lesson-title { animation: sb-poster-drop 0.7s 0.05s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+}
+@keyframes sb-poster-burst {
+  0% { opacity: 1; transform: scale(0.2); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25) translateY(14px); }
+}
+@keyframes sb-poster-drop {
+  from { opacity: 0; transform: translateY(-28px) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- New blocks in Poster ---- */
+.sb-player[data-sb-style="poster"] {
+  & .sb-glance { gap: 12px; }
+  & .sb-glance-cell { border: 0; border-radius: 22px; background: #f4f4f1; padding: 16px 18px; }
+  & .sb-glance-goal { background: var(--sb-tone-soft); }
+  & .sb-glance-objective { font-weight: 800; font-stretch: 88%; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.1; }
+  & .sb-glance-facts .sb-glance-cell:nth-child(3n + 1) { background: #fff1d6; }
+  & .sb-glance-facts .sb-glance-cell:nth-child(3n + 2) { background: #efe9ff; }
+  & .sb-glance-facts .sb-glance-cell:nth-child(3n + 3) { background: #ffe3e3; }
+  & .sb-glance-cell.is-risk { border-left: 0; }
+  & .sb-glance-cell.is-time .sb-glance-value { font-weight: 800; font-size: 1.8rem; }
+  & .sb-sidenote { border: 0; border-radius: 18px; background: #fff1d6; padding: 14px 18px; color: var(--sb-ink); rotate: -0.8deg; }
+  & .sb-sidenote-label { color: var(--sb-ink); }
+  & .sb-msg-email .sb-msg-frame { border: 2px solid var(--sb-ink); box-shadow: 0 6px 0 var(--sb-ink); border-radius: 18px; }
+}

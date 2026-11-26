@@ -1,0 +1,77 @@
+/* SCOmposer brand: a building kit. Shared by the landing page and the sign-in page.
+   Headings are Barlow Black (900), loaded with the app's fonts in main.tsx (@scomposer/fonts). */
+@import '@fontsource-variable/instrument-sans';
+
+.k {
+  --k-ink: #14121f;
+  --k-ink-2: #2a2738;
+  --k-chalk: #f5f5f0;
+  --k-paper: #ffffff;
+  --k-muted: #57546a;
+  --k-tomato: #ff5a36;
+  --k-cobalt: #2b4bff;
+  --k-sun: #ffc93c;
+  --k-mint: #3ddbb0;
+  /* the darker bottom edge that makes a flat shape read as a block */
+  --k-edge-tomato: #c4361a;
+  --k-edge-cobalt: #1a2fb0;
+  --k-edge-sun: #c9921b;
+  --k-edge-mint: #1f9c7b;
+  --k-display: 'Barlow', 'Arial Black', system-ui, sans-serif;
+  --k-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --k-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+  --k-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  font-family: var(--k-body);
+  color: var(--k-ink);
+  background: var(--k-chalk);
+  font-feature-settings: normal;
+}
+:where(.k) *,
+:where(.k) *::before,
+:where(.k) *::after { box-sizing: border-box; }
+:where(.k) :where(h1, h2, h3) { font-family: var(--k-display); color: var(--k-ink); margin: 0; text-wrap: balance; font-weight: 900; letter-spacing: -.005em; }
+:where(.k) p { margin: 0; }
+:where(.k) a { color: inherit; }
+:where(.k) a,
+:where(.k) button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.k :focus-visible { outline: 3px solid var(--k-cobalt); outline-offset: 3px; border-radius: 6px; }
+
+/* Logo: three blocks stacked, next to the wordmark. */
+.k-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--k-ink); }
+.k-logo svg { flex: none; }
+.k-logo-word { font-family: var(--k-display); font-weight: 900; font-size: 1.6rem; letter-spacing: -.01em; line-height: 1; }
+.k-logo:hover .k-logo-top { transform: translate(1px, -3px) rotate(-6deg); }
+.k-logo-top { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--k-spring); }
+
+/* Buttons are blocks: a coloured face on a darker edge. They lift on hover and press down on click. */
+.k-btn {
+  --face: var(--k-tomato);
+  --edge: var(--k-edge-tomato);
+  --ink: var(--k-ink);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border: 2px solid var(--k-ink); border-radius: 14px;
+  background: var(--face); color: var(--ink); font: inherit; font-weight: 650; font-size: 1.05rem;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 5px 0 var(--k-ink);
+  transition: transform .18s var(--k-spring), box-shadow .18s var(--k-spring);
+}
+.k-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--k-ink); }
+.k-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--k-ink); transition-duration: .06s; }
+.k-btn-light { --face: var(--k-paper); }
+.k-btn-sun { --face: var(--k-sun); }
+.k-btn-small { min-height: 42px; padding: 0 16px; font-size: .98rem; border-radius: 12px; box-shadow: 0 4px 0 var(--k-ink); }
+.k-btn-small:hover { box-shadow: 0 6px 0 var(--k-ink); }
+.k-btn-small:active { box-shadow: 0 1px 0 var(--k-ink); }
+
+/* Quiet text button (language switch). */
+.k-text-btn {
+  font: inherit; font-size: 1rem; font-weight: 550; background: none; border: 0; cursor: pointer;
+  color: var(--k-ink); padding: 8px 12px; border-radius: 10px;
+}
+.k-text-btn:hover { background: rgba(20, 18, 31, .07); }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-btn,
+  .k-logo-top { transition: none; }
+}

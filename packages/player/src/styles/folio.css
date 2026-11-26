@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Folio: the academic reader. One comfortable serif column, numbered sections and figures,
+   key terms marked like a highlighter, notes in the margin on wide screens, quiet motion.
+   ========================================================================== */
+.sb-player[data-sb-style="folio"] {
+  --sb-ink: #1b1f24;
+  --sb-muted: #4a5058;
+  --sb-faint: #737a82;
+  --sb-bg: #f7f8f6;
+  --sb-card: #ffffff;
+  --sb-surface: #eef0ec;
+  --sb-tint: color-mix(in srgb, var(--sb-accent) 7%, #f7f8f6);
+  --sb-tint-strong: color-mix(in srgb, var(--sb-accent) 14%, #f7f8f6);
+  --sb-line: #d9dcd6;
+  --sb-line-strong: #b9beb6;
+  --sb-mark: #f4e27a;
+  --sb-shadow-sm: none;
+  --sb-shadow: 0 1px 0 var(--sb-line);
+  --sb-shadow-lg: 0 1px 2px rgba(20, 24, 28, 0.08);
+  --sb-width: 700px;
+  --sb-lesson-num: "1";
+  font-size: 19px;
+  line-height: 1.62;
+  font-optical-sizing: auto;
+
+  & h1, & h2, & h3, & h4 { line-height: 1.15; }
+  & .sb-eyebrow { font-size: 0.82rem; letter-spacing: 0.02em; font-weight: 600; }
+
+  /* Margin notes need to know how wide the reading area is (the learner view only; in the editor they stay inline). */
+  & .sb-content { container: sb-page / inline-size; }
+
+  /* ---- Cover: a title page ---- */
+  & .sb-cover-hero:not(.has-image) { background: var(--sb-bg); color: var(--sb-ink); min-height: min(64vh, 600px); border-bottom: 1px solid var(--sb-line); }
+  & .sb-cover-hero:not(.has-image) .sb-cover-glow, & .sb-cover-hero::after { display: none; }
+  & .sb-cover-hero:not(.has-image) .sb-cover-eyebrow { color: var(--sb-accent); opacity: 1; }
+  & .sb-cover-title { font-weight: 600; letter-spacing: -0.015em; font-variation-settings: "opsz" 72; }
+  & .sb-cover-desc { font-style: italic; opacity: 1; color: inherit; }
+  & .sb-cover-hero:not(.has-image) .sb-btn-light { background: var(--sb-accent); color: var(--sb-on-accent); border-color: var(--sb-accent); box-shadow: none; }
+  & .sb-cover-hero:not(.has-image) .sb-pring-track { stroke: var(--sb-line); }
+  & .sb-cover-hero:not(.has-image) .sb-pring-value { stroke: var(--sb-accent); }
+  & .sb-cover-outline .sb-outline-lesson { background: transparent; box-shadow: none; border: 0; border-bottom: 1px solid var(--sb-line); border-radius: 0; }
+  & .sb-cover-outline .sb-outline-lesson:hover:not(:disabled) { background: var(--sb-tint); transform: none; box-shadow: none; }
+  & .sb-outline-status { border-radius: 0; background: transparent; border: 0; font-family: var(--sb-font-detail); font-size: 0.85rem; color: var(--sb-accent); }
+  & .sb-outline-lesson.is-current .sb-outline-status { background: transparent; }
+  & .sb-outline-lesson.is-done .sb-outline-status { background: transparent; color: var(--sb-accent); }
+  & .sb-sidebar { background: #f0f2ee; }
+
+  /* ---- Lesson header: chapter opening ---- */
+  & .sb-lesson-header { padding-top: 72px; padding-bottom: 8px; }
+  & .sb-lesson-header::after { width: 100%; height: 1px; border-radius: 0; background: var(--sb-line-strong); animation: none; margin-top: 24px; }
+  & .sb-lesson-title { font-weight: 600; font-variation-settings: "opsz" 72; }
+
+  /* ---- Numbered sections: lesson.section ---- */
+  & .sb-lesson { counter-reset: sb-sec sb-fig sb-ref; }
+  & .sb-text-heading .sb-h2, & .sb-text-heading-paragraph .sb-h2 { counter-increment: sb-sec; }
+  & .sb-text-heading .sb-h2::before, & .sb-text-heading-paragraph .sb-h2::before {
+    content: var(--sb-lesson-num) "." counter(sb-sec);
+    display: block; margin-bottom: 0.35em;
+    font-family: var(--sb-font-detail); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--sb-accent);
+  }
+  & .sb-h2 { font-weight: 600; }
+
+  /* ---- Prose: key terms as a highlighter, readable measure ---- */
+  & .sb-prose strong { font-weight: 600; background: linear-gradient(transparent 58%, var(--sb-mark) 58%, var(--sb-mark) 92%, transparent 92%); padding: 0 0.08em; }
+  & .sb-prose blockquote { font-style: italic; border-left-width: 2px; }
+  & .sb-prose li::marker { color: var(--sb-muted); }
+
+  /* ---- Statements ---- */
+  & .sb-statement-bar { font-style: italic; font-weight: 400; padding-left: 22px; }
+  & .sb-statement-bar::before { width: 2px; background: var(--sb-accent); }
+  & .sb-statement-bordered { font-style: italic; font-weight: 400; border: 0; padding: 28px 8px; }
+  & .sb-statement-bordered::before, & .sb-statement-bordered::after { width: 32px; height: 1px; background: var(--sb-ink); }
+  & .sb-statement-large { background: none; color: var(--sb-ink); font-weight: 600; }
+  & .sb-quote blockquote { font-style: italic; font-weight: 400; }
+  & .sb-quote figcaption { font-size: 0.8rem; letter-spacing: 0.02em; }
+
+  /* Notes read like footnotes: no box, a small sans face under a rule. */
+  & .sb-statement-note { display: block; background: transparent; border: 0; border-top: 1px solid var(--sb-line-strong); border-radius: 0; padding: 10px 0 0; font-family: var(--sb-font-detail); font-size: 0.86rem; line-height: 1.5; color: var(--sb-muted); }
+  & .sb-statement-note .sb-note-icon { display: none; }
+  & .sb-statement-note::before { content: "Note"; display: block; font-weight: 700; color: var(--sb-accent); margin-bottom: 2px; }
+
+  /* ---- Figures: numbered captions ---- */
+  & .sb-img-frame, & .sb-video-frame, & .sb-embed { border-radius: 2px; box-shadow: none; }
+  & .sb-figure figcaption { counter-increment: sb-fig; font-family: var(--sb-font-detail); font-size: 0.82rem; }
+  & .sb-figure figcaption::before { content: "Fig. " var(--sb-lesson-num) "." counter(sb-fig) "  "; font-weight: 700; color: var(--sb-ink); white-space: pre; }
+
+  /* ---- Tables: rules, not boxes ---- */
+  & .sb-table-scroll { border: 0; border-radius: 0; background: transparent; border-top: 2px solid var(--sb-ink); border-bottom: 2px solid var(--sb-ink); }
+
+  /* ---- Questions: "check your understanding" ---- */
+  & .sb-kc { background: transparent; border: 0; border-top: 2px solid var(--sb-ink); border-radius: 0; box-shadow: none; padding: 22px 0 6px; overflow: visible; }
+  & .sb-kc::before { display: none; }
+  & .sb-quiz-card { box-shadow: none; border-radius: 2px; }
+  & .sb-choice { border: 0; border-bottom: 1px solid var(--sb-line); border-radius: 0; background: transparent; padding: 12px 4px; }
+  & .sb-choice:hover:not(:has(.sb-choice-input:disabled)) { box-shadow: none; transform: none; background: var(--sb-tint); }
+  & .sb-choice-key { background: transparent; border: 0; border-radius: 0 !important; color: var(--sb-accent); font-size: 0.95rem; text-transform: lowercase; flex-basis: 30px; }
+  & .sb-choice-key::before { content: "("; }
+  & .sb-choice-key::after { content: ")"; }
+  & .sb-choice.is-picked { background: var(--sb-tint); }
+  & .sb-choice.is-picked .sb-choice-key { background: transparent; color: var(--sb-accent); transform: none; font-weight: 800; }
+  & .sb-choice.is-correct .sb-choice-key, & .sb-choice.is-wrong .sb-choice-key { background: transparent; }
+  & .sb-choice.is-correct .sb-choice-key { color: var(--sb-correct); }
+  & .sb-choice.is-wrong .sb-choice-key { color: var(--sb-wrong); }
+  & .sb-feedback { border-radius: 0; border-left: 3px solid currentColor; }
+
+  /* ---- Interactive blocks stay calm ---- */
+  & .sb-acc-item { border: 0; border-bottom: 1px solid var(--sb-line); border-radius: 0; background: transparent; }
+  & .sb-acc-item.is-open { box-shadow: none; border-color: var(--sb-line-strong); }
+  & .sb-acc-heading button { padding-left: 0; padding-right: 0; border-radius: 0; }
+  & .sb-acc-panel-inner > .sb-rich { padding-left: 42px; }
+  & .sb-process, & .sb-scn, & .sb-tl-card { box-shadow: none; }
+  & .sb-btn { box-shadow: none; }
+  & .sb-btn:hover:not(:disabled) { box-shadow: none; transform: none; filter: brightness(1.1); }
+
+  /* ---- Next lesson: a quiet link to the next chapter ---- */
+  & .sb-next-card { background: var(--sb-card); color: var(--sb-ink); border: 1px solid var(--sb-line-strong); box-shadow: none; border-radius: 2px; }
+  & .sb-next-card::before { display: none; }
+  & .sb-next-card .sb-eyebrow { color: var(--sb-accent); opacity: 1; }
+  & .sb-next-arrow { background: var(--sb-tint); color: var(--sb-accent); }
+  & .sb-reading span { background: var(--sb-accent); }
+
+  /* ---- Margin notes: footnote-like, references numbered through the lesson ---- */
+  & .sb-sidenote { border: 0; border-top: 1px solid var(--sb-line-strong); padding: 10px 0 0; font-family: var(--sb-font-detail); font-size: 0.86rem; line-height: 1.5; }
+  & .sb-sidenote-label { font-size: 0.78rem; letter-spacing: 0.02em; }
+  & .sb-sidenote-reference { counter-increment: sb-ref; }
+  & .sb-sidenote-reference .sb-sidenote-label::after { content: " " counter(sb-ref); }
+  & .sb-sidenote-term .sb-sidenote-label { font-family: var(--sb-font-heading); font-style: italic; font-weight: 600; font-size: 1.05rem; color: var(--sb-ink); }
+
+  /* ---- Lesson at a glance: a chapter overview between rules ---- */
+  & .sb-glance { gap: 0; border-top: 2px solid var(--sb-ink); border-bottom: 1px solid var(--sb-line-strong); }
+  & .sb-glance-cell { background: transparent; border: 0; border-radius: 0; padding: 14px 16px 14px 0; }
+  & .sb-glance-goal { background: transparent; padding: 16px 24px 16px 0; }
+  & .sb-glance-objective { font-style: italic; font-weight: 400; }
+  & .sb-glance-facts { gap: 0 16px; border-left: 1px solid var(--sb-line); padding-left: 20px; }
+  & .sb-glance-cell.is-risk { border-left: 0; }
+  & .sb-glance-cell.is-time .sb-glance-value { font-weight: 600; }
+}
+@media (max-width: 600px) {
+  .sb-player[data-sb-style="folio"] .sb-glance-facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--sb-line); }
+}
+
+/* Notes and margin notes move into the margin when there is room beside the text column. They float
+   right with a negative margin (the Tufte CSS technique), so they take no room from the text, and
+   clear: right stacks notes that follow each other instead of drawing them on top of one another. */
+@container sb-page (min-width: 1100px) {
+  .sb-player[data-sb-style="folio"] .sb-block.sb-bg-none:has(> .sb-container > :is(.sb-statement-note, .sb-sidenote)) { padding: 0; z-index: 1; }
+  .sb-player[data-sb-style="folio"] .sb-block.sb-bg-none > .sb-container > :is(.sb-statement-note, .sb-sidenote) {
+    float: right; clear: right; position: relative; width: 184px; margin: 18px -212px 14px 0;
+  }
+}
