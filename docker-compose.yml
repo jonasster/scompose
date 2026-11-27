@@ -1,12 +1,15 @@
 # SCOmposer with Docker (see docs/SELF-HOSTING.md):
 #   cp .env.example .env    # then edit it
-#   docker compose up -d --build
+#   docker compose pull && docker compose up -d   # the published image
+#   docker compose up -d --build                  # or build it from this folder
 name: scomposer
 
 services:
   app:
+    # The published image; set SCOMPOSER_VERSION in .env to pin a release (e.g. 0.1.0).
+    image: ghcr.io/jonasster/scomposer:${SCOMPOSER_VERSION:-latest}
+    # Used by `docker compose up --build` to build the same image from source instead.
     build: .
-    image: scomposer:latest
     restart: unless-stopped
     environment:
       HOST: 0.0.0.0

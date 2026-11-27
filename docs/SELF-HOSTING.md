@@ -15,13 +15,16 @@ Whichever you choose: there is **no public sign-up**. The first admin is created
 Requires Docker with the Compose plugin.
 
 ```bash
-git clone <repository-url> scomposer
+git clone https://github.com/jonasster/scomposer.git
 cd scomposer
 cp .env.example .env
-docker compose up -d --build
+docker compose pull      # the published image, ghcr.io/jonasster/scomposer (amd64 and arm64)
+docker compose up -d
 docker compose ps        # wait for "healthy"
 docker compose logs app  # shows the admin password if you left ADMIN_PASSWORD empty
 ```
+
+To build the image from your checkout instead (for example with changes of your own), use `docker compose up -d --build`.
 
 The app listens on http://127.0.0.1:3311. Settings are in `.env`:
 
@@ -32,6 +35,7 @@ The app listens on http://127.0.0.1:3311. Settings are in `.env`:
 | `BRAND_FILE` | Your colours, see [brands/README.md](../brands/README.md) |
 | `SOURCE_URL` | Link to your copy of the source code on the landing page. Empty hides the links |
 | `BIND_ADDRESS`, `HOST_PORT` | Where the container is published. The default only allows connections from the same machine |
+| `SCOMPOSER_VERSION` | Which published release to run, e.g. `0.1.0`. Empty means `latest`. See the [changelog](../CHANGELOG.md) |
 
 ### HTTPS
 
@@ -49,10 +53,15 @@ A tunnel (for example Cloudflare Tunnel) works too, and needs no open ports on y
 
 ### Update
 
+Back up first (see below), then:
+
 ```bash
-git pull
-docker compose up -d --build
+git pull                 # the compose file and docs
+docker compose pull      # the new image (or: docker compose up -d --build, from source)
+docker compose up -d
 ```
+
+What changed in each release is in the [changelog](../CHANGELOG.md).
 
 The site is unavailable for the few seconds the container restarts. Database changes are applied on start.
 

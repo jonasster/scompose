@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the editor, a course or an exported package does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a **security problem**, please use the private form instead (Security → Report a vulnerability), not an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Insert a … block
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Editor
+        - Preview in the editor
+        - Exported SCORM package in an LMS
+        - Exported package opened offline
+        - Server, install or update
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SCOmposer version or commit
+      placeholder: 0.1.0, or the commit you run
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, LMS and how you run SCOmposer
+      placeholder: Firefox 133, Moodle 4.5 with SCORM 1.2, Docker image
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, the browser console, server logs, or a course file that shows the problem (remove anything private first).

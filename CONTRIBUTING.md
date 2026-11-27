@@ -19,4 +19,4 @@ pnpm e2e        # optional, needs Playwright's Chromium: npx playwright install 
 
 ## Reporting a security problem
 
-Please do not open a public issue. Use GitHub's private vulnerability reporting on this repository instead.
+Please do not open a public issue. See [SECURITY.md](SECURITY.md) for how to report it privately.

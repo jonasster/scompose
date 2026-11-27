@@ -1,0 +1,27 @@
+name: Idea or request
+description: A block, a setting or a workflow you would like SCOmposer to have.
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The course or the task you have in mind, more than the solution. "Learners should practise X" tells us more than "add a Y block".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: In SCOmposer, another tool (Rise, H5P, Storyline …), or not at all.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work, if you have something in mind. Sketches welcome.
+  - type: checkboxes
+    id: lms
+    attributes:
+      label: LMS tracking
+      options:
+        - label: This should be reported to the LMS (completion, score or answers)

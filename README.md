@@ -15,7 +15,9 @@
   <a href="#course-styles">Course styles</a> ·
   <a href="docs/SELF-HOSTING.md">Self-hosting</a> ·
   <a href="brands/README.md">Your brand</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="SECURITY.md">Security</a>
 </p>
 
 SCOmposer is an authoring tool for interactive online courses. Authors build lessons from ready-made blocks, preview them on any screen, and download a **SCORM 1.2** or **SCORM 2004 (4th edition)** package that runs in Moodle or any other LMS.
@@ -73,10 +75,11 @@ The registry is `packages/schema/src/styles.ts` and the CSS is in `packages/play
 ## Quick start (Docker)
 
 ```bash
-git clone <this repository> scomposer
+git clone https://github.com/jonasster/scomposer.git
 cd scomposer
 cp .env.example .env          # set ADMIN_EMAIL, and ADMIN_PASSWORD or leave it empty for a random one
-docker compose up -d --build
+docker compose pull           # the published image (ghcr.io/jonasster/scomposer), for amd64 and arm64
+docker compose up -d          # or: docker compose up -d --build, to build it from source
 ```
 
 Open http://localhost:3311 and sign in at `/login`. There is no public sign-up: admins create the other accounts under **Users**. See [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md) for HTTPS, backups, updates, Node without Docker, and Cloudflare Workers.
