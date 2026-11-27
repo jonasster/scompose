@@ -5,7 +5,7 @@
 .sb-player[data-sb-style="field"] {
   --sb-ink: #22262a;
   --sb-muted: #4c535a;
-  --sb-faint: #727980;
+  --sb-faint: #62686e;
   --sb-bg: #f3f4f1;
   --sb-card: #ffffff;
   --sb-surface: #e8eae5;
@@ -16,7 +16,8 @@
   --sb-caution: #ffd400;
   --sb-mandatory: #1d4fd8;
   --sb-safe: #0a7a4b;
-  --sb-correct: #0a7a4b;
+  --sb-correct: #0a7749;
+  --sb-wrong: #bd372d;
   --sb-correct-bg: #e3f3ea;
   --sb-shadow-sm: none;
   --sb-shadow: none;

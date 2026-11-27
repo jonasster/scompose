@@ -4,6 +4,8 @@ These tests drive the real editor in a browser against a real server with an emp
 
 | Test | What it checks |
 | --- | --- |
+| `a11y.spec.ts` | Automated accessibility scan (axe-core, WCAG 2.2 A and AA) with reduced motion: every lesson of the README demo course in each course style (and Signal light), a course with every block and question type, each before and after opening expanders and answering, and the editor's main screens and dialogs. `A11Y_REPORT=1 npx playwright test e2e/a11y.spec.ts` writes `test-results/a11y-report.txt` instead of failing. |
+| `keyboard.spec.ts` | Keyboard: Tab through every lesson of a course with every block and question type, and the started quiz. Every stop must be visible, outside hidden content and show a focus indicator, and Tab must reach every control. |
 | `every-block.spec.ts` | The whole flow: sign in, create a course, insert **every block in the insert menu**, autosave, preview (every block renders), export SCORM 1.2 and 2004 through the export dialog (including the accessibility gate). Each package then runs in a fake LMS page that records the SCORM API calls; the test fails on any browser error. |
 | `fixes.spec.ts` | The edit lock between two tabs of one author (banner and take-over), deleting a comment thread on a removed block, and labeled-graphic cards (empty markers hidden, a card near the edge stays inside the image). |
 | `landing.spec.ts` | The public landing page: sign-in links, language switch, the hero animation's pause button, the reduced-motion version, the Moodle progress simulator (locks, failed and passed quiz, SCORM 1.2 and 2004 values), and deep links while signed out. |

@@ -17,8 +17,9 @@
     "readme:images": "pnpm build && playwright test -c playwright.readme.config.ts"
   },
   "devDependencies": {
-    "@scomposer/schema": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
+    "@scomposer/schema": "workspace:*",
     "@types/node": "^22.10.2",
     "jszip": "^3.10.2",
     "typescript": "^5.7.2",

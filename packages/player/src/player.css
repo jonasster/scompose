@@ -24,7 +24,7 @@
 
   --sb-ink: #14141b;
   --sb-muted: #5b5d6b;
-  --sb-faint: #8a8c99;
+  --sb-faint: #676976;
   --sb-bg: #ffffff;
   /* cards, choices and panels that sit on the page (dark styles change it) */
   --sb-card: #ffffff;
@@ -33,9 +33,9 @@
   --sb-tint-strong: color-mix(in srgb, var(--sb-accent) 16%, #ffffff);
   --sb-line: color-mix(in srgb, var(--sb-accent) 9%, #e6e6ec);
   --sb-line-strong: color-mix(in srgb, var(--sb-accent) 22%, #d6d6de);
-  --sb-correct: #138a50;
+  --sb-correct: #117a47;
   --sb-correct-bg: #eaf7f0;
-  --sb-wrong: #c63a2f;
+  --sb-wrong: #c1392e;
   --sb-wrong-bg: #fdf0ee;
 
   /* Motion: one set of curves and durations for every block and course style. */
@@ -932,8 +932,10 @@ select.sb-blank { padding-right: 4px; cursor: pointer; }
 .sb-player .sb-process-title { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin: 0 0 10px; }
 .sb-process-step .sb-prose > :last-child { margin-bottom: 0; }
 .sb-process-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 3vw, 32px); border-top: 1px solid var(--sb-line); background: var(--sb-surface); }
-.sb-process-dots { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.sb-process-dot { width: 12px; height: 12px; padding: 0; border-radius: 999px; border: 2px solid var(--sb-line-strong); background: var(--sb-card); cursor: pointer; transition: width var(--sb-dur-move) var(--sb-ease-in-out), background-color var(--sb-dur-press) ease, border-color var(--sb-dur-press) ease; }
+/* 12px dots 12px apart: each gets its own 24px target area (WCAG 2.2 target size), drawn by ::before. */
+.sb-process-dots { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.sb-process-dot::before { content: ""; position: absolute; inset: -6px; }
+.sb-process-dot { position: relative; width: 12px; height: 12px; padding: 0; border-radius: 999px; border: 2px solid var(--sb-line-strong); background: var(--sb-card); cursor: pointer; transition: width var(--sb-dur-move) var(--sb-ease-in-out), background-color var(--sb-dur-press) ease, border-color var(--sb-dur-press) ease; }
 .sb-process-dot.is-done { background: color-mix(in srgb, var(--sb-accent) 45%, #fff); border-color: transparent; }
 .sb-process-dot.is-current { width: 28px; background: var(--sb-accent); border-color: var(--sb-accent); }
 @media (max-width: 600px) {
@@ -1109,7 +1111,7 @@ a.sb-link-card:hover { border-color: var(--sb-accent); transform: translateY(-1p
 .sb-card-back .sb-prose > :first-child { margin-top: 0; }
 .sb-card-back .sb-prose > :last-child { margin-bottom: 0; }
 .sb-card-hint { position: absolute; bottom: 12px; left: 0; right: 0; font-family: var(--sb-font-detail); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: var(--sb-detail-case); opacity: 0.7; }
-.sb-card-back .sb-card-hint { color: var(--sb-muted); }
+.sb-card-back .sb-card-hint { color: var(--sb-muted); opacity: 1; }
 .sb-cards-stack { max-width: 520px; margin: 0 auto; }
 .sb-stack-deck { position: relative; }
 .sb-stack-deck::before, .sb-stack-deck::after {
