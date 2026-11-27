@@ -230,8 +230,8 @@ export function MoodleSim({ c }: { c: LandingCopy['moodle'] }) {
             <dt>{c.factLessons}</dt>
             <dd>
               <span className="km-bar" aria-hidden="true">
-                <span className="km-bar-fill" style={{ width: `${r.progress * 100}%` }} />
-                {mode !== 'quiz' && <span className="km-bar-mark" style={{ left: `${pct}%` }} />}
+                <span className="km-bar-fill" style={{ clipPath: `inset(0 ${100 - r.progress * 100}% 0 0 round 4px)` }} />
+                {mode !== 'quiz' && <span className="km-bar-mark" style={{ ['--p' as string]: pct }} />}
               </span>
               <span>{c.lessonsOf(r.finished, TOTAL)}</span>
             </dd>

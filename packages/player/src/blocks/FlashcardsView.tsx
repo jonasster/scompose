@@ -35,16 +35,20 @@ export function FlashcardsView({ block }: { block: BlockOf<'flashcards'> }) {
   const { labels } = usePlayerEnv();
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
   const toggle = (id: string) => setFlipped((f) => ({ ...f, [id]: !f[id] }));
   const count = block.items.length;
 
   if (block.variant === 'stack') {
     const i = Math.min(index, count - 1);
     const card = block.items[i];
-    const go = (to: number) => setIndex((to + count) % count);
+    const go = (to: number) => {
+      setDir(to > i ? 1 : -1);
+      setIndex((to + count) % count);
+    };
     return (
       <div className="sb-cards-stack" role="group" aria-roledescription={labels.flashcards} aria-label={fmt(labels.cardOf, { n: i + 1, total: count })}>
-        <div className="sb-stack-deck" style={{ ['--depth' as string]: Math.min(count - 1, 2) }}>
+        <div className={`sb-stack-deck ${dir > 0 ? 'from-right' : 'from-left'}`} style={{ ['--depth' as string]: Math.min(count - 1, 2) }}>
           <FlashCard key={card.id} card={card} big flipped={!!flipped[card.id]} onFlip={() => toggle(card.id)} />
         </div>
         <div className="sb-stack-nav">

@@ -86,7 +86,7 @@ export function TabsView({ block }: { block: BlockOf<'tabs'> }) {
             {item.title}
           </button>
         ))}
-        <span className="sb-tab-bar" aria-hidden="true" style={{ transform: `translateX(${bar.left}px)`, width: bar.width }} />
+        <span className="sb-tab-bar" aria-hidden="true" style={{ transform: `translateX(${bar.left}px) scaleX(${bar.width / 100})` }} />
       </div>
       {block.items.map((item, i) => (
         <div

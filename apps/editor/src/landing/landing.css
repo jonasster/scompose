@@ -120,7 +120,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   background: var(--k-paper); color: var(--k-ink); border: 2px solid var(--k-ink); border-radius: 12px; cursor: pointer;
   box-shadow: 0 3px 0 var(--k-ink); transition: transform .15s var(--k-spring), box-shadow .15s var(--k-spring);
 }
-.ks-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--k-ink); }
+@media (hover: hover) and (pointer: fine) { .ks-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--k-ink); } }
 .ks-toggle:active { transform: translateY(3px); box-shadow: 0 0 0 var(--k-ink); }
 
 /* Shared section rhythm */
@@ -164,10 +164,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   padding: 8px 14px 9px; border-radius: 12px; background: var(--face); color: var(--text);
   font-family: var(--k-display); font-weight: 600; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.2; white-space: nowrap;
   box-shadow: 0 5px 0 var(--edge); cursor: default;
-  transition: translate .22s var(--k-spring), rotate .22s var(--k-spring), box-shadow .22s var(--k-spring);
 }
-.k-chip:hover { translate: 0 -4px; rotate: -2deg; box-shadow: 0 9px 0 var(--edge); }
-.k-chip:nth-child(even):hover { rotate: 2deg; }
 .k-group-note { margin-top: 16px; font-size: 1rem; color: #bdb9cf; max-width: 52ch; }
 .k-figure-dark img { border-color: var(--k-chalk); box-shadow: 0 10px 0 var(--k-tomato); }
 .k-figure-dark figcaption { color: #bdb9cf; }
@@ -188,7 +185,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--k-ink); background: var(--face);
   box-shadow: 0 4px 0 var(--k-ink); transition: translate .3s var(--k-spring), rotate .3s var(--k-spring);
 }
-.k-feature:hover .k-feature-icon { translate: 0 -6px; rotate: -12deg; }
+@media (hover: hover) and (pointer: fine) { .k-feature:hover .k-feature-icon { translate: 0 -6px; rotate: -12deg; } }
 
 /* How it works */
 .k-how { background: var(--k-paper); border-block: 2px solid var(--k-ink); }
@@ -284,7 +281,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .km-option { position: relative; display: block; }
 .km-option span {
   display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; border-radius: 11px;
-  border: 2px solid #dedce8; font-size: .97rem; line-height: 1.3; transition: border-color .15s, background-color .15s, translate .2s var(--k-spring);
+  border: 2px solid #dedce8; font-size: .97rem; line-height: 1.3; transition: border-color .15s, background-color .15s;
 }
 .km-option span::before {
   content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--k-ink); background: var(--k-paper);
@@ -315,7 +312,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   background: var(--k-paper); border: 2px solid var(--k-ink); border-radius: 12px; box-shadow: 0 4px 0 var(--k-ink);
   transition: translate .18s var(--k-spring), box-shadow .18s var(--k-spring), background-color .2s;
 }
-.km-lesson:hover { translate: 0 -2px; box-shadow: 0 6px 0 var(--k-ink); }
+@media (hover: hover) and (pointer: fine) { .km-lesson:hover { translate: 0 -2px; box-shadow: 0 6px 0 var(--k-ink); } }
 .km-lesson:active { translate: 0 4px; box-shadow: 0 0 0 var(--k-ink); }
 .km-lesson-icon {
   grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--k-ink);
@@ -365,9 +362,12 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .km-facts dt { color: var(--k-muted); font-size: .92rem; }
 .km-facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .km-fact-progress dd { display: flex; align-items: center; gap: 10px; }
-.km-bar { position: relative; flex: 1; height: 12px; border-radius: 6px; border: 2px solid var(--k-ink); background: #f1f0f6; }
-.km-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--k-tomato); transition: width .45s var(--k-spring); }
-.km-bar-mark { position: absolute; top: -7px; bottom: -7px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--k-ink); transition: left .3s var(--k-spring); }
+.km-bar { position: relative; flex: 1; height: 12px; border-radius: 6px; border: 2px solid var(--k-ink); background: #f1f0f6; container-type: inline-size; }
+.km-bar-fill { position: absolute; inset: 0; border-radius: 4px; background: var(--k-tomato); transition: clip-path .3s var(--k-ease-in-out); }
+.km-bar-mark {
+  position: absolute; left: 0; top: -7px; bottom: -7px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--k-ink);
+  transform: translateX(calc(var(--p, 0) * 1cqi)); transition: transform .3s var(--k-ease-in-out);
+}
 .km-data {
   margin: 0; padding: 12px 14px; border-radius: 12px; overflow-x: auto; background: var(--k-ink); color: #cfcbe0;
   font-family: var(--k-mono); font-size: .8rem; line-height: 1.75;
@@ -430,7 +430,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   background: var(--k-sun); color: var(--k-ink); border: 2px solid var(--k-ink); box-shadow: 0 3px 0 var(--k-ink);
   transition: transform .15s var(--k-spring), box-shadow .15s var(--k-spring);
 }
-.k-copy:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--k-ink); }
+@media (hover: hover) and (pointer: fine) { .k-copy:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--k-ink); } }
 .k-copy:active { transform: translateY(3px); box-shadow: 0 0 0 var(--k-ink); }
 .k-code pre {
   margin: 0; padding: 24px 26px; border-radius: 16px; overflow-x: auto;
@@ -451,7 +451,6 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
 .k-foot-links a { color: var(--k-chalk); font-weight: 650; }
 
 @media (prefers-reduced-motion: reduce) {
-  .k-chip,
   .k-feature-icon,
   .k-nav a,
   .ks-toggle,
@@ -459,7 +458,8 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
   .km-lesson,
   .km-option span,
   .km-bar-fill,
-  .km-bar-mark { transition: none; }
+  .km-bar-mark,
+  .k-text-btn { transition: none; }
   .k-cursor,
   .km-badge,
   .km-badge-done svg path,

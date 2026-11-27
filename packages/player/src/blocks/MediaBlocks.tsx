@@ -164,7 +164,7 @@ export function VideoView({
       {required > 0 && (
         <div className={`sb-watch${completed ? ' is-done' : ''}`}>
           <span className="sb-watch-track" aria-hidden="true">
-            <span style={{ width: `${completed ? 100 : Math.min(100, (watched / required) * 100)}%` }} />
+            <span style={{ transform: `scaleX(${completed ? 1 : Math.min(1, watched / required)})` }} />
           </span>
           <span className="sb-watch-text">
             {completed ? (
@@ -189,9 +189,10 @@ export function VideoView({
 
 export function AudioView({ block }: { block: BlockOf<'audio'> }) {
   const { resolveMedia, labels } = usePlayerEnv();
+  const [playing, setPlaying] = useState(false);
   return (
     <figure className="sb-media sb-audio">
-      <div className="sb-audio-card">
+      <div className={`sb-audio-card${playing ? ' is-playing' : ''}`}>
         <span className="sb-audio-wave" aria-hidden="true">
           {Array.from({ length: 5 }, (_, i) => (
             <span key={i} />
@@ -200,7 +201,15 @@ export function AudioView({ block }: { block: BlockOf<'audio'> }) {
         <div className="sb-audio-body">
           {block.caption && <figcaption>{block.caption}</figcaption>}
           {block.src ? (
-            <audio controls preload="metadata" src={resolveMedia(block.src)} aria-label={block.caption || undefined} />
+            <audio
+              controls
+              preload="metadata"
+              src={resolveMedia(block.src)}
+              aria-label={block.caption || undefined}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              onEnded={() => setPlaying(false)}
+            />
           ) : (
             <div className="sb-img-placeholder sb-audio-placeholder" aria-hidden="true" />
           )}

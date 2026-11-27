@@ -46,6 +46,9 @@ function packageTree(zip: string) {
   return [zip, '├── imsmanifest.xml', '├── index.html', '├── course.js', '├── assets/', '│   ├── player.js', '│   ├── player.css', '│   ├── fonts.css', '│   └── fonts/', '└── media/'];
 }
 
+/** A stagger that offsets only the first six items; the rest land with the sixth, so a long batch never trails. */
+const firstSix = (each: number) => (i: number) => Math.min(i, 5) * each;
+
 /** Splits a headline into words so each can drop in like a block. Spaces stay real text for screen readers. */
 function Words({ text }: { text: string }) {
   const words = text.split(' ');
@@ -113,7 +116,8 @@ export function Landing({ user }: { user: User | null }) {
           { rotation: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: q('.k-show')[0], start: 'top bottom', end: 'center 65%', scrub: 0.8 } },
         );
         gsap.from(q('.k-tag'), {
-          scale: 0,
+          scale: 0.5,
+          opacity: 0,
           rotation: () => gsap.utils.random(-20, 20),
           duration: 0.5,
           ease: 'back.out(2.5)',
@@ -126,14 +130,14 @@ export function Landing({ user }: { user: User | null }) {
         ScrollTrigger.batch(q('.k-chip'), {
           start: 'top 92%',
           once: true,
-          onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.03, overwrite: true }),
+          onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: 'back.out(2)', stagger: firstSix(0.04), overwrite: true }),
         });
 
         // Feature icons pop when their row arrives.
         ScrollTrigger.batch(q('.k-feature-icon'), {
           start: 'top 90%',
           once: true,
-          onEnter: (els) => gsap.from(els, { scale: 0, rotation: -30, duration: 0.55, ease: 'back.out(2.6)', stagger: 0.08 }),
+          onEnter: (els) => gsap.from(els, { scale: 0.4, opacity: 0, rotation: -30, duration: 0.5, ease: 'back.out(2.6)', stagger: 0.08 }),
         });
 
         // How it works: on wide screens, a block travels along the track and turns into a package, then a tick.

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { findBlock } from '@scomposer/schema';
 import { api, type CourseComment } from '../api';
@@ -12,13 +12,39 @@ import { MediaLibrary } from '../editor/MediaLibrary';
 import { A11yPanel, useA11yIssues } from '../editor/A11yPanel';
 import { Outline } from '../editor/Outline';
 import { QuizEditor } from '../editor/QuizEditor';
-import { useCourseDoc } from '../editor/useCourseDoc';
+import { useCourseDoc, type SaveStatus } from '../editor/useCourseDoc';
+
+const isPending = (s: SaveStatus) => s === 'saving' || s === 'unsaved';
+
+/**
+ * Autosave runs after almost every edit. A pending state ("Unsaved", "Saving…") shows only once it
+ * has lasted 300ms, and then stays at least 500ms, so quick saves never make the top bar flicker.
+ */
+function useSteadyStatus(status: SaveStatus) {
+  const [shown, setShown] = useState(status);
+  const shownAt = useRef(0);
+  useEffect(() => {
+    if (isPending(status)) {
+      if (isPending(shown)) return setShown(status);
+      const id = window.setTimeout(() => {
+        shownAt.current = Date.now();
+        setShown(status);
+      }, 300);
+      return () => window.clearTimeout(id);
+    }
+    const hold = isPending(shown) ? Math.max(0, 500 - (Date.now() - shownAt.current)) : 0;
+    const id = window.setTimeout(() => setShown(status), hold);
+    return () => window.clearTimeout(id);
+  }, [status, shown]);
+  return shown;
+}
 
 export function EditorPage() {
   const { courseId = '' } = useParams();
   const { t } = useI18n();
   const nav = useNavigate();
   const doc = useCourseDoc(courseId);
+  const saveStatus = useSteadyStatus(doc.status);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [blockId, setBlockId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<'settings' | 'export' | 'media' | 'a11y' | 'history' | 'comments' | null>(null);
@@ -72,7 +98,7 @@ export function EditorPage() {
 
   const lesson = course.outline.find((i) => i.id === lessonId && i.kind === 'lesson');
   const selected = blockId ? findBlock(course, blockId) : null;
-  const statusText = { saved: t.saved, saving: t.saving, unsaved: t.unsaved, error: t.saveError, conflict: t.conflict }[doc.status];
+  const statusText = { saved: t.saved, saving: t.saving, unsaved: t.unsaved, error: t.saveError, conflict: t.conflict }[saveStatus];
 
   return (
     <div className="editor">
@@ -87,7 +113,7 @@ export function EditorPage() {
           aria-label={t.courseTitle}
           onChange={(e) => doc.update((c) => void (c.title = e.target.value), 'course-title')}
         />
-        <span className={`save-status is-${doc.status}`} role="status">
+        <span className={`save-status is-${saveStatus}`} role="status">
           {doc.lockedBy ? (doc.lockedBySelf ? t.lockedSelfShort : fmt(t.lockedShort, { name: doc.lockedBy })) : doc.readOnly ? t.readOnly : statusText}
         </span>
         <div className="editor-actions">
