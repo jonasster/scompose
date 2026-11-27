@@ -9,6 +9,7 @@ import { requireUser } from '../auth';
 import { courseMembers, courses, users } from '../db';
 import type { AppEnv } from '../env';
 import { param, readJson } from '../http';
+import { copyMediaInto } from './library';
 
 const Create = z.object({ title: z.string().min(1).max(200), language: z.enum(['da', 'en']).default('da') });
 const Save = z.object({ revision: z.number().int(), doc: z.unknown() });
@@ -107,12 +108,16 @@ export function courseRoutes(app: Hono<AppEnv>) {
   });
 
   app.post('/api/courses/:id/duplicate', async (c) => {
-    const { db } = c.var;
+    const { db, storage } = c.var;
+    const me = c.var.user!;
     const id = param(c, 'id');
-    if (!(await courseRole(db, c.var.user!, id))) return c.json({ error: 'Course not found' }, 404);
+    if (!(await courseRole(db, me, id))) return c.json({ error: 'Course not found' }, 404);
     const [row] = await db.select().from(courses).where(eq(courses.id, id));
     const doc = migrateCourse(JSON.parse(row.doc));
-    const copy: Course = { ...doc, id: newId(), title: `${doc.title} (kopi)` };
+    const copyId = newId();
+    // The copy gets its own files, so it keeps working when the original's files are deleted or its sharing changes.
+    const withMedia = await copyMediaInto(db, storage, doc, copyId, me.id, async (cid) => !!(await courseRole(db, me, cid)));
+    const copy: Course = { ...withMedia, id: copyId, title: `${doc.title} (${doc.language === 'en' ? 'copy' : 'kopi'})` };
     const now = Date.now();
     await db.insert(courses).values({ id: copy.id, title: copy.title, ownerId: c.var.user!.id, doc: JSON.stringify(copy), revision: 1, createdAt: now, updatedAt: now });
     return c.json({ id: copy.id });

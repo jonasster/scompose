@@ -35,7 +35,7 @@ It was built at Aalborg University for its course teams, where teaching runs in 
 
 **Lessons from blocks.** 30 block types with more than 50 variants: text and layout, media (upload, or YouTube, Vimeo, Panopto and Kaltura), accordion, tabs, flashcards, labeled graphic, process, timeline, interactive video, branching scenarios, and eight question types as knowledge checks or graded quizzes with question banks.
 
-**Made for course teams.** Preview on desktop, tablet and phone. Send review links to subject experts, who comment without an account. An accessibility check, version history, edit locks and a shared block library.
+**Made for course teams.** Preview on desktop, tablet and phone. Send review links to subject experts, who comment without an account. An accessibility check, version history, edit locks and a shared block library. Translate a course with XLIFF in any translation tool, and move courses between installs as course files.
 
 **Your look.** Five course styles, your organisation's colours from a [brand file](brands/README.md), and an admin lock that keeps courses on brand. Danish and English in the editor and in courses.
 

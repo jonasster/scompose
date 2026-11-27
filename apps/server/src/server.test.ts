@@ -213,6 +213,47 @@ describe('server', () => {
     expect((await inject({ method: 'GET', url: '/api/library', headers: { cookie } })).json().items).toHaveLength(0);
   });
 
+  it('duplicates a course with its own copies of the files', async () => {
+    const created = (await inject({ method: 'POST', url: '/api/courses', headers: { cookie }, payload: { title: 'Original', language: 'en' } })).json();
+    const { doc, revision } = (await inject({ method: 'GET', url: `/api/courses/${created.id}`, headers: { cookie } })).json();
+    const up = (await upload(created.id, 'pic.png', 'image/png', new Uint8Array(Buffer.from('89504e470d0a1a0a', 'hex')))).json();
+    doc.outline[0].blocks.push({ id: 'img1', type: 'image', variant: 'centered', src: up.ref, alt: 'Picture', decorative: false, caption: '', html: '' });
+    await inject({ method: 'PUT', url: `/api/courses/${created.id}`, headers: { cookie }, payload: { revision, doc } });
+
+    const dup = await inject({ method: 'POST', url: `/api/courses/${created.id}/duplicate`, headers: { cookie } });
+    expect(dup.statusCode).toBe(200);
+    const copy = (await inject({ method: 'GET', url: `/api/courses/${dup.json().id}`, headers: { cookie } })).json().doc;
+    expect(copy.title).toBe('Original (copy)');
+    const src = copy.outline[0].blocks.at(-1).src;
+    expect(src).not.toBe(up.ref);
+    const copyMedia = (await inject({ method: 'GET', url: `/api/courses/${dup.json().id}/media`, headers: { cookie } })).json().media;
+    expect(copyMedia.map((m: { ref: string }) => m.ref)).toEqual([src]);
+  });
+
+  it('downloads a course file with the course and the files it uses', async () => {
+    const created = (await inject({ method: 'POST', url: '/api/courses', headers: { cookie }, payload: { title: 'Til flytning' } })).json();
+    const { doc, revision } = (await inject({ method: 'GET', url: `/api/courses/${created.id}`, headers: { cookie } })).json();
+    const png = new Uint8Array(Buffer.from('89504e470d0a1a0a', 'hex'));
+    const up = (await upload(created.id, 'pic.png', 'image/png', png)).json();
+    await inject({ method: 'PATCH', url: `/api/courses/${created.id}/media/${up.id}`, headers: { cookie }, payload: { alt: 'Briller' } });
+    await upload(created.id, 'unused.png', 'image/png', png);
+    doc.outline[0].blocks.push({ id: 'img1', type: 'image', variant: 'centered', src: up.ref, alt: 'Briller', decorative: false, caption: '', html: '' });
+    await inject({ method: 'PUT', url: `/api/courses/${created.id}`, headers: { cookie }, payload: { revision, doc } });
+
+    const res = await inject({ method: 'GET', url: `/api/courses/${created.id}/course-file`, headers: { cookie } });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-disposition']).toContain('til-flytning.scomposer.zip');
+    const zip = await JSZip.loadAsync(res.rawPayload);
+    const manifest = JSON.parse(await zip.file('course.json')!.async('string'));
+    expect(manifest).toMatchObject({ format: 'scomposer-course', version: 1, course: { id: created.id, title: 'Til flytning' } });
+    expect(manifest.media).toEqual([{ id: up.id, filename: 'pic.png', mime: 'image/png', ext: 'png', size: png.byteLength, alt: 'Briller' }]);
+    expect(new Uint8Array(await zip.file(`media/${up.id}.png`)!.async('uint8array'))).toEqual(png);
+    expect(Object.keys(zip.files).filter((f) => f.startsWith('media/'))).toHaveLength(1);
+
+    const anon = await inject({ method: 'GET', url: `/api/courses/${created.id}/course-file` });
+    expect(anon.statusCode).toBe(401);
+  });
+
   it('locks the theme to the brand when an admin turns the lock on', async () => {
     const login = await inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'admin@example.test', password: TEST_PASSWORD } });
     const adminCookie = String(login.headers['set-cookie']).split(';')[0];

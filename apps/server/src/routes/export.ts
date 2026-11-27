@@ -2,6 +2,7 @@ import type { Hono } from 'hono';
 import { eq } from 'drizzle-orm';
 import { collectMediaIds, migrateCourse, ScormVersion } from '@scomposer/schema';
 import { streamScormPackage } from '@scomposer/scorm/package';
+import { streamCourseFile } from '@scomposer/scorm/course-file';
 import { fontsUsed, packageFonts } from '@scomposer/fonts';
 import { courseRole } from '../access';
 import { courses, courseVersions, exportsLog } from '../db';
@@ -78,6 +79,31 @@ export function exportRoutes(app: Hono<AppEnv>) {
     await db.insert(courseVersions).values({ courseId: course.id, revision: row.revision, doc: row.doc, label: `Export SCORM ${version.data}`, createdBy: me.id, createdAt: now });
 
     const name = `${slugify(course.title)}-scorm${version.data.replace('.', '')}.zip`;
+    return new Response(zip.body, {
+      headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${name}"`, 'Cache-Control': 'no-store' },
+    });
+  });
+
+  /** The course and the files it uses, to import into SCOmposer again (another install, or a copy to keep). */
+  app.get('/api/courses/:id/course-file', async (c) => {
+    const { db, storage } = c.var;
+    const me = c.var.user!;
+    const id = param(c, 'id');
+    if (!(await courseRole(db, me, id))) return c.json({ error: 'Course not found' }, 404);
+    const [row] = await db.select().from(courses).where(eq(courses.id, id));
+    const course = migrateCourse(JSON.parse(row.doc));
+
+    const rows = await mediaByIds(db, collectMediaIds(course));
+    const readable = new Set<string>();
+    for (const cid of new Set(rows.map((m) => m.courseId))) {
+      if (cid === course.id || (await courseRole(db, me, cid))) readable.add(cid);
+    }
+    const media = rows
+      .filter((m) => readable.has(m.courseId))
+      .map((m) => ({ id: m.id, filename: m.filename, mime: m.mime, ext: m.ext, size: m.size, alt: m.alt ?? null, data: lazyFile(storage, m.storageKey) }));
+
+    const zip = streamCourseFile({ course, media });
+    const name = `${slugify(course.title)}.scomposer.zip`;
     return new Response(zip.body, {
       headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${name}"`, 'Cache-Control': 'no-store' },
     });

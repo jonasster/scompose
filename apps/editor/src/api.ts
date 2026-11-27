@@ -79,6 +79,8 @@ export const api = {
   saveCourse: (id: string, revision: number, doc: Course) =>
     request<{ revision: number }>('PUT', `/api/courses/${id}`, { revision, doc }),
   duplicateCourse: (id: string) => request<{ id: string }>('POST', `/api/courses/${id}/duplicate`),
+  /** a plain link (the browser downloads the streamed zip itself) */
+  courseFileUrl: (id: string) => `/api/courses/${id}/course-file`,
   deleteCourse: (id: string) => request('DELETE', `/api/courses/${id}`),
 
   members: (id: string) =>

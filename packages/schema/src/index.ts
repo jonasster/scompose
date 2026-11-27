@@ -11,3 +11,4 @@ export * from './brand';
 export * from './styles';
 export * from './questions';
 export * from './a11y';
+export * from './xliff';

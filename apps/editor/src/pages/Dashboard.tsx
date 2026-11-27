@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, type CourseSummary } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';
+import { ImportError, importCourseFile, type ImportProgress, type ImportResult } from '../courseFile';
+
+type ImportState = { status: 'busy'; progress: ImportProgress | null } | { status: 'done'; result: ImportResult } | { status: 'error'; message: string };
 
 export function Dashboard() {
   const { t, lang } = useI18n();
@@ -12,6 +15,8 @@ export function Dashboard() {
   const [title, setTitle] = useState('');
   const [language, setLanguage] = useState<'da' | 'en'>(lang);
   const [error, setError] = useState<string | null>(null);
+  const [importing, setImporting] = useState<ImportState | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const load = () =>
     api
@@ -29,15 +34,59 @@ export function Dashboard() {
     nav(`/courses/${id}`);
   };
 
+  const runImport = async (file: File) => {
+    setImporting({ status: 'busy', progress: null });
+    try {
+      const result = await importCourseFile(file, (progress) => setImporting({ status: 'busy', progress }));
+      void load();
+      if (!result.missing && !result.themeReset) {
+        nav(`/courses/${result.id}`);
+        return;
+      }
+      setImporting({ status: 'done', result });
+    } catch (e) {
+      const problem = e instanceof ImportError ? e.problem : null;
+      const message =
+        problem === 'not-a-zip'
+          ? t.importNotZip
+          : problem === 'not-a-course-file'
+            ? t.importNotCourseFile
+            : problem === 'newer-version'
+              ? t.importNewer
+              : problem === 'unsupported-compression'
+                ? t.importCompression
+                : problem === 'invalid-course'
+                  ? t.importInvalid
+                  : fmt(t.importFailed, { message: (e as Error).message });
+      setImporting({ status: 'error', message });
+    }
+  };
+
   const dateFmt = new Intl.DateTimeFormat(lang === 'da' ? 'da-DK' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
   return (
     <div className="page">
       <div className="page-head">
         <h1>{t.courses}</h1>
-        <button type="button" className="btn" onClick={() => setCreating(true)}>
-          + {t.newCourse}
-        </button>
+        <div className="row">
+          <button type="button" className="btn btn-ghost" onClick={() => fileInput.current?.click()}>
+            {t.importCourse}
+          </button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".zip,application/zip"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (file) void runImport(file);
+            }}
+          />
+          <button type="button" className="btn" onClick={() => setCreating(true)}>
+            + {t.newCourse}
+          </button>
+        </div>
       </div>
       {error && <p className="error">{error}</p>}
       {courses && courses.length === 0 && <p className="muted">{t.noCourses}</p>}
@@ -63,9 +112,12 @@ export function Dashboard() {
               >
                 {t.duplicate}
               </button>
+              <a className="btn btn-small btn-ghost" href={api.courseFileUrl(c.id)} download aria-label={t.downloadCourseFile} title={t.downloadCourseFileHelp}>
+                {t.downloadShort}
+              </a>
               <button
                 type="button"
-                className="btn btn-small btn-ghost danger"
+                className="btn btn-small btn-ghost danger course-card-delete"
                 onClick={async () => {
                   if (!window.confirm(fmt(t.confirmDelete, { title: c.title }))) return;
                   await api.deleteCourse(c.id).catch((e) => setError(e.message));
@@ -78,6 +130,43 @@ export function Dashboard() {
           </li>
         ))}
       </ul>
+
+      {importing && (
+        <Modal title={t.importingCourse} onClose={() => importing.status !== 'busy' && setImporting(null)}>
+          {importing.status === 'busy' && (
+            <div aria-live="polite">
+              <p>{importing.progress && importing.progress.total ? fmt(t.importProgress, { done: Math.min(importing.progress.done + 1, importing.progress.total), total: importing.progress.total }) : t.importReading}</p>
+              {importing.progress && importing.progress.total > 0 && (
+                <progress
+                  className="import-progress"
+                  max={1}
+                  value={(importing.progress.done + importing.progress.fraction) / importing.progress.total}
+                />
+              )}
+            </div>
+          )}
+          {importing.status === 'error' && <p className="error" role="alert">{importing.message}</p>}
+          {importing.status === 'done' && (
+            <div aria-live="polite">
+              <p>{fmt(t.importDone, { title: importing.result.title })}</p>
+              {importing.result.missing > 0 && <p className="muted">{fmt(t.importMissing, { count: importing.result.missing })}</p>}
+              {importing.result.themeReset && <p className="muted">{t.importThemeReset}</p>}
+            </div>
+          )}
+          {importing.status !== 'busy' && (
+            <div className="row end">
+              <button type="button" className="btn btn-ghost" onClick={() => setImporting(null)}>
+                {t.close}
+              </button>
+              {importing.status === 'done' && (
+                <button type="button" className="btn" onClick={() => nav(`/courses/${importing.result.id}`)}>
+                  {t.importOpen}
+                </button>
+              )}
+            </div>
+          )}
+        </Modal>
+      )}
 
       {creating && (
         <Modal title={t.newCourse} onClose={() => setCreating(false)}>

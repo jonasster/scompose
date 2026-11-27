@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./runtime": "./src/runtime.ts",
-    "./package": "./src/package.ts"
+    "./package": "./src/package.ts",
+    "./course-file": "./src/courseFile.ts"
   },
   "scripts": {
     "typecheck": "tsc -p ."

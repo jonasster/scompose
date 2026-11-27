@@ -7,6 +7,7 @@ import { CommentsDialog, HistoryDialog, openCountsByBlock } from '../editor/Coll
 import { BlockForm } from '../editor/BlockForm';
 import { CourseSettings } from '../editor/CourseSettings';
 import { ExportDialog } from '../editor/ExportDialog';
+import { TranslateDialog } from '../editor/TranslateDialog';
 import { LessonCanvas } from '../editor/LessonCanvas';
 import { MediaLibrary } from '../editor/MediaLibrary';
 import { A11yPanel, useA11yIssues } from '../editor/A11yPanel';
@@ -47,7 +48,7 @@ export function EditorPage() {
   const saveStatus = useSteadyStatus(doc.status);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [blockId, setBlockId] = useState<string | null>(null);
-  const [dialog, setDialog] = useState<'settings' | 'export' | 'media' | 'a11y' | 'history' | 'comments' | null>(null);
+  const [dialog, setDialog] = useState<'settings' | 'export' | 'media' | 'a11y' | 'history' | 'comments' | 'translate' | null>(null);
   const [comments, setComments] = useState<CourseComment[]>([]);
   const loadComments = useCallback(
     () =>
@@ -133,6 +134,9 @@ export function EditorPage() {
           </button>
           <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('history')}>
             {t.history}
+          </button>
+          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('translate')}>
+            {t.translate}
           </button>
           <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('media')}>
             {t.mediaLibrary}
@@ -268,6 +272,15 @@ export function EditorPage() {
         />
       )}
       {dialog === 'media' && <MediaLibrary course={course} readOnly={doc.readOnly} onClose={() => setDialog(null)} />}
+      {dialog === 'translate' && (
+        <TranslateDialog
+          course={course}
+          beforeExport={doc.saveNow}
+          onClose={() => setDialog(null)}
+          // a full load, so the edit lock and autosave start cleanly for the other course
+          onOpen={(id) => window.location.assign(`/courses/${id}`)}
+        />
+      )}
       {dialog === 'export' && <ExportDialog course={course} beforeExport={doc.saveNow} onClose={() => setDialog(null)} onReview={() => setDialog('a11y')} />}
     </div>
   );
