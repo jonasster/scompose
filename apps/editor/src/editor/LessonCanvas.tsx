@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   blockCatalog,
   cloneBlock,
+  findBlock,
   flattenBlocks,
   isContentBlock,
   newColumns,
@@ -11,11 +12,14 @@ import {
   type ContentBlock,
   type Course,
 } from '@scomposer/schema';
-import { BlockView, labelPacks, PlayerEnvContext, themeAttrs, themeStyle } from '@scomposer/player';
+import { BlockView, labelPacks, PlayerEnvContext, themeAttrs, themeStyle, type EditFieldSpec } from '@scomposer/player';
+import { InlineField } from './InlineField';
 import { api, resolveMedia, type CourseSummary } from '../api';
 import { SaveToLibraryDialog } from './Library';
 import { fmt, useI18n } from '../i18n';
 import { InsertMenu } from './InsertMenu';
+import { Menu } from './Menu';
+import { DragDots } from './fields';
 import { useDragReorder } from './useDragReorder';
 
 interface Props {
@@ -39,6 +43,19 @@ export function blockLabel(block: Block, lang: 'da' | 'en') {
     blockCatalog.find((e) => e.type === block.type && 'variant' in block && e.key === (block as { variant: string }).variant) ??
     blockCatalog.find((e) => e.type === block.type);
   return entry?.label[lang] ?? block.type;
+}
+
+/**
+ * Writes one field of a block, following a path of keys and item ids (see EditFieldSpec):
+ * ['items', 'k3j9', 'html'] is the html of the item with id k3j9.
+ */
+export function setField(block: Block, path: string[], value: string) {
+  let cur: unknown = block;
+  for (const seg of path.slice(0, -1)) {
+    cur = Array.isArray(cur) ? cur.find((x: { id?: string }) => x.id === seg) : (cur as Record<string, unknown>)?.[seg];
+    if (cur == null) return;
+  }
+  (cur as Record<string, unknown>)[path[path.length - 1]] = value;
 }
 
 /** Where a new block goes: top level of the lesson, or inside a column. */
@@ -170,6 +187,31 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
   }, [lesson.blocks]);
   const numberOf = (id: string) => numbers.get(id) ?? 1;
 
+  /** ✎: select the block and put the caret in its first text on the canvas, if it has any (the keyboard's way in). */
+  const editBlock = (id: string, from: HTMLElement) => {
+    onSelectBlock(id);
+    const holder = from.closest<HTMLElement>('.canvas-cell, .canvas-block');
+    requestAnimationFrame(() => holder?.querySelector<HTMLElement>('.canvas-block-preview [data-edit-field], .canvas-gate [data-edit-field], .canvas-cell [data-edit-field]')?.focus());
+  };
+
+  // Text typed on the canvas: written into the block like the panel does, one undo step per field.
+  const editField = (spec: EditFieldSpec) => {
+    const hit = findBlock(course, spec.blockId);
+    return (
+      <InlineField
+        key={`${spec.blockId}:${spec.path.join('.')}`}
+        spec={spec}
+        blockName={hit ? blockLabel(hit.block, lang) : ''}
+        onChange={(v) =>
+          update((c) => {
+            const target = findBlock(c, spec.blockId);
+            if (target) setField(target.block, spec.path, v);
+          }, `${spec.blockId}-${spec.path.join('-')}`)
+        }
+      />
+    );
+  };
+
   /** Toolbar + selection frame for a block inside a column. */
   const renderCell = (columns: ColumnsBlock) => (child: ContentBlock, col: number, index: number, content: ReactNode) => {
     const selected = child.id === selectedBlockId;
@@ -180,6 +222,26 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
         const target = b.columns[toCol].blocks;
         target.splice(Math.min(index, target.length), 0, moved);
       });
+    const duplicate = () => {
+      const copy = cloneBlock(child);
+      withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index + 1, 0, copy));
+      onSelectBlock(copy.id);
+    };
+    const remove = () => {
+      withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index, 1));
+      if (selected) onSelectBlock(null);
+    };
+    /** The block leaves the columns and goes into the lesson right after them. */
+    const takeOut = () => {
+      withLesson((l) => {
+        const at = l.blocks.findIndex((x) => x.id === columns.id);
+        const b = l.blocks[at];
+        if (b?.type !== 'columns') return;
+        const [moved] = b.columns[col].blocks.splice(index, 1);
+        if (moved) l.blocks.splice(at + 1, 0, moved);
+      });
+      onSelectBlock(child.id);
+    };
     return (
       <div
         className={`canvas-cell${selected ? ' is-selected' : ''}`}
@@ -191,43 +253,41 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
         {!readOnly && (
           <div className="block-toolbar cell-toolbar" onClick={(e) => e.stopPropagation()}>
             <span className="block-name">{blockLabel(child, lang)}</span>
-            <button type="button" className="icon-btn" disabled={col === 0} onClick={() => moveTo(col - 1)} aria-label={t.moveLeft} title={t.moveLeft}>
-              ←
+            <button type="button" className="icon-btn edit-btn" onClick={(e) => editBlock(child.id, e.currentTarget)} aria-label={t.edit} title={t.edit}>
+              ✎
             </button>
-            <button type="button" className="icon-btn" disabled={index === 0} onClick={() => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index - 1, 0, b.columns[col].blocks.splice(index, 1)[0]))} aria-label={t.moveUp} title={t.moveUp}>
+            {/* in a narrow column only edit and "⋯" show; the rest is in the menu (see .cell-wide) */}
+            <button type="button" className="icon-btn cell-wide" disabled={index === 0} onClick={() => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index - 1, 0, b.columns[col].blocks.splice(index, 1)[0]))} aria-label={t.moveUp} title={t.moveUp}>
               ↑
             </button>
-            <button type="button" className="icon-btn" disabled={index === count - 1} onClick={() => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index + 1, 0, b.columns[col].blocks.splice(index, 1)[0]))} aria-label={t.moveDown} title={t.moveDown}>
+            <button type="button" className="icon-btn cell-wide" disabled={index === count - 1} onClick={() => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index + 1, 0, b.columns[col].blocks.splice(index, 1)[0]))} aria-label={t.moveDown} title={t.moveDown}>
               ↓
             </button>
-            <button type="button" className="icon-btn" disabled={col === columns.columns.length - 1} onClick={() => moveTo(col + 1)} aria-label={t.moveRight} title={t.moveRight}>
-              →
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={t.duplicate}
-              title={t.duplicate}
-              onClick={() => {
-                const copy = cloneBlock(child);
-                withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index + 1, 0, copy));
-                onSelectBlock(copy.id);
-              }}
-            >
+            <button type="button" className="icon-btn cell-wide" aria-label={t.duplicate} title={t.duplicate} onClick={duplicate}>
               ⧉
             </button>
-            <button
-              type="button"
-              className="icon-btn danger"
-              aria-label={t.delete}
-              title={t.delete}
-              onClick={() => {
-                withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index, 1));
-                if (selected) onSelectBlock(null);
-              }}
-            >
+            <button type="button" className="icon-btn danger cell-wide" aria-label={t.delete} title={t.delete} onClick={remove}>
               ✕
             </button>
+            <Menu
+              label={`${t.moreActions}: ${blockLabel(child, lang)}`}
+              title={t.moreActions}
+              className="icon-btn dots-btn"
+              align="end"
+              items={[
+                { label: t.moveLeft, disabled: col === 0, onSelect: () => moveTo(col - 1) },
+                { label: t.moveRight, disabled: col === columns.columns.length - 1, onSelect: () => moveTo(col + 1) },
+                { label: t.takeOutOfColumns, onSelect: takeOut },
+                { label: t.saveToLibrary, separator: true, onSelect: () => setSaving(child) },
+                // in a narrow column these are only here
+                { label: t.moveUp, className: 'cell-narrow', separator: true, disabled: index === 0, onSelect: () => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index - 1, 0, b.columns[col].blocks.splice(index, 1)[0])) },
+                { label: t.moveDown, className: 'cell-narrow', disabled: index === count - 1, onSelect: () => withColumns(columns.id, (b) => void b.columns[col].blocks.splice(index + 1, 0, b.columns[col].blocks.splice(index, 1)[0])) },
+                { label: t.duplicate, className: 'cell-narrow', onSelect: duplicate },
+                { label: t.delete, className: 'cell-narrow', danger: true, onSelect: remove },
+              ]}
+            >
+              ⋯
+            </Menu>
           </div>
         )}
         {content}
@@ -250,7 +310,7 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
   };
 
   return (
-    <PlayerEnvContext.Provider value={{ labels: labelPacks[course.language], resolveMedia, editing: true }}>
+    <PlayerEnvContext.Provider value={{ labels: labelPacks[course.language], resolveMedia, editing: true, editField: readOnly ? undefined : editField }}>
       <div className="canvas sb-player" style={themeStyle(course.theme)} {...themeAttrs(course.theme)}>
         {notice && (
           <p className="canvas-notice" role="status">
@@ -314,27 +374,12 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
                       aria-hidden="true"
                       {...drag.source(i, () => document.getElementById(`canvas-${block.id}`))}
                     >
-                      ⠿
+                      <DragDots />
                     </span>
                     <span className="block-name">{blockLabel(block, lang)}</span>
-                    <button type="button" className="icon-btn" onClick={() => onSelectBlock(block.id)} aria-label={t.edit} title={t.edit}>
+                    <button type="button" className="icon-btn edit-btn" onClick={(e) => editBlock(block.id, e.currentTarget)} aria-label={t.edit} title={t.edit}>
                       ✎
                     </button>
-                    {isContentBlock(block) && (
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        aria-label={t.wrapInColumns}
-                        title={t.wrapInColumns}
-                        onClick={() => {
-                          const wrapped = newColumns('50-50', (c) => (c === 0 ? [block] : []));
-                          withLesson((l) => void l.blocks.splice(i, 1, structuredClone(wrapped)));
-                          onSelectBlock(wrapped.id);
-                        }}
-                      >
-                        ▥
-                      </button>
-                    )}
                     <button type="button" className="icon-btn" disabled={i === 0} aria-label={t.moveUp} title={t.moveUp} onClick={() => withLesson((l) => void l.blocks.splice(i - 1, 0, l.blocks.splice(i, 1)[0]))}>
                       ↑
                     </button>
@@ -363,19 +408,6 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
                     </button>
                     <button
                       type="button"
-                      className="icon-btn"
-                      aria-label={t.moveToLesson}
-                      title={t.moveToLesson}
-                      aria-expanded={transferFor === block.id}
-                      onClick={() => setTransferFor(transferFor === block.id ? null : block.id)}
-                    >
-                      ⇄
-                    </button>
-                    <button type="button" className="icon-btn" aria-label={t.saveToLibrary} title={t.saveToLibrary} onClick={() => setSaving(block)}>
-                      ☆
-                    </button>
-                    <button
-                      type="button"
                       className="icon-btn danger"
                       aria-label={t.delete}
                       title={t.delete}
@@ -386,8 +418,61 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
                     >
                       ✕
                     </button>
+                    <Menu
+                      label={`${t.moreActions}: ${blockLabel(block, lang)}`}
+                      title={t.moreActions}
+                      className="icon-btn dots-btn"
+                      align="end"
+                      items={[
+                        isContentBlock(block) && {
+                          label: t.wrapInColumns,
+                          onSelect: () => {
+                            const wrapped = newColumns('50-50', (c) => (c === 0 ? [block] : []));
+                            withLesson((l) => void l.blocks.splice(i, 1, structuredClone(wrapped)));
+                            onSelectBlock(wrapped.id);
+                          },
+                        },
+                        { label: t.moveToLesson, onSelect: () => setTransferFor(block.id) },
+                        { label: t.saveToLibrary, onSelect: () => setSaving(block) },
+                      ]}
+                    >
+                      ⋯
+                    </Menu>
                     {transferFor === block.id && (
-                      <div className="transfer-menu" role="dialog" aria-label={t.moveToLesson}>
+                      <div
+                        className="transfer-menu"
+                        role="dialog"
+                        aria-label={t.moveToLesson}
+                        ref={(el) => {
+                          // opened from the "⋯" menu: focus its first choice
+                          if (el && !el.contains(document.activeElement)) (el.querySelector<HTMLElement>('select') ?? el.querySelector<HTMLElement>('.transfer-head button'))?.focus();
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Escape') {
+                            e.stopPropagation();
+                            // back to the "⋯" button it was opened from
+                            e.currentTarget.parentElement?.querySelector<HTMLButtonElement>('.dots-btn')?.focus();
+                            setTransferFor(null);
+                          }
+                        }}
+                        onBlur={(e) => {
+                          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setTransferFor(null);
+                        }}
+                      >
+                        <div className="transfer-head">
+                          <strong>{t.moveToLesson}</strong>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            aria-label={t.close}
+                            onClick={(e) => {
+                              e.currentTarget.closest('.block-toolbar')?.querySelector<HTMLButtonElement>('.dots-btn')?.focus();
+                              setTransferFor(null);
+                            }}
+                          >
+                            ✕
+                          </button>
+                        </div>
                         {otherLessons.length > 0 && (
                           <>
                             <label className="field-label" htmlFor={`transfer-${block.id}`}>
@@ -437,9 +522,13 @@ export function LessonCanvas({ course, lesson, selectedBlockId, onSelectBlock, u
                 )}
                 {block.type === 'continue' ? (
                   <div className="sb-container sb-gate canvas-gate">
-                    <span className="sb-btn" aria-hidden="true">
-                      {block.label || labelPacks[course.language].continue}
-                    </span>
+                    {readOnly ? (
+                      <span className="sb-btn" aria-hidden="true">
+                        {block.label || labelPacks[course.language].continue}
+                      </span>
+                    ) : (
+                      <span className="sb-btn">{editField({ blockId: block.id, path: ['label'], value: block.label, kind: 'line', role: 'label' })}</span>
+                    )}
                     <p className="sb-hint">{t.continueGate}</p>
                   </div>
                 ) : (

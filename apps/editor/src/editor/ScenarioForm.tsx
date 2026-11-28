@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { checkScenario, maxScenarioPoints, newId, sceneExcerpt, type BlockOf } from '@scomposer/schema';
 import { fmt, useI18n } from '../i18n';
-import { Checkbox, ItemTools, move, TextInput } from './fields';
+import { ItemTools, move, TextInput, Toggle } from './fields';
 import { MediaField } from './MediaField';
 
 // React Flow is only needed once an author opens the graph, so it loads on demand.
@@ -63,8 +63,8 @@ export function ScenarioForm({ courseId, block, change }: Props) {
         </button>
       </div>
       <ScenarioProblems block={block} />
-      <Checkbox label={t.requireSuccess} checked={block.requireSuccess} onChange={(v) => change((b) => void (b.requireSuccess = v))} />
-      <Checkbox label={t.showScore} checked={block.showScore} onChange={(v) => change((b) => void (b.showScore = v))} />
+      <Toggle label={t.requireSuccess} checked={block.requireSuccess} onChange={(v) => change((b) => void (b.requireSuccess = v))} />
+      <Toggle label={t.showScore} checked={block.showScore} onChange={(v) => change((b) => void (b.showScore = v))} />
       {block.showScore && <p className="field-help">{fmt(t.showScoreHelp, { max: maxScenarioPoints(block) })}</p>}
 
       <fieldset className="field">

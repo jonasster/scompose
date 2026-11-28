@@ -76,6 +76,9 @@ test('every lesson: each Tab stop is visible and shows focus, and Tab reaches ev
       await page.getByRole('button', { name: /Start quiz/ }).focus();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('button', { name: /Start quiz/ })).toHaveCount(0);
+      // The quiz moves focus to its question counter on the next frame; let that land before starting
+      // from the top, or it can arrive mid-walk (it did under a full suite's load).
+      await expect(page.locator('.sb-quiz-counter')).toBeFocused();
     }
     await page.locator('body').focus();
     const expected = await tabbableCount(page);

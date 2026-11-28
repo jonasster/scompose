@@ -140,9 +140,35 @@ test('editor: dashboard, editor, insert menu and dialogs', async ({ page }) => {
       await expect(page.getByText('Saved', { exact: true })).toBeVisible();
     }],
   ];
-  for (const name of ['Settings', 'Media', 'History', 'Translate', 'Comments', 'Export']) {
+  // Text being edited on the canvas, with the floating toolbar over a selection.
+  checks.push(['canvas · editing text', async () => {
+    const field = page.locator('.canvas [data-edit-field][aria-multiline="true"]').first();
+    await field.click();
+    await page.keyboard.press('Control+Home');
+    await page.keyboard.press('Shift+End');
+    await expect(page.getByRole('toolbar', { name: 'Formatting' })).toBeVisible();
+  }]);
+  checks.push(['close editing', async () => {
+    await page.keyboard.press('Escape');
+  }]);
+  // The open menus themselves, then each dialog (most are opened from the Course and Review menus).
+  for (const menu of ['Review', 'Course']) {
+    checks.push([`menu: ${menu}`, async () => {
+      await page.getByRole('button', { name: new RegExp(`^${menu}`) }).click();
+      await expect(page.getByRole('menu')).toBeVisible();
+    }, '[role="menu"]']);
+    checks.push([`close ${menu}`, async () => {
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('menu')).toHaveCount(0);
+    }]);
+  }
+  const inMenu: Record<string, string> = { 'Course details': 'Course', Design: 'Course', 'Progress & LMS': 'Course', Sharing: 'Course', Media: 'Course', Translate: 'Course', History: 'Review', Comments: 'Review' };
+  for (const name of ['Course details', 'Design', 'Progress & LMS', 'Sharing', 'Media', 'History', 'Translate', 'Comments', 'Export']) {
     checks.push([`dialog: ${name}`, async () => {
-      await page.getByRole('button', { name, exact: true }).first().click();
+      if (inMenu[name]) {
+        await page.getByRole('button', { name: new RegExp(`^${inMenu[name]}`) }).click();
+        await page.getByRole('menuitem', { name: new RegExp(`^${name}`) }).click();
+      } else await page.getByRole('button', { name, exact: true }).first().click();
       await expect(page.locator('dialog[open]')).toBeVisible();
     }, 'dialog[open]']);
     checks.push([`close ${name}`, async () => {
@@ -150,6 +176,17 @@ test('editor: dashboard, editor, insert menu and dialogs', async ({ page }) => {
       await expect(page.locator('dialog[open]')).toHaveCount(0);
     }]);
   }
+  // The scenario editor (diagram, then list view), on the demo course's branching scenario.
+  checks.push(['scenario editor', async () => {
+    await page.locator('.outline-item', { hasText: 'A spill at the fume hood' }).click();
+    await page.locator('.canvas-block', { has: page.locator('.sb-scenario, [class*="scn"]') }).first().click();
+    await page.getByRole('button', { name: 'Open scenario editor' }).click();
+    await expect(page.locator('dialog.modal-full[open] .react-flow__node').first()).toBeVisible();
+  }, 'dialog[open]']);
+  checks.push(['scenario editor · list', async () => {
+    await page.locator('dialog[open]').getByRole('group', { name: 'View' }).getByText('List', { exact: true }).click();
+    await expect(page.locator('dialog[open] .scn-list')).toBeVisible();
+  }, 'dialog[open]']);
   for (const [where, act, include] of checks) {
     await act();
     if (where.startsWith('close')) continue;

@@ -25,7 +25,8 @@ test('an author downloads XLIFF, loads the translation and gets a translated cop
   expect((await page.request.put(`/api/courses/${id}`, { data: { revision, doc } })).ok()).toBeTruthy();
 
   await page.goto(`/courses/${id}`);
-  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  await page.getByRole('button', { name: 'Course', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Translate' }).click();
   const dialog = page.getByRole('dialog', { name: 'Translate the course' });
   await expect(dialog.getByLabel('Translate into')).toHaveValue('en');
   const [download] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('button', { name: 'Download XLIFF file' }).click()]);
@@ -78,7 +79,8 @@ test('a translation for another course is refused and nothing is created', async
   );
   const before = (await (await page.request.get('/api/courses')).json()).courses.length;
   await page.goto(`/courses/${b}`);
-  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  await page.getByRole('button', { name: 'Course', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Translate' }).click();
   const dialog = page.getByRole('dialog', { name: 'Translate the course' });
   await dialog.locator('input[type=file]').setInputFiles(file);
   await expect(dialog.getByRole('alert')).toHaveText('The file was downloaded from another course. Open the course it belongs to and load it there.');

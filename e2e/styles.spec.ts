@@ -22,8 +22,9 @@ test('an author switches a course to Signal (light) and back to Campus', async (
   await expect(canvas).toHaveAttribute('data-sb-style', 'campus');
 
   // Pick Signal, then its light version and the cyan accent.
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await page.getByRole('tab', { name: 'Design' }).click();
+  await page.getByRole('button', { name: 'Course', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Design' }).click(); // opens Course settings on its Design tab
+  await expect(page.getByRole('tab', { name: 'Design' })).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('radio', { name: /^Signal/ }).click();
   await expect(page.getByRole('radio', { name: /^Signal/ })).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByText('IBM Plex Sans + IBM Plex Mono')).toBeVisible();
@@ -52,8 +53,9 @@ test('an author switches a course to Signal (light) and back to Campus', async (
 
   // Back to Campus restores the brand's default fonts and colour.
   await page.goto(`/courses/${id}`);
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await page.getByRole('tab', { name: 'Design' }).click();
+  await page.getByRole('button', { name: 'Course', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Design' }).click(); // opens Course settings on its Design tab
+  await expect(page.getByRole('tab', { name: 'Design' })).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('radio', { name: /^Campus/ }).click();
   await expect(page.locator('.canvas.sb-player')).toHaveAttribute('data-sb-style', 'campus');
   await expect(page.getByText('Typefaces', { exact: true }).first()).toBeVisible();

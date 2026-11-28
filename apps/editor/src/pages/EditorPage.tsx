@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { findBlock } from '@scomposer/schema';
+import { effectiveAccent, findBlock } from '@scomposer/schema';
 import { api, type CourseComment } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { CommentsDialog, HistoryDialog, openCountsByBlock } from '../editor/Collab';
-import { BlockForm } from '../editor/BlockForm';
-import { CourseSettings } from '../editor/CourseSettings';
+import { BlockForm, blockHead } from '../editor/BlockForm';
+import { CourseSettings, type SettingsTab } from '../editor/CourseSettings';
 import { ExportDialog } from '../editor/ExportDialog';
 import { TranslateDialog } from '../editor/TranslateDialog';
 import { LogoMark } from '../LogoMark';
+import { Menu } from '../editor/Menu';
 import { LessonCanvas } from '../editor/LessonCanvas';
 import { MediaLibrary } from '../editor/MediaLibrary';
 import { A11yPanel, useA11yIssues } from '../editor/A11yPanel';
@@ -43,13 +44,18 @@ function useSteadyStatus(status: SaveStatus) {
 
 export function EditorPage() {
   const { courseId = '' } = useParams();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const nav = useNavigate();
   const doc = useCourseDoc(courseId);
   const saveStatus = useSteadyStatus(doc.status);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [blockId, setBlockId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<'settings' | 'export' | 'media' | 'a11y' | 'history' | 'comments' | 'translate' | null>(null);
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('general');
+  const openSettings = (tab: SettingsTab) => {
+    setSettingsTab(tab);
+    setDialog('settings');
+  };
   const [comments, setComments] = useState<CourseComment[]>([]);
   const loadComments = useCallback(
     () =>
@@ -100,6 +106,7 @@ export function EditorPage() {
 
   const lesson = course.outline.find((i) => i.id === lessonId && i.kind === 'lesson');
   const selected = blockId ? findBlock(course, blockId) : null;
+  const head = selected ? blockHead(selected.block, lang) : null;
   const statusText = { saved: t.saved, saving: t.saving, unsaved: t.unsaved, error: t.saveError, conflict: t.conflict }[saveStatus];
 
   return (
@@ -129,22 +136,34 @@ export function EditorPage() {
             {t.a11yCheck}
             {a11yCount > 0 && <span className="a11y-count">{a11yCount}</span>}
           </button>
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('comments')}>
-            {t.comments}
+          {/* Occasional work goes in two menus: reviewing the course, and the course as a whole. */}
+          <Menu
+            items={[
+              { label: t.comments, badge: openComments > 0 ? openComments : undefined, onSelect: () => setDialog('comments') },
+              { label: t.history, onSelect: () => setDialog('history') },
+            ]}
+          >
+            {t.review}
             {openComments > 0 && <span className="a11y-count comment-count">{openComments}</span>}
-          </button>
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('history')}>
-            {t.history}
-          </button>
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('translate')}>
-            {t.translate}
-          </button>
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('media')}>
-            {t.mediaLibrary}
-          </button>
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => setDialog('settings')}>
-            {t.settings}
-          </button>
+            <span className="menu-caret" aria-hidden="true" />
+          </Menu>
+          <Menu
+            align="end"
+            items={[
+              // one item per settings tab, so the menu says where things are
+              ...([
+                ['general', t.courseDetails],
+                ['design', t.design],
+                ['tracking', t.tracking],
+                ['sharing', t.sharing],
+              ] as [SettingsTab, string][]).map(([tab, label]) => ({ label, onSelect: () => openSettings(tab) })),
+              { label: t.mediaLibrary, separator: true, onSelect: () => setDialog('media') },
+              { label: t.translate, onSelect: () => setDialog('translate') },
+            ]}
+          >
+            {t.courseMenu}
+            <span className="menu-caret" aria-hidden="true" />
+          </Menu>
           <button
             type="button"
             className="btn btn-small btn-ghost"
@@ -212,7 +231,11 @@ export function EditorPage() {
         {selected && (
           <aside className="editor-panel" aria-label={t.blockSettings}>
             <header className="panel-head">
-              <h2 className="panel-title">{t.blockSettings}</h2>
+              <h2 className="panel-block-name">
+                <span className={`insert-icon fam-${head!.family}`} aria-hidden="true" />
+                {head!.name}
+                <span className="sr-only">: {t.blockSettings}</span>
+              </h2>
               <button type="button" className="icon-btn" onClick={() => setBlockId(null)} aria-label={t.close}>
                 ✕
               </button>
@@ -221,6 +244,7 @@ export function EditorPage() {
               <BlockForm
                 key={selected.block.id}
                 courseId={course.id}
+                accent={effectiveAccent(course.theme)}
                 block={selected.block}
                 inColumn={!!selected.parent}
                 change={(fn, key) =>
@@ -244,7 +268,7 @@ export function EditorPage() {
       </div>
 
       {dialog === 'settings' && (
-        <CourseSettings course={course} update={doc.update} isOwner={doc.role === 'owner'} onClose={() => setDialog(null)} />
+        <CourseSettings course={course} update={doc.update} isOwner={doc.role === 'owner'} initialTab={settingsTab} onClose={() => setDialog(null)} />
       )}
       {dialog === 'a11y' && (
         <A11yPanel

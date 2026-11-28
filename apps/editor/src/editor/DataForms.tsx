@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { EMBED_SITES, newId, toToolEmbedUrl, type BlockOf } from '@scomposer/schema';
 import { fmt, useI18n } from '../i18n';
-import { Checkbox, NumberInput, RadioGroup, TextInput } from './fields';
+import { Segmented, Stepper, TextInput, Toggle } from './fields';
 
 type Change<T> = (fn: (b: T) => void, key?: string) => void;
 
@@ -14,8 +14,8 @@ export function TableForm({ block, change }: { block: BlockOf<'table'>; change: 
   return (
     <>
       <TextInput label={t.tableCaption} help={t.tableCaptionHelp} value={block.caption} onChange={(v) => change((b) => void (b.caption = v), k('cap'))} />
-      <Checkbox label={t.tableHeaderRow} checked={block.headerRow} onChange={(v) => change((b) => void (b.headerRow = v))} />
-      <Checkbox label={t.tableHeaderColumn} checked={block.headerColumn} onChange={(v) => change((b) => void (b.headerColumn = v))} />
+      <Toggle label={t.tableHeaderRow} checked={block.headerRow} onChange={(v) => change((b) => void (b.headerRow = v))} />
+      <Toggle label={t.tableHeaderColumn} checked={block.headerColumn} onChange={(v) => change((b) => void (b.headerColumn = v))} />
       <div className="field">
         <span className="field-label">{fmt(t.tableSize, { rows: grid.length, cols })}</span>
         <div className="table-edit" style={{ gridTemplateColumns: `repeat(${cols}, minmax(90px, 1fr)) 28px` }}>
@@ -107,7 +107,7 @@ export function EmbedForm({ block, change }: { block: BlockOf<'embed'>; change: 
       </p>
       <TextInput label={t.embedTitle} help={t.embedTitleHelp} value={block.title} onChange={(v) => change((b) => void (b.title = v), k('title'))} />
       {ok && !block.title.trim() && <p className="error">{t.embedTitleMissing}</p>}
-      <NumberInput label={t.embedHeight} min={200} max={1200} value={block.height} onChange={(v) => change((b) => void (b.height = v), k('h'))} />
+      <Stepper label={t.embedHeight} min={200} max={1200} step={50} unit="px" value={block.height} onChange={(v) => change((b) => void (b.height = v), k('h'))} />
     </>
   );
 }
@@ -166,7 +166,7 @@ export function ChartForm({ block, change }: { block: BlockOf<'chart'>; change: 
 
   return (
     <>
-      <RadioGroup
+      <Segmented
         label={t.chartType}
         value={block.variant}
         options={[
@@ -179,7 +179,7 @@ export function ChartForm({ block, change }: { block: BlockOf<'chart'>; change: 
       <TextInput label={t.chartTitle} value={block.title} onChange={(v) => change((b) => void (b.title = v), k('title'))} />
       <TextInput label={t.chartDescription} help={t.chartDescriptionHelp} value={block.description} onChange={(v) => change((b) => void (b.description = v), k('desc'))} />
       <TextInput label={t.chartUnit} help={t.chartUnitHelp} value={block.unit} onChange={(v) => change((b) => void (b.unit = v), k('unit'))} />
-      <Checkbox label={t.chartShowValues} checked={block.showValues} onChange={(v) => change((b) => void (b.showValues = v))} />
+      <Toggle label={t.chartShowValues} checked={block.showValues} onChange={(v) => change((b) => void (b.showValues = v))} />
 
       <div className="field">
         <span className="field-label">{t.chartData}</span>

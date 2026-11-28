@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { BlockOf } from '@scomposer/schema';
 import { toEmbedUrl } from '@scomposer/schema/embed';
 import { fmt } from '../labels';
-import { safeHtml, usePlayerEnv } from '../context';
+import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { IconCheck, IconX, IconZoom } from '../Icons';
 
 export function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
@@ -32,7 +32,9 @@ export function Lightbox({ src, alt, onClose }: { src: string; alt: string; onCl
 }
 
 export function ImageView({ block }: { block: BlockOf<'image'> }) {
-  const { resolveMedia, editing, labels } = usePlayerEnv();
+  const env = usePlayerEnv();
+  const { resolveMedia, editing, labels } = env;
+  const text = richField(env, { blockId: block.id, path: ['html'], value: block.html, role: 'text' });
   const [zoom, setZoom] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const src = block.src ? resolveMedia(block.src) : '';
@@ -43,7 +45,7 @@ export function ImageView({ block }: { block: BlockOf<'image'> }) {
       <div className={`sb-hero${src ? '' : ' is-empty'}`}>
         {src && <img className="sb-hero-img" src={src} alt={alt} role={block.decorative ? 'presentation' : undefined} />}
         <div className="sb-hero-text">
-          <div className="sb-container sb-rich sb-prose" dangerouslySetInnerHTML={safeHtml(block.html)} />
+          <div className="sb-container sb-rich sb-prose" {...text} />
         </div>
       </div>
     );
@@ -64,7 +66,7 @@ export function ImageView({ block }: { block: BlockOf<'image'> }) {
   const figure = (
     <figure className="sb-figure">
       {img}
-      {block.caption && <figcaption>{block.caption}</figcaption>}
+      {showField(env, block.caption) && <figcaption>{lineField(env, { blockId: block.id, path: ['caption'], value: block.caption, role: 'caption' })}</figcaption>}
       {zoom && <Lightbox src={src} alt={alt} onClose={() => setZoom(false)} />}
     </figure>
   );
@@ -72,7 +74,7 @@ export function ImageView({ block }: { block: BlockOf<'image'> }) {
     return (
       <div className={`sb-image-text sb-image-${block.variant}`}>
         {figure}
-        <div className="sb-rich sb-prose" dangerouslySetInnerHTML={safeHtml(block.html)} />
+        <div className="sb-rich sb-prose" {...text} />
       </div>
     );
   }

@@ -4,22 +4,26 @@ import { api } from '../api';
 import { useBrand } from '../brand';
 import { useI18n } from '../i18n';
 import { Modal } from '../Modal';
-import { NumberInput, RadioGroup, Select, TextArea, TextInput } from './fields';
+import { Segmented, Stepper, TextArea, TextInput, VariantTiles } from './fields';
+import { shapeArt } from './variantArt';
 import { AccentPicker } from './AccentPicker';
 import { FontPicker } from './FontPicker';
 import { StylePicker } from './StylePicker';
 import { MediaField } from './MediaField';
+
+export type SettingsTab = 'general' | 'design' | 'tracking' | 'sharing';
+type Tab = SettingsTab;
 
 interface Props {
   course: Course;
   update: (fn: (c: Course) => void, key?: string) => void;
   isOwner: boolean;
   onClose: () => void;
+  /** the tab it opens on (the Course menu has one item per tab) */
+  initialTab?: SettingsTab;
 }
 
-type Tab = 'general' | 'design' | 'tracking' | 'sharing';
-
-export function CourseSettings({ course, update, isOwner, onClose }: Props) {
+export function CourseSettings({ course, update, isOwner, onClose, initialTab = 'general' }: Props) {
   const { t } = useI18n();
   const [lock, setLock] = useState<BrandLock>(DEFAULT_BRAND_LOCK);
   useEffect(() => {
@@ -27,7 +31,7 @@ export function CourseSettings({ course, update, isOwner, onClose }: Props) {
   }, []);
   const brand = useBrand();
   const brandIssues = themeProblems(course.theme, lock, brand);
-  const [tab, setTab] = useState<Tab>('general');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const tabs: [Tab, string][] = [
     ['general', t.general],
     ['design', t.design],
@@ -50,7 +54,7 @@ export function CourseSettings({ course, update, isOwner, onClose }: Props) {
             <TextInput label={t.courseTitle} value={course.title} onChange={(v) => update((c) => void (c.title = v), 'title')} />
             <TextArea label={t.description} value={course.description} onChange={(v) => update((c) => void (c.description = v), 'desc')} />
             <TextInput label={t.author} value={course.author} onChange={(v) => update((c) => void (c.author = v), 'author')} />
-            <Select
+            <Segmented
               label={t.courseLanguage}
               value={course.language}
               onChange={(v) => update((c) => void (c.language = v))}
@@ -71,14 +75,14 @@ export function CourseSettings({ course, update, isOwner, onClose }: Props) {
                 <FontPicker locked={lock.locked} value={course.theme.fonts} accent={course.theme.accent} onChange={(v) => update((c) => void (c.theme.fonts = v))} />
               </>
             )}
-            <RadioGroup
+            <VariantTiles
               label={t.shape}
               value={course.theme.shape}
               onChange={(v) => update((c) => void (c.theme.shape = v))}
               options={[
-                ['soft', t.shapeSoft],
-                ['round', t.shapeRound],
-                ['sharp', t.shapeSharp],
+                { value: 'soft', label: t.shapeSoft, art: shapeArt.soft },
+                { value: 'round', label: t.shapeRound, art: shapeArt.round },
+                { value: 'sharp', label: t.shapeSharp, art: shapeArt.sharp },
               ]}
             />
             <MediaField courseId={course.id} kind="image" accept="image/*" label={t.coverImage} value={course.theme.coverImage} onChange={(v) => update((c) => void (c.theme.coverImage = v))} />
@@ -86,33 +90,38 @@ export function CourseSettings({ course, update, isOwner, onClose }: Props) {
         )}
         {tab === 'tracking' && (
           <>
-            <RadioGroup
+            {/* short names on the segments; the chosen one's full sentence below */}
+            <Segmented
               label={t.navigation}
               value={course.settings.navigation}
+              help={course.settings.navigation === 'free' ? t.navFree : t.navRestricted}
               onChange={(v) => update((c) => void (c.settings.navigation = v))}
               options={[
-                ['free', t.navFree],
-                ['restricted', t.navRestricted],
+                ['free', t.navFreeShort],
+                ['restricted', t.navOrderShort],
               ]}
             />
-            <RadioGroup
+            <Segmented
               label={t.completion}
               value={course.settings.completion.mode}
+              help={`${t.completion.replace(/\s*…$/, '')} ${{ lessons: t.compLessons, quiz: t.compQuiz, both: t.compBoth }[course.settings.completion.mode]}.`}
               onChange={(v) => update((c) => void (c.settings.completion.mode = v))}
               options={[
-                ['lessons', t.compLessons],
-                ['quiz', t.compQuiz],
-                ['both', t.compBoth],
+                ['lessons', t.compLessonsShort],
+                ['quiz', t.compQuizShort],
+                ['both', t.compBothShort],
               ]}
             />
             {course.settings.completion.mode !== 'quiz' && (
-              <NumberInput
+              <Stepper
                 label={t.lessonPercent}
+                unit="%"
+                step={5}
                 value={course.settings.completion.lessonPercent}
                 onChange={(v) => update((c) => void (c.settings.completion.lessonPercent = v), 'lp')}
               />
             )}
-            <Select
+            <Segmented
               label={t.scormDefault}
               value={course.settings.scormVersion}
               onChange={(v) => update((c) => void (c.settings.scormVersion = v))}
@@ -166,7 +175,21 @@ function Sharing({ courseId, isOwner }: { courseId: string; isOwner: boolean }) 
             <span>
               {m.name} <span className="muted">{m.email}</span>
             </span>
-            <span className="badge">{m.role === 'editor' ? t.canEdit : t.canView}</span>
+            {isOwner ? (
+              // the owner changes a role in place (adding again updates it)
+              <Segmented
+                hideLabel
+                label={`${t.role}: ${m.name}`}
+                value={m.role}
+                onChange={(v) => void api.addMember(courseId, m.userId, v).then(load)}
+                options={[
+                  ['editor', t.canEdit],
+                  ['viewer', t.canView],
+                ]}
+              />
+            ) : (
+              <span className="badge">{m.role === 'editor' ? t.canEdit : t.canView}</span>
+            )}
             {isOwner && (
               <button type="button" className="btn btn-small btn-ghost" onClick={() => api.removeMember(courseId, m.userId).then(load)}>
                 {t.remove}
@@ -187,10 +210,16 @@ function Sharing({ courseId, isOwner }: { courseId: string; isOwner: boolean }) 
                 </option>
               ))}
           </select>
-          <select className="input" value={role} onChange={(e) => setRole(e.target.value as 'editor' | 'viewer')} aria-label={t.role}>
-            <option value="editor">{t.canEdit}</option>
-            <option value="viewer">{t.canView}</option>
-          </select>
+          <Segmented
+            hideLabel
+            label={t.role}
+            value={role}
+            onChange={setRole}
+            options={[
+              ['editor', t.canEdit],
+              ['viewer', t.canView],
+            ]}
+          />
           <button type="button" className="btn btn-small" disabled={!pick} onClick={add}>
             {t.addMember}
           </button>

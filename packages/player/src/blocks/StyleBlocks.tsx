@@ -1,16 +1,17 @@
 import { Fragment, useId, useState } from 'react';
 import type { BlockOf, MessageFlag } from '@scomposer/schema';
-import { safeHtml, usePlayerEnv } from '../context';
+import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { fmt } from '../labels';
 
 /** A margin note. Styles decide where it sits: Folio moves it into the margin on wide screens. */
 export function SidenoteView({ block }: { block: BlockOf<'sidenote'> }) {
-  const { labels } = usePlayerEnv();
+  const env = usePlayerEnv();
+  const { labels } = env;
   const kindLabel = { note: labels.sidenoteNote, reference: labels.sidenoteReference, term: labels.sidenoteTerm }[block.kind];
   return (
     <aside className={`sb-sidenote sb-sidenote-${block.kind}`} aria-label={block.kind === 'term' && block.title ? `${kindLabel}: ${block.title}` : kindLabel}>
-      <p className="sb-sidenote-label">{block.kind === 'term' && block.title ? block.title : block.title || kindLabel}</p>
-      <div className="sb-rich sb-prose" dangerouslySetInnerHTML={safeHtml(block.html)} />
+      <p className="sb-sidenote-label">{env.editField ? lineField(env, { blockId: block.id, path: ['title'], value: block.title, role: 'title' }) : block.title || kindLabel}</p>
+      <div className="sb-rich sb-prose" {...richField(env, { blockId: block.id, path: ['html'], value: block.html, role: 'text', minimal: true })} />
     </aside>
   );
 }

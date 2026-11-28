@@ -2,35 +2,46 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { newId, safeLinkUrl, type BlockOf } from '@scomposer/schema';
 import { resolveMedia } from '../api';
 import { useI18n } from '../i18n';
-import { ItemTools, move, RadioGroup, TextInput } from './fields';
+import { A11ySection, ItemCard, ItemTools, move, Segmented, TextInput, VariantTiles } from './fields';
+import { useDragReorder } from './useDragReorder';
+import { layoutArt } from './variantArt';
 import { MediaField } from './MediaField';
 import { RichText } from './RichText';
 
 type Change<T> = (fn: (b: T) => void, key?: string) => void;
 
+/** Drag props for one item of a list, in the shape ItemCard takes. */
+const dragOf = (d: ReturnType<typeof useDragReorder>, i: number) => ({ source: d.source(i), target: d.target(i), markClass: d.markClass(i) });
+
 export function FlashcardsForm({ courseId, block, change }: { courseId: string; block: BlockOf<'flashcards'>; change: Change<BlockOf<'flashcards'>> }) {
   const { t } = useI18n();
   const toolLabels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
   const k = (f: string) => `${block.id}-${f}`;
+  const drag = useDragReorder((from, to) => change((b) => move(b.items, from, to)), `cards-${block.id}`);
   return (
     <>
-      <RadioGroup
+      <VariantTiles
         label={t.layout}
         value={block.variant}
         onChange={(v) => change((b) => void (b.variant = v))}
         options={[
-          ['grid', t.layoutGrid],
-          ['stack', t.layoutStack],
+          { value: 'grid', label: t.layoutGrid, art: layoutArt.cardsGrid },
+          { value: 'stack', label: t.layoutStack, art: layoutArt.cardsStack },
         ]}
       />
       <fieldset className="field">
         <legend className="field-label">{t.cards}</legend>
         {block.items.map((card, i) => (
-          <div className="panel-item" key={card.id}>
-            <div className="choice-row">
-              <input className="input" value={card.front} placeholder={t.cardFront} aria-label={`${t.cardFront} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].front = e.target.value), k(`f-${card.id}`))} />
-              <ItemTools index={i} count={block.items.length} labels={toolLabels} onMove={(to) => change((b) => move(b.items, i, to))} onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined} />
-            </div>
+          <ItemCard
+            key={card.id}
+            index={i}
+            count={block.items.length}
+            labels={toolLabels}
+            drag={dragOf(drag, i)}
+            onMove={(to) => change((b) => move(b.items, i, to))}
+            onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined}
+            title={<input className="input" value={card.front} placeholder={t.cardFront} aria-label={`${t.cardFront} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].front = e.target.value), k(`f-${card.id}`))} />}
+          >
             <span className="field-label">{t.cardBack}</span>
             <RichText label={`${t.cardBack} ${i + 1}`} value={card.back} minimal onChange={(v) => change((b) => void (b.items[i].back = v), k(`b-${card.id}`))} />
             <details className="item-more">
@@ -40,7 +51,7 @@ export function FlashcardsForm({ courseId, block, change }: { courseId: string; 
               <MediaField courseId={courseId} kind="image" accept="image/*" label={t.backImage} value={card.backImage} onChange={(v) => change((b) => void (b.items[i].backImage = v))} />
               {card.backImage && <TextInput label={t.altText} value={card.backAlt} onChange={(v) => change((b) => void (b.items[i].backAlt = v), k(`ba-${card.id}`))} />}
             </details>
-          </div>
+          </ItemCard>
         ))}
         <button
           type="button"
@@ -101,8 +112,12 @@ export function LabeledGraphicForm({ courseId, block, change }: { courseId: stri
   return (
     <>
       <MediaField courseId={courseId} kind="image" accept="image/*" label={t.image} value={block.image} onChange={(v) => change((b) => void (b.image = v))} />
-      {block.image && <TextInput label={t.altText} help={t.altHelp} value={block.alt} onChange={(v) => change((b) => void (b.alt = v), k('alt'))} />}
-      <RadioGroup
+      {block.image && (
+        <A11ySection done={block.alt.trim() !== ''}>
+          <TextInput label={t.altText} help={t.altHelp} value={block.alt} onChange={(v) => change((b) => void (b.alt = v), k('alt'))} />
+        </A11ySection>
+      )}
+      <Segmented
         label={t.markerStyle}
         value={block.markerStyle}
         onChange={(v) => change((b) => void (b.markerStyle = v))}
@@ -171,18 +186,28 @@ export function StepsForm({ courseId, block, change }: { courseId: string; block
   const toolLabels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
   const k = (f: string) => `${block.id}-${f}`;
   const timeline = block.type === 'timeline';
+  const drag = useDragReorder((from, to) => change((b) => move(b.items as unknown[], from, to)), `steps-${block.id}`);
   return (
     <fieldset className="field">
       <legend className="field-label">{timeline ? t.events : t.steps}</legend>
       {block.items.map((it, i) => (
-        <div className="panel-item" key={it.id}>
-          <div className="choice-row">
-            <span className="zone-swatch" aria-hidden="true">
-              {i + 1}
-            </span>
-            <input className="input" value={it.title} placeholder={t.title} aria-label={`${t.title} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].title = e.target.value), k(`st-${it.id}`))} />
-            <ItemTools index={i} count={block.items.length} labels={toolLabels} onMove={(to) => change((b) => move(b.items as unknown[], i, to))} onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined} />
-          </div>
+        <ItemCard
+          key={it.id}
+          index={i}
+          count={block.items.length}
+          labels={toolLabels}
+          drag={dragOf(drag, i)}
+          onMove={(to) => change((b) => move(b.items as unknown[], i, to))}
+          onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined}
+          title={
+            <div className="item-card-numbered">
+              <span className="zone-swatch" aria-hidden="true">
+                {i + 1}
+              </span>
+              <input className="input" value={it.title} placeholder={t.title} aria-label={`${t.title} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].title = e.target.value), k(`st-${it.id}`))} />
+            </div>
+          }
+        >
           {timeline && 'date' in it && (
             <TextInput label={t.eventDate} value={it.date} onChange={(v) => change((b) => void ((b as BlockOf<'timeline'>).items[i].date = v), k(`sd-${it.id}`))} />
           )}
@@ -192,7 +217,7 @@ export function StepsForm({ courseId, block, change }: { courseId: string; block
             <MediaField courseId={courseId} kind="image" accept="image/*" label={t.image} value={it.image} onChange={(v) => change((b) => void (b.items[i].image = v))} />
             {it.image && <TextInput label={t.altText} help={t.altHelp} value={it.alt} onChange={(v) => change((b) => void (b.items[i].alt = v), k(`sa-${it.id}`))} />}
           </details>
-        </div>
+        </ItemCard>
       ))}
       <button
         type="button"
@@ -209,28 +234,39 @@ export function GalleryForm({ courseId, block, change }: { courseId: string; blo
   const { t } = useI18n();
   const toolLabels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
   const k = (f: string) => `${block.id}-${f}`;
+  const drag = useDragReorder((from, to) => change((b) => move(b.items, from, to)), `gallery-${block.id}`);
   return (
     <>
-      <RadioGroup
+      <VariantTiles
         label={t.layout}
         value={block.variant}
+        help={block.variant === 'grid' ? t.galleryGridHelp : t.galleryCarouselHelp}
         onChange={(v) => change((b) => void (b.variant = v))}
         options={[
-          ['grid', t.galleryGrid],
-          ['carousel', t.galleryCarousel],
+          { value: 'grid', label: t.galleryGrid, art: layoutArt.galleryGrid },
+          { value: 'carousel', label: t.galleryCarousel, art: layoutArt.galleryCarousel },
         ]}
       />
       <fieldset className="field">
         <legend className="field-label">{t.images}</legend>
         {block.items.map((it, i) => (
-          <div className="panel-item" key={it.id}>
-            <div className="choice-row">
-              <span className="zone-swatch" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span className="muted grow">{it.caption || it.alt || t.image}</span>
-              <ItemTools index={i} count={block.items.length} labels={toolLabels} onMove={(to) => change((b) => move(b.items, i, to))} onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined} />
-            </div>
+          <ItemCard
+            key={it.id}
+            index={i}
+            count={block.items.length}
+            labels={toolLabels}
+            drag={dragOf(drag, i)}
+            onMove={(to) => change((b) => move(b.items, i, to))}
+            onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined}
+            title={
+              <div className="item-card-numbered">
+                <span className="zone-swatch" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="muted grow">{it.caption || it.alt || t.image}</span>
+              </div>
+            }
+          >
             <MediaField
               courseId={courseId}
               kind="image"
@@ -246,7 +282,7 @@ export function GalleryForm({ courseId, block, change }: { courseId: string; blo
             />
             <TextInput label={t.altText} help={t.altHelp} value={it.alt} onChange={(v) => change((b) => void (b.items[i].alt = v), k(`ga-${it.id}`))} />
             <TextInput label={t.caption} value={it.caption} onChange={(v) => change((b) => void (b.items[i].caption = v), k(`gc-${it.id}`))} />
-          </div>
+          </ItemCard>
         ))}
         <button type="button" className="btn btn-small btn-ghost" onClick={() => change((b) => void b.items.push({ id: newId(), src: '', alt: '', caption: '' }))}>
           + {t.addImage}
@@ -292,15 +328,16 @@ export function ButtonsForm({ block, change }: { block: BlockOf<'buttons'>; chan
   const { t } = useI18n();
   const toolLabels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
   const k = (f: string) => `${block.id}-${f}`;
+  const drag = useDragReorder((from, to) => change((b) => move(b.items, from, to)), `buttons-${block.id}`);
   return (
     <>
-      <RadioGroup
+      <VariantTiles
         label={t.layout}
         value={block.variant}
         onChange={(v) => change((b) => void (b.variant = v))}
         options={[
-          ['row', t.buttonsRow],
-          ['stack', t.buttonsStack],
+          { value: 'row', label: t.buttonsRow, art: layoutArt.buttonsRow },
+          { value: 'stack', label: t.buttonsStack, art: layoutArt.buttonsStack },
         ]}
       />
       <fieldset className="field">
@@ -308,15 +345,20 @@ export function ButtonsForm({ block, change }: { block: BlockOf<'buttons'>; chan
         {block.items.map((it, i) => {
           const bad = it.url.trim() !== '' && safeLinkUrl(it.url) === null;
           return (
-            <div className="panel-item" key={it.id}>
-              <div className="choice-row">
-                <input className="input" value={it.label} placeholder={t.buttonLabel} aria-label={`${t.buttonLabel} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].label = e.target.value), k(`bl-${it.id}`))} />
-                <ItemTools index={i} count={block.items.length} labels={toolLabels} onMove={(to) => change((b) => move(b.items, i, to))} onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined} />
-              </div>
+            <ItemCard
+              key={it.id}
+              index={i}
+              count={block.items.length}
+              labels={toolLabels}
+              drag={dragOf(drag, i)}
+              onMove={(to) => change((b) => move(b.items, i, to))}
+              onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined}
+              title={<input className="input" value={it.label} placeholder={t.buttonLabel} aria-label={`${t.buttonLabel} ${i + 1}`} onChange={(e) => change((b) => void (b.items[i].label = e.target.value), k(`bl-${it.id}`))} />}
+            >
               <TextInput label={t.linkUrl} placeholder="https://" value={it.url} onChange={(v) => change((b) => void (b.items[i].url = v), k(`bu-${it.id}`))} />
               {bad && <p className="error">{t.linkInvalid}</p>}
               {block.variant === 'stack' && <TextInput label={t.description} value={it.description} onChange={(v) => change((b) => void (b.items[i].description = v), k(`bd-${it.id}`))} />}
-            </div>
+            </ItemCard>
           );
         })}
         <button type="button" className="btn btn-small btn-ghost" onClick={() => change((b) => void b.items.push({ id: newId(), label: '', url: '', description: '' }))}>

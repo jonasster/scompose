@@ -1,12 +1,13 @@
 import { useId, useRef, useState } from 'react';
 import type { BlockOf } from '@scomposer/schema';
-import { safeHtml, usePlayerEnv } from '../context';
+import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { IconArrowLeft, IconArrowRight } from '../Icons';
 import { fmt } from '../labels';
 
 /** One step at a time with previous/next and step dots. Arrow keys work while focus is in the block. */
 export function ProcessView({ block }: { block: BlockOf<'process'> }) {
-  const { labels, resolveMedia } = usePlayerEnv();
+  const env = usePlayerEnv();
+  const { labels, resolveMedia } = env;
   const uid = useId();
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
@@ -28,7 +29,7 @@ export function ProcessView({ block }: { block: BlockOf<'process'> }) {
       role="group"
       aria-roledescription={labels.process}
       onKeyDown={(e) => {
-        if ((e.target as HTMLElement).closest('a, input, textarea')) return;
+        if ((e.target as HTMLElement).closest('a, input, textarea, [contenteditable="true"]')) return;
         if (e.key === 'ArrowRight') go(i + 1);
         else if (e.key === 'ArrowLeft') go(i - 1);
         else return;
@@ -47,8 +48,8 @@ export function ProcessView({ block }: { block: BlockOf<'process'> }) {
       >
         <p className="sb-eyebrow">{fmt(labels.stepOf, { n: i + 1, total: count })}</p>
         {step.image && <img className="sb-process-img" src={resolveMedia(step.image)} alt={step.alt} />}
-        {step.title && <h3 className="sb-process-title">{step.title}</h3>}
-        <div className="sb-rich sb-prose" dangerouslySetInnerHTML={safeHtml(step.html)} />
+        {showField(env, step.title) && <h3 className="sb-process-title">{lineField(env, { blockId: block.id, path: ['items', step.id, 'title'], value: step.title, role: 'title' })}</h3>}
+        <div className="sb-rich sb-prose" {...richField(env, { blockId: block.id, path: ['items', step.id, 'html'], value: step.html, role: 'text', minimal: true })} />
       </div>
       <div className="sb-process-nav">
         <button type="button" className="sb-btn sb-btn-ghost" disabled={i === 0} onClick={() => go(i - 1)}>
@@ -80,17 +81,18 @@ export function ProcessView({ block }: { block: BlockOf<'process'> }) {
 
 /** A vertical line of events; on wide screens they alternate left and right. */
 export function TimelineView({ block }: { block: BlockOf<'timeline'> }) {
-  const { resolveMedia } = usePlayerEnv();
+  const env = usePlayerEnv();
+  const { resolveMedia } = env;
   return (
     <ol className="sb-timeline" role="list">
       {block.items.map((ev, k) => (
         <li key={ev.id} className={`sb-tl-item ${k % 2 ? 'is-right' : 'is-left'}`} style={{ ['--i' as string]: k }}>
           <span className="sb-tl-dot" aria-hidden="true" />
           <div className="sb-tl-card">
-            {ev.date && <p className="sb-tl-date">{ev.date}</p>}
-            {ev.title && <h3 className="sb-tl-title">{ev.title}</h3>}
+            {showField(env, ev.date) && <p className="sb-tl-date">{lineField(env, { blockId: block.id, path: ['items', ev.id, 'date'], value: ev.date, role: 'label' })}</p>}
+            {showField(env, ev.title) && <h3 className="sb-tl-title">{lineField(env, { blockId: block.id, path: ['items', ev.id, 'title'], value: ev.title, role: 'title' })}</h3>}
             {ev.image && <img className="sb-tl-img" src={resolveMedia(ev.image)} alt={ev.alt} />}
-            <div className="sb-rich sb-prose" dangerouslySetInnerHTML={safeHtml(ev.html)} />
+            <div className="sb-rich sb-prose" {...richField(env, { blockId: block.id, path: ['items', ev.id, 'html'], value: ev.html, role: 'text', minimal: true })} />
           </div>
         </li>
       ))}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { blanksOf, newId, newQuestion, type ChoiceQuestion, type Question } from '@scomposer/schema';
 import { fmt, useI18n } from '../i18n';
-import { Checkbox, ItemTools, move, RadioGroup, Select, TextArea, TextInput } from './fields';
+import { ItemTools, move, RadioGroup, Section, TextArea, TextInput, Toggle, VariantTiles } from './fields';
+import { questionArt } from './variantArt';
 import { DragDropForm } from './DragDropForm';
 import { MediaField } from './MediaField';
 import { RectCanvas } from './RectCanvas';
@@ -51,23 +52,37 @@ export function QuestionEditor({ question: q, change, contentLang = 'da', course
       Object.assign(target, fresh, keep);
     });
 
+  const kindName: Record<Question['kind'], string> = {
+    single: t.single,
+    multiple: t.multiple,
+    truefalse: t.truefalse,
+    blanks: t.blanks,
+    matching: t.matching,
+    ordering: t.ordering,
+    hotspot: t.hotspot,
+    dragdrop: t.dragDropQuestion,
+  };
+
   return (
     <div className="question-editor">
-      <Select
+      <Section title={t.questionType} summary={kindName[q.kind]}>
+      <VariantTiles
+        hideLabel
         label={t.questionType}
         value={q.kind}
         onChange={setKind}
         options={[
-          ['single', t.single],
-          ['multiple', t.multiple],
-          ['truefalse', t.truefalse],
-          ['blanks', t.blanks],
-          ['matching', t.matching],
-          ['ordering', t.ordering],
-          ['hotspot', t.hotspot],
-          ['dragdrop', t.dragDropQuestion],
+          { value: 'single', label: t.single, art: questionArt.single },
+          { value: 'multiple', label: t.multiple, art: questionArt.multiple },
+          { value: 'truefalse', label: t.truefalse, art: questionArt.truefalse },
+          { value: 'blanks', label: t.blanks, art: questionArt.blanks },
+          { value: 'matching', label: t.matching, art: questionArt.matching },
+          { value: 'ordering', label: t.ordering, art: questionArt.ordering },
+          { value: 'hotspot', label: t.hotspot, art: questionArt.hotspot },
+          { value: 'dragdrop', label: t.dragDropQuestion, art: questionArt.dragdrop },
         ]}
       />
+      </Section>
       <div className="field">
         <span className="field-label">{t.question}</span>
         <RichText key={q.id} label={t.question} value={q.prompt} minimal onChange={(html) => change((d) => void (d.prompt = html), `prompt-${q.id}`)} />
@@ -163,7 +178,7 @@ function ChoiceFields({ q, change }: { q: ChoiceQuestion; change: Props['change'
         )}
         </div>
       ))}
-      <Checkbox label={t.perAnswerFeedback} checked={perAnswer} onChange={(v) => {
+      <Toggle label={t.perAnswerFeedback} checked={perAnswer} onChange={(v) => {
         setShowPerAnswer(v);
         if (!v) c((d) => d.choices.forEach((x) => (x.feedback = '')));
       }} />
@@ -211,7 +226,7 @@ function BlanksFields({ q, change }: Fields<'blanks'>) {
           ['select', t.blanksModeSelect],
         ]}
       />
-      {q.mode === 'type' && <Checkbox label={t.caseSensitive} checked={q.caseSensitive} onChange={(v) => c((d) => void (d.caseSensitive = v))} />}
+      {q.mode === 'type' && <Toggle label={t.caseSensitive} checked={q.caseSensitive} onChange={(v) => c((d) => void (d.caseSensitive = v))} />}
       {q.mode === 'select' && (
         <TextInput
           label={t.distractors}

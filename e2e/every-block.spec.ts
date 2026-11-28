@@ -78,10 +78,17 @@ test('author builds a course with every block type, previews it and exports work
   const courseId = page.url().split('/').pop()!;
 
   // A new course starts with a heading + paragraph. Append every catalogue entry after it through the insert menu.
+  // Each one is found by searching for its name; the column layouts are behind one Columns entry.
   const menu = page.locator('.insert-menu');
   for (const e of entries) {
     await page.getByRole('button', { name: 'Insert block here' }).last().click();
     await expect(menu).toBeVisible();
+    if (e.family === 'layout') {
+      await menu.getByRole('searchbox', { name: 'Search blocks' }).fill('columns');
+      await menu.getByRole('button', { name: 'Columns', exact: true }).click();
+    } else {
+      await menu.getByRole('searchbox', { name: 'Search blocks' }).fill(e.label.en);
+    }
     await menu.getByRole('button', { name: e.label.en, exact: true }).click();
     await expect(menu).toBeHidden();
   }

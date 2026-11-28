@@ -1,6 +1,6 @@
 import { newId, type BlockOf, type DropZone } from '@scomposer/schema';
 import { fmt, useI18n } from '../i18n';
-import { Checkbox, ItemTools, move, TextArea, TextInput } from './fields';
+import { A11ySection, ItemTools, move, TextArea, TextInput, Toggle } from './fields';
 import { MediaField } from './MediaField';
 import { RectCanvas } from './RectCanvas';
 import { RichText } from './RichText';
@@ -46,8 +46,10 @@ export function DragDropForm({ courseId, block, change, boardOnly }: Props) {
       {!block.image && <p className="field-help">{t.ddBackgroundHelp}</p>}
       {block.image && (
         <>
-          <TextInput label={t.ddImageAlt} help={t.altHelp} value={block.alt} onChange={(v) => change((b) => void (b.alt = v), k('alt'))} />
-          <Checkbox label={t.ddShowLabels} checked={block.showZoneLabels} onChange={(v) => change((b) => void (b.showZoneLabels = v))} />
+          <Toggle label={t.ddShowLabels} checked={block.showZoneLabels} onChange={(v) => change((b) => void (b.showZoneLabels = v))} />
+          <A11ySection done={block.alt.trim() !== ''}>
+            <TextInput label={t.ddImageAlt} help={t.altHelp} value={block.alt} onChange={(v) => change((b) => void (b.alt = v), k('alt'))} />
+          </A11ySection>
         </>
       )}
 

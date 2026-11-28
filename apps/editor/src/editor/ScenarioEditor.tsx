@@ -20,7 +20,9 @@ import {
 import '@xyflow/react/dist/style.css';
 import { newId, newScene, removeScene, sceneExcerpt, type ScenarioScene } from '@scomposer/schema';
 import { useI18n } from '../i18n';
-import { ItemTools, move, NumberInput, Select, TextArea, TextInput } from './fields';
+import { ItemCard, move, Segmented, Select, Stepper, TextArea, TextInput } from './fields';
+import { Menu } from './Menu';
+import { useDragReorder } from './useDragReorder';
 import { MediaField } from './MediaField';
 import { RichText } from './RichText';
 import { ScenarioProblems, type Scenario } from './ScenarioForm';
@@ -137,7 +139,9 @@ function EditorBody({ courseId, block, change }: Props) {
           labels: { start: t.startScene, ending: t.ending, outcome: outcomeLabel(s.outcome), untitled: t.untitledScene, notConnected: t.notConnected },
         };
         const position = old?.dragging ? old.position : s.pos;
-        return old ? { ...old, position, data, selected: s.id === selectedId } : { id: s.id, type: 'scene', position, data, selected: s.id === selectedId };
+        // a name for screen readers when Tab reaches the scene in the diagram
+        const ariaLabel = s.kind === 'ending' ? `${t.ending} (${outcomeLabel(s.outcome)}): ${s.title || t.untitledScene}` : `${t.scene}: ${s.title || t.untitledScene}`;
+        return old ? { ...old, position, data, ariaLabel, selected: s.id === selectedId } : { id: s.id, type: 'scene', position, data, ariaLabel, selected: s.id === selectedId };
       }),
     );
   }, [block, selectedId, t, outcomeLabel]);
@@ -232,14 +236,18 @@ function EditorBody({ courseId, block, change }: Props) {
           <button type="button" className="btn btn-small btn-ghost" onClick={() => addScene('ending')}>
             + {t.addEnding}
           </button>
-          <span className="field-help">{view === 'graph' ? t.graphHelp : t.listHelp}</span>
-          <div className="scn-view-switch" role="group" aria-label={t.scenarioView}>
-            <button type="button" className="btn btn-small btn-ghost" aria-pressed={view === 'graph'} onClick={() => setView('graph')}>
-              {t.viewDiagram}
-            </button>
-            <button type="button" className="btn btn-small btn-ghost" aria-pressed={view === 'list'} onClick={() => setView('list')}>
-              {t.viewList}
-            </button>
+          <span className="field-help">{view === 'graph' ? `${t.graphHelp} ${t.graphKeyboard}` : t.listHelp}</span>
+          <div className="scn-view-switch">
+            <Segmented
+              hideLabel
+              label={t.scenarioView}
+              value={view}
+              onChange={setView}
+              options={[
+                ['graph', t.viewDiagram],
+                ['list', t.viewList],
+              ]}
+            />
           </div>
         </div>
         {view === 'list' ? (
@@ -322,16 +330,35 @@ function SceneForm({ courseId, block, scene, change, onAddLinked, onDelete, onSe
   const toolLabels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
   const sceneName = (s: ScenarioScene) => s.title || sceneExcerpt(s, 40) || t.untitledScene;
   const targets = block.scenes.filter((s) => s.id !== scene.id);
+  const drag = useDragReorder((from, to) => edit((s) => move(s.choices, from, to)), `choices-${scene.id}`);
 
   return (
     <div className="scn-form">
-      <h3 className="scn-form-title">
-        {scene.kind === 'ending' ? t.ending : t.scene}
-        {isStart && <span className="scn-badge is-start">{t.startScene}</span>}
-      </h3>
+      <div className="scn-form-head">
+        <h3 className="scn-form-title">
+          {scene.kind === 'ending' ? t.ending : t.scene}
+          {isStart && <span className="scn-badge is-start">{t.startScene}</span>}
+        </h3>
+        {/* the start scene can't be deleted or made start again, so it has no menu */}
+        {!isStart && (
+          <Menu
+            label={`${t.moreActions}: ${sceneName(scene)}`}
+            title={t.moreActions}
+            className="icon-btn dots-btn"
+            align="end"
+            items={[
+              scene.kind === 'scene' && { label: t.setAsStart, onSelect: () => change((b) => void (b.startSceneId = scene.id)) },
+              { label: t.deleteScene, danger: true, separator: scene.kind === 'scene', onSelect: onDelete },
+            ]}
+          >
+            ⋯
+          </Menu>
+        )}
+      </div>
       <TextInput label={t.sceneTitle} value={scene.title} onChange={(v) => edit((s) => void (s.title = v), k('title'))} />
       {scene.kind === 'ending' ? (
-        <Select
+        <div className="scn-outcome">
+        <Segmented
           label={t.outcome}
           value={scene.outcome}
           onChange={(v) => edit((s) => void (s.outcome = v))}
@@ -341,6 +368,7 @@ function SceneForm({ courseId, block, scene, change, onAddLinked, onDelete, onSe
             ['failure', t.outcomeFailure],
           ]}
         />
+        </div>
       ) : (
         <Select
           label={t.sceneCharacter}
@@ -359,68 +387,59 @@ function SceneForm({ courseId, block, scene, change, onAddLinked, onDelete, onSe
         <fieldset className="field">
           <legend className="field-label">{t.choices}</legend>
           {scene.choices.map((c, i) => (
-            <div className="panel-item" key={c.id}>
-              <div className="choice-row">
-                <input className="input" value={c.text} aria-label={`${t.choiceText} ${i + 1}`} placeholder={t.choiceText} onChange={(e) => edit((s) => void (s.choices[i].text = e.target.value), k(`ct-${c.id}`))} />
-                <ItemTools
-                  index={i}
-                  count={scene.choices.length}
-                  labels={toolLabels}
-                  onMove={(to) => edit((s) => move(s.choices, i, to))}
-                  onRemove={scene.choices.length > 1 ? () => edit((s) => void s.choices.splice(i, 1)) : undefined}
-                />
-              </div>
-              <label className="inline-field">
-                <span>{t.goesTo}</span>
-                <select
-                  className="input"
-                  value={c.next ?? ''}
-                  onChange={(e) => {
-                    const v = e.target.value;
-                    if (v === '__scene' || v === '__ending') onAddLinked(c.id, v === '__scene' ? 'scene' : 'ending');
-                    else edit((s) => void (s.choices[i].next = v || null));
-                  }}
-                >
-                  <option value="">{t.notConnected}</option>
-                  {targets.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.kind === 'ending' ? `${t.ending}: ` : ''}
-                      {sceneName(s)}
-                    </option>
-                  ))}
-                  <option value="__scene">{t.newSceneTarget}</option>
-                  <option value="__ending">{t.newEndingTarget}</option>
-                </select>
-                {c.next && (
-                  <button type="button" className="icon-btn" onClick={() => onSelect(c.next!)} aria-label={t.open} title={t.open}>
-                    →
-                  </button>
+            <ItemCard
+              key={c.id}
+              index={i}
+              count={scene.choices.length}
+              labels={toolLabels}
+              drag={{ source: drag.source(i), target: drag.target(i), markClass: drag.markClass(i) }}
+              onMove={(to) => edit((s) => move(s.choices, i, to))}
+              onRemove={scene.choices.length > 1 ? () => edit((s) => void s.choices.splice(i, 1)) : undefined}
+              title={<input className="input" value={c.text} aria-label={`${t.choiceText} ${i + 1}`} placeholder={t.choiceText} onChange={(e) => edit((s) => void (s.choices[i].text = e.target.value), k(`ct-${c.id}`))} />}
+            >
+              {/* where the choice leads: an existing scene, or a new one made and linked in one go */}
+              <div className="field">
+                <label className="field-label" htmlFor={`next-${c.id}`}>
+                  {t.goesTo}
+                </label>
+                <div className="scn-next">
+                  <select id={`next-${c.id}`} className="input" value={c.next ?? ''} onChange={(e) => edit((s) => void (s.choices[i].next = e.target.value || null))}>
+                    <option value="">{t.notConnected}</option>
+                    {targets.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.kind === 'ending' ? `${t.ending}: ` : ''}
+                        {sceneName(s)}
+                      </option>
+                    ))}
+                  </select>
+                  {c.next && (
+                    <button type="button" className="icon-btn" onClick={() => onSelect(c.next!)} aria-label={`${t.open}: ${sceneName(block.scenes.find((s) => s.id === c.next) ?? scene)}`} title={t.open}>
+                      →
+                    </button>
+                  )}
+                </div>
+                {!c.next && (
+                  <div className="scn-next-new">
+                    <button type="button" className="btn btn-small btn-ghost" onClick={() => onAddLinked(c.id, 'scene')}>
+                      {t.newSceneTarget}
+                    </button>
+                    <button type="button" className="btn btn-small btn-ghost" onClick={() => onAddLinked(c.id, 'ending')}>
+                      {t.newEndingTarget}
+                    </button>
+                  </div>
                 )}
-              </label>
+              </div>
               <TextArea label={t.choiceFeedback} value={c.feedback} onChange={(v) => edit((s) => void (s.choices[i].feedback = v), k(`cf-${c.id}`))} />
               {block.showScore && (
-                <NumberInput label={t.choicePoints} min={-100} max={100} value={c.points ?? 0} onChange={(v) => edit((s) => void (s.choices[i].points = v), k(`cp-${c.id}`))} />
+                <Stepper label={t.choicePoints} min={-100} max={100} value={c.points ?? 0} onChange={(v) => edit((s) => void (s.choices[i].points = v), k(`cp-${c.id}`))} />
               )}
-            </div>
+            </ItemCard>
           ))}
           <button type="button" className="btn btn-small btn-ghost" onClick={() => edit((s) => void s.choices.push({ id: newId(), text: '', feedback: '', next: null, points: 0 }))}>
             + {t.addChoice}
           </button>
         </fieldset>
       )}
-
-      <div className="row scn-form-actions">
-        {!isStart && scene.kind === 'scene' && (
-          <button type="button" className="btn btn-small btn-ghost" onClick={() => change((b) => void (b.startSceneId = scene.id))}>
-            {t.setAsStart}
-          </button>
-        )}
-        {!isStart && (
-          <button type="button" className="btn btn-small btn-ghost danger-text" onClick={onDelete}>
-            {t.deleteScene}
-          </button>
-        )}
-      </div>
     </div>
   );
 }

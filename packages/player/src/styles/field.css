@@ -59,7 +59,7 @@
     background: var(--sb-ink); color: #fff; font-family: var(--sb-font-heading); font-size: 1.35rem; font-weight: 900; font-stretch: 100%;
   }
   & .sb-list-bulleted li::before { border-radius: 1px; transform: none; box-shadow: none; background: var(--sb-ink); width: 8px; height: 8px; }
-  & .sb-list-checkbox label { border: 2px solid var(--sb-ink); border-radius: 6px; }
+  & .sb-list-checkbox .sb-check-row { border: 2px solid var(--sb-ink); border-radius: 6px; }
   & .sb-check { border-radius: 3px; border-color: var(--sb-ink); }
   & .is-checked .sb-check { background: var(--sb-safe); border-color: var(--sb-safe); }
   & .is-checked label { background: var(--sb-correct-bg); border-color: var(--sb-safe); }

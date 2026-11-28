@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { formatTime, newId, newQuestion, parseTime, type BlockOf } from '@scomposer/schema';
 import { resolveMedia } from '../api';
 import { fmt, useI18n } from '../i18n';
-import { TextInput } from './fields';
+import { A11ySection, hasText, TextInput } from './fields';
 import { MediaField } from './MediaField';
 import { QuestionEditor } from './QuestionEditor';
 import { RichText } from './RichText';
@@ -66,14 +66,6 @@ export function InteractiveVideoForm({ courseId, block, change, contentLang = 'd
       <MediaField courseId={courseId} kind="video" accept="video/mp4,video/webm" label={t.videoFile} value={block.src} onChange={(v) => change((b) => void (b.src = v))} />
       <p className="field-help">{t.ivideoUploadOnly}</p>
       <MediaField courseId={courseId} kind="image" accept="image/*" label={t.poster} value={block.poster} onChange={(v) => change((b) => void (b.poster = v))} />
-      <MediaField
-        courseId={courseId}
-        kind="file"
-        accept=".vtt,text/vtt"
-        label={t.captions}
-        value={block.captions[0]?.src ?? ''}
-        onChange={(v) => change((b) => void (b.captions = v ? [{ src: v, lang: contentLang, label: contentLang === 'da' ? 'Dansk' : 'English' }] : []))}
-      />
       <TextInput label={t.title} value={block.title} onChange={(v) => change((b) => void (b.title = v), k('title'))} />
 
       <fieldset className="field">
@@ -139,10 +131,20 @@ export function InteractiveVideoForm({ courseId, block, change, contentLang = 'd
         ))}
       </fieldset>
 
-      <div className="field">
-        <span className="field-label">{t.transcript}</span>
-        <RichText label={t.transcript} value={block.transcript} onChange={(v) => change((b) => void (b.transcript = v), k('tr'))} />
-      </div>
+      <A11ySection done={block.captions.some((x) => x.src) || hasText(block.transcript)}>
+        <MediaField
+          courseId={courseId}
+          kind="file"
+          accept=".vtt,text/vtt"
+          label={t.captions}
+          value={block.captions[0]?.src ?? ''}
+          onChange={(v) => change((b) => void (b.captions = v ? [{ src: v, lang: contentLang, label: contentLang === 'da' ? 'Dansk' : 'English' }] : []))}
+        />
+        <div className="field">
+          <span className="field-label">{t.transcript}</span>
+          <RichText label={t.transcript} value={block.transcript} onChange={(v) => change((b) => void (b.transcript = v), k('tr'))} />
+        </div>
+      </A11ySection>
     </>
   );
 }

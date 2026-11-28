@@ -426,11 +426,11 @@
 .sb-bg-accent .sb-list-numbered li::before, .sb-bg-dark .sb-list-numbered li::before { color: inherit; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
 .sb-bg-accent .sb-list-bulleted li::before, .sb-bg-dark .sb-list-bulleted li::before { background: currentColor; box-shadow: none; }
 .sb-list-checkbox { gap: 8px; }
-.sb-list-checkbox label {
+.sb-list-checkbox .sb-check-row {
   display: flex; gap: 14px; align-items: flex-start; cursor: pointer; padding: 12px 14px; border-radius: var(--sb-radius);
   border: 1px solid var(--sb-line); background: var(--sb-card); transition: border-color var(--sb-dur-press) ease, background-color var(--sb-dur-press) ease;
 }
-.sb-list-checkbox label:hover { border-color: var(--sb-line-strong); }
+.sb-list-checkbox .sb-check-row:hover { border-color: var(--sb-line-strong); }
 .sb-check {
   flex: 0 0 24px; height: 24px; margin-top: 2px; border-radius: 8px; border: 2px solid var(--sb-line-strong); background: var(--sb-card); color: #fff;
   display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--sb-dur-press) ease, border-color var(--sb-dur-press) ease, transform 0.3s var(--sb-spring);

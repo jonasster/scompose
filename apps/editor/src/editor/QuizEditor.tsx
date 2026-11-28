@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { newQuestion, questionText, type Course, type Question, type QuizLesson } from '@scomposer/schema';
 import { fmt, useI18n } from '../i18n';
-import { Checkbox, ItemTools, move, NumberInput } from './fields';
+import { ItemTools, move, Stepper, Toggle } from './fields';
 import { QuestionEditor } from './QuestionEditor';
 
 interface Props {
@@ -43,19 +43,19 @@ export function QuizEditor({ lesson, update, readOnly, contentLang, courseId }: 
       <fieldset className="card quiz-settings" disabled={readOnly}>
         <legend>{t.quizSettings}</legend>
         <div className="row">
-          <NumberInput label={t.passPercent} value={s.passPercent} onChange={(v) => withQuiz((l) => void (l.quiz.passPercent = v), 'pass')} />
-          <NumberInput label={t.attempts} value={s.attempts} max={20} onChange={(v) => withQuiz((l) => void (l.quiz.attempts = v), 'attempts')} />
+          <Stepper label={t.passPercent} unit="%" value={s.passPercent} step={5} onChange={(v) => withQuiz((l) => void (l.quiz.passPercent = v), 'pass')} />
+          <Stepper label={t.attempts} help={t.attemptsHelp} value={s.attempts} max={20} onChange={(v) => withQuiz((l) => void (l.quiz.attempts = v), 'attempts')} />
         </div>
-        <NumberInput
+        <Stepper
           label={t.drawCount}
           help={s.drawCount > 0 ? fmt(t.drawCountHelp, { n: Math.min(s.drawCount, s.questions.length), total: s.questions.length }) : t.drawCountAll}
           value={s.drawCount}
           max={Math.max(0, s.questions.length)}
           onChange={(v) => withQuiz((l) => void (l.quiz.drawCount = v), 'draw')}
         />
-        <Checkbox label={t.shuffle} checked={s.shuffle} onChange={(v) => withQuiz((l) => void (l.quiz.shuffle = v))} />
-        <Checkbox label={t.revealAnswers} checked={s.revealAnswers} onChange={(v) => withQuiz((l) => void (l.quiz.revealAnswers = v))} />
-        <Checkbox
+        <Toggle label={t.shuffle} checked={s.shuffle} onChange={(v) => withQuiz((l) => void (l.quiz.shuffle = v))} />
+        <Toggle label={t.revealAnswers} checked={s.revealAnswers} onChange={(v) => withQuiz((l) => void (l.quiz.revealAnswers = v))} />
+        <Toggle
           label={t.partialCredit}
           help={s.partialCredit ? t.partialCreditOn : t.partialCreditOff}
           checked={s.partialCredit}

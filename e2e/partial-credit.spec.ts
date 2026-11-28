@@ -20,7 +20,7 @@ test('with partial credit, a half right answer says so and counts half', async (
 
   // The editor shows the setting, switched on, with its explanation.
   await page.goto(`/courses/${id}`);
-  const box = page.getByRole('checkbox', { name: 'Partial credit' });
+  const box = page.getByRole('switch', { name: 'Partial credit' });
   await expect(box).toBeChecked();
   await expect(box).toHaveAccessibleDescription(/earn points for the part that is right/);
 

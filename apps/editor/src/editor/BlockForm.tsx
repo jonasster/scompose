@@ -1,7 +1,10 @@
-import { applyLayout, newId, toEmbedUrl, type Block, type BlockOf, type BlockStyle } from '@scomposer/schema';
+import { applyLayout, blockCatalog, newId, toEmbedUrl, type Block, type BlockOf, type BlockStyle } from '@scomposer/schema';
+import { blockLabel } from './LessonCanvas';
 import { LayoutPicker } from './LayoutPicker';
 import { useI18n } from '../i18n';
-import { Checkbox, ItemTools, move, NumberInput, RadioGroup, Select, TextInput } from './fields';
+import { A11ySection, hasText, ItemCard, ItemTools, move, RadioGroup, Section, Segmented, Stepper, Swatches, TextInput, Toggle, VariantTiles } from './fields';
+import { imageArt, quoteArt, statementArt, textArt } from './variantArt';
+import { useDragReorder } from './useDragReorder';
 import { MediaField } from './MediaField';
 import { QuestionEditor } from './QuestionEditor';
 import { DragDropForm } from './DragDropForm';
@@ -21,6 +24,29 @@ interface Props {
   inColumn?: boolean;
   /** columns block: replace it with its contents */
   onUnwrap?: (columnsId: string) => void;
+  /** the course's accent colour as rendered, for the background swatch */
+  accent?: string;
+}
+
+/** Types whose catalog entries are named after a variant ("Heading", "Hero image"): the panel names the type instead, so the title stays put while the variant changes. */
+const TYPE_NAMES: Partial<Record<Block['type'], { da: string; en: string }>> = {
+  text: { da: 'Tekst', en: 'Text' },
+  statement: { da: 'Udsagn', en: 'Statement' },
+  quote: { da: 'Citat', en: 'Quote' },
+  list: { da: 'Liste', en: 'List' },
+  image: { da: 'Billede', en: 'Image' },
+  divider: { da: 'Skillelinje', en: 'Divider' },
+  flashcards: { da: 'Kort', en: 'Flashcards' },
+  gallery: { da: 'Galleri', en: 'Gallery' },
+  chart: { da: 'Diagram', en: 'Chart' },
+  columns: { da: 'Kolonner', en: 'Columns' },
+  'knowledge-check': { da: 'Videnstjek', en: 'Knowledge check' },
+};
+
+/** The block's name and family (for its colour) for the settings panel's head. */
+export function blockHead(block: Block, lang: 'da' | 'en') {
+  const family = blockCatalog.find((e) => e.type === block.type)?.family ?? 'text';
+  return { name: TYPE_NAMES[block.type]?.[lang] ?? blockLabel(block, lang), family };
 }
 
 /** Typed helper: narrows the draft to the block's own type. */
@@ -28,28 +54,30 @@ function typed<T extends Block['type']>(change: Props['change']) {
   return (fn: (b: BlockOf<T>) => void, key?: string) => change((b) => fn(b as BlockOf<T>), key);
 }
 
-export function BlockForm({ courseId, block, change, inColumn, onUnwrap }: Props) {
+export function BlockForm({ courseId, block, change, inColumn, onUnwrap, accent = 'var(--brand)' }: Props) {
   const { t } = useI18n();
   const style: BlockStyle = block.style ?? {};
   return (
     <div className="block-form">
       <Specific courseId={courseId} block={block} change={change} onUnwrap={onUnwrap} />
       {block.type !== 'continue' && (
-        <details className="form-section">
-          <summary>{t.style}</summary>
+        <Section
+          title={t.style}
+          summary={`${{ none: t.bgNone, light: t.bgLight, accent: t.bgAccent, dark: t.bgDark }[style.background ?? 'none']} · ${{ sm: t.padSm, md: t.padMd, lg: t.padLg }[style.padding ?? 'md']}`}
+        >
           {inColumn && <p className="field-help">{t.cardHelp}</p>}
-          <Select
+          <Swatches
             label={t.background}
             value={style.background ?? 'none'}
             onChange={(v) => change((b) => void (b.style = { ...b.style, background: v }))}
             options={[
-              ['none', t.bgNone],
-              ['light', t.bgLight],
-              ['accent', t.bgAccent],
-              ['dark', t.bgDark],
+              { value: 'none', label: t.bgNone, color: 'none' },
+              { value: 'light', label: t.bgLight, color: '#ecebe4' },
+              { value: 'accent', label: t.bgAccent, color: accent },
+              { value: 'dark', label: t.bgDark, color: 'var(--ink)' },
             ]}
           />
-          <Select
+          <Segmented
             label={t.padding}
             value={style.padding ?? 'md'}
             onChange={(v) => change((b) => void (b.style = { ...b.style, padding: v }))}
@@ -59,9 +87,49 @@ export function BlockForm({ courseId, block, change, inColumn, onUnwrap }: Props
               ['lg', t.padLg],
             ]}
           />
-        </details>
+        </Section>
       )}
     </div>
+  );
+}
+
+/** Accordion and tabs: one card per panel, with its title in the head; drag or use the arrows to reorder. */
+function PanelsForm({ block, change }: { block: BlockOf<'accordion'> | BlockOf<'tabs'>; change: (fn: (b: BlockOf<'accordion'>) => void, key?: string) => void }) {
+  const { t } = useI18n();
+  const drag = useDragReorder((from, to) => change((b) => move(b.items, from, to)), `panels-${block.id}`);
+  const labels = { up: t.moveUp, down: t.moveDown, remove: t.remove };
+  return (
+    <fieldset className="field">
+      <legend className="field-label">{t.items}</legend>
+      {block.items.map((item, i) => (
+        <ItemCard
+          key={item.id}
+          index={i}
+          count={block.items.length}
+          labels={labels}
+          onMove={(to) => change((b) => move(b.items, i, to))}
+          onRemove={block.items.length > 1 ? () => change((b) => void b.items.splice(i, 1)) : undefined}
+          drag={{ source: drag.source(i), target: drag.target(i), markClass: drag.markClass(i) }}
+          title={
+            <input
+              className="input"
+              value={item.title}
+              aria-label={`${t.title} ${i + 1}`}
+              onChange={(e) => change((b) => void (b.items[i].title = e.target.value), `${block.id}-t-${item.id}`)}
+            />
+          }
+        >
+          <RichText label={item.title} value={item.html} onChange={(v) => change((b) => void (b.items[i].html = v), `${block.id}-h-${item.id}`)} />
+        </ItemCard>
+      ))}
+      <button
+        type="button"
+        className="btn btn-small btn-ghost"
+        onClick={() => change((b) => void b.items.push({ id: newId(), title: `${t.heading} ${b.items.length + 1}`, html: '' }))}
+      >
+        + {t.addItem}
+      </button>
+    </fieldset>
   );
 }
 
@@ -78,15 +146,15 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const hasBody = block.variant === 'paragraph' || block.variant === 'heading-paragraph';
       return (
         <>
-          <Select
+          <VariantTiles
             label={t.variant}
             value={block.variant}
             onChange={(v) => c((b) => void (b.variant = v))}
             options={[
-              ['paragraph', L('Afsnit', 'Paragraph')],
-              ['heading', L('Overskrift', 'Heading')],
-              ['subheading', L('Underoverskrift', 'Subheading')],
-              ['heading-paragraph', L('Overskrift + afsnit', 'Heading + paragraph')],
+              { value: 'paragraph', label: L('Afsnit', 'Paragraph'), art: textArt.paragraph },
+              { value: 'heading', label: L('Overskrift', 'Heading'), art: textArt.heading },
+              { value: 'subheading', label: L('Underoverskrift', 'Subheading'), art: textArt.subheading },
+              { value: 'heading-paragraph', label: L('Overskrift + afsnit', 'Heading + paragraph'), art: textArt['heading-paragraph'] },
             ]}
           />
           {hasHeading && <TextInput label={t.heading} value={block.heading} onChange={(v) => c((b) => void (b.heading = v), k('heading'))} />}
@@ -103,15 +171,15 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const c = typed<'statement'>(change);
       return (
         <>
-          <Select
+          <VariantTiles
             label={t.variant}
             value={block.variant}
             onChange={(v) => c((b) => void (b.variant = v))}
             options={[
-              ['bordered', L('A — Kant', 'Bordered')],
-              ['bar', L('B — Bjælke', 'Bar')],
-              ['large', L('C — Stor', 'Large')],
-              ['note', 'Note'],
+              { value: 'bordered', label: L('Kant', 'Bordered'), art: statementArt.bordered },
+              { value: 'bar', label: L('Bjælke', 'Bar'), art: statementArt.bar },
+              { value: 'large', label: L('Stor', 'Large'), art: statementArt.large },
+              { value: 'note', label: 'Note', art: statementArt.note },
             ]}
           />
           <div className="field">
@@ -125,7 +193,15 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const c = typed<'quote'>(change);
       return (
         <>
-          <Select label={t.variant} value={block.variant} onChange={(v) => c((b) => void (b.variant = v))} options={[['centered', L('Centreret', 'Centered')], ['large', L('Stor', 'Large')]]} />
+          <VariantTiles
+            label={t.variant}
+            value={block.variant}
+            onChange={(v) => c((b) => void (b.variant = v))}
+            options={[
+              { value: 'centered', label: L('Centreret', 'Centered'), art: quoteArt.centered },
+              { value: 'large', label: L('Stor', 'Large'), art: quoteArt.large },
+            ]}
+          />
           <div className="field">
             <span className="field-label">{t.text}</span>
             <RichText label={t.text} value={block.html} minimal onChange={(v) => c((b) => void (b.html = v), k('html'))} />
@@ -138,12 +214,12 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const c = typed<'list'>(change);
       return (
         <>
-          <Select
+          <Segmented
             label={t.variant}
             value={block.variant}
             onChange={(v) => c((b) => void (b.variant = v))}
             options={[
-              ['bulleted', L('Punktliste', 'Bulleted')],
+              ['bulleted', L('Punkter', 'Bullets')],
               ['numbered', L('Nummereret', 'Numbered')],
               ['checkbox', L('Tjekliste', 'Checklist')],
             ]}
@@ -178,21 +254,19 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const c = typed<'image'>(change);
       return (
         <>
-          <Select
+          <VariantTiles
             label={t.variant}
             value={block.variant}
             onChange={(v) => c((b) => void (b.variant = v))}
             options={[
-              ['centered', L('Centreret', 'Centered')],
-              ['full', L('Fuld bredde', 'Full width')],
-              ['hero', L('Billede med tekst ovenpå', 'Hero (text on the image)')],
-              ['text-left', L('Billede + tekst', 'Image + text')],
-              ['text-right', L('Tekst + billede', 'Text + image')],
+              { value: 'centered', label: L('Centreret', 'Centered'), art: imageArt.centered },
+              { value: 'full', label: L('Fuld bredde', 'Full width'), art: imageArt.full },
+              { value: 'hero', label: L('Tekst på billedet', 'Text on image'), art: imageArt.hero },
+              { value: 'text-left', label: L('Billede + tekst', 'Image + text'), art: imageArt['text-left'] },
+              { value: 'text-right', label: L('Tekst + billede', 'Text + image'), art: imageArt['text-right'] },
             ]}
           />
           <MediaField courseId={courseId} kind="image" accept="image/*" label={t.image} value={block.src} onChange={(v, m) => c((b) => { b.src = v; if (!b.alt && m?.alt) b.alt = m.alt; })} />
-          <Checkbox label={t.decorative} checked={block.decorative} onChange={(v) => c((b) => void (b.decorative = v))} />
-          {!block.decorative && <TextInput label={t.altText} help={t.altHelp} value={block.alt} onChange={(v) => c((b) => void (b.alt = v), k('alt'))} />}
           <TextInput label={t.caption} value={block.caption} onChange={(v) => c((b) => void (b.caption = v), k('caption'))} />
           {(block.variant === 'text-left' || block.variant === 'text-right' || block.variant === 'hero') && (
             <div className="field">
@@ -200,6 +274,10 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
               <RichText label={t.text} value={block.html} onChange={(v) => c((b) => void (b.html = v), k('html'))} />
             </div>
           )}
+          <A11ySection done={block.decorative || block.alt.trim() !== ''}>
+            <Toggle label={t.decorative} checked={block.decorative} onChange={(v) => c((b) => void (b.decorative = v))} />
+            {!block.decorative && <TextInput label={t.altText} help={t.altHelp} value={block.alt} onChange={(v) => c((b) => void (b.alt = v), k('alt'))} />}
+          </A11ySection>
         </>
       );
     }
@@ -207,7 +285,7 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const c = typed<'divider'>(change);
       return (
         <>
-          <Select
+          <Segmented
             label={t.variant}
             value={block.variant}
             onChange={(v) => c((b) => void (b.variant = v))}
@@ -243,7 +321,7 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
       const embedOk = block.embedUrl ? toEmbedUrl(block.embedUrl) !== null : null;
       return (
         <>
-          <RadioGroup
+          <Segmented
             label={t.source}
             value={block.source}
             onChange={(v) => c((b) => void (b.source = v))}
@@ -256,6 +334,19 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
             <>
               <MediaField courseId={courseId} kind="video" accept="video/mp4,video/webm" label={t.videoFile} value={block.src} onChange={(v) => c((b) => void (b.src = v))} />
               <MediaField courseId={courseId} kind="image" accept="image/*" label={t.poster} value={block.poster} onChange={(v) => c((b) => void (b.poster = v))} />
+              <Stepper label={t.requiredPercent} help={t.requiredHelp} unit="%" step={5} value={block.requiredPercent} onChange={(v) => c((b) => void (b.requiredPercent = v), k('req'))} />
+            </>
+          ) : (
+            <>
+              <TextInput label={t.embedUrl} placeholder="https://www.youtube.com/watch?v=…" value={block.embedUrl} onChange={(v) => c((b) => void (b.embedUrl = v), k('embed'))} />
+              {embedOk === false && <p className="error">{t.embedInvalid}</p>}
+              {embedOk === true && <p className="ok">{t.embedOk}</p>}
+            </>
+          )}
+          <TextInput label={t.title} value={block.title} onChange={(v) => c((b) => void (b.title = v), k('title'))} />
+          <TextInput label={t.caption} value={block.caption} onChange={(v) => c((b) => void (b.caption = v), k('caption'))} />
+          <A11ySection done={(block.source === 'upload' && block.captions.some((x) => x.src)) || hasText(block.transcript)}>
+            {block.source === 'upload' && (
               <fieldset className="field">
                 <legend className="field-label">{t.captions}</legend>
                 {block.captions.map((track, i) => (
@@ -274,21 +365,12 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
                   + {t.addCaptions}
                 </button>
               </fieldset>
-              <NumberInput label={t.requiredPercent} help={t.requiredHelp} value={block.requiredPercent} onChange={(v) => c((b) => void (b.requiredPercent = v), k('req'))} />
-            </>
-          ) : (
-            <>
-              <TextInput label={t.embedUrl} placeholder="https://www.youtube.com/watch?v=…" value={block.embedUrl} onChange={(v) => c((b) => void (b.embedUrl = v), k('embed'))} />
-              {embedOk === false && <p className="error">{t.embedInvalid}</p>}
-              {embedOk === true && <p className="ok">{t.embedOk}</p>}
-            </>
-          )}
-          <TextInput label={t.title} value={block.title} onChange={(v) => c((b) => void (b.title = v), k('title'))} />
-          <TextInput label={t.caption} value={block.caption} onChange={(v) => c((b) => void (b.caption = v), k('caption'))} />
-          <div className="field">
-            <span className="field-label">{t.transcript}</span>
-            <RichText label={t.transcript} value={block.transcript} onChange={(v) => c((b) => void (b.transcript = v), k('tr'))} />
-          </div>
+            )}
+            <div className="field">
+              <span className="field-label">{t.transcript}</span>
+              <RichText label={t.transcript} value={block.transcript} onChange={(v) => c((b) => void (b.transcript = v), k('tr'))} />
+            </div>
+          </A11ySection>
         </>
       );
     }
@@ -298,55 +380,24 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
         <>
           <MediaField courseId={courseId} kind="audio" accept="audio/*" label={t.audioFile} value={block.src} onChange={(v) => c((b) => void (b.src = v))} />
           <TextInput label={t.caption} value={block.caption} onChange={(v) => c((b) => void (b.caption = v), k('caption'))} />
-          <div className="field">
-            <span className="field-label">{t.transcript}</span>
-            <RichText label={t.transcript} value={block.transcript} onChange={(v) => c((b) => void (b.transcript = v), k('tr'))} />
-          </div>
+          <A11ySection done={hasText(block.transcript)}>
+            <div className="field">
+              <span className="field-label">{t.transcript}</span>
+              <RichText label={t.transcript} value={block.transcript} onChange={(v) => c((b) => void (b.transcript = v), k('tr'))} />
+            </div>
+          </A11ySection>
         </>
       );
     }
     case 'accordion':
-    case 'tabs': {
-      const c = typed<'accordion'>(change);
-      return (
-        <fieldset className="field">
-          <legend className="field-label">{t.items}</legend>
-          {block.items.map((item, i) => (
-            <div className="panel-item" key={item.id}>
-              <div className="choice-row">
-                <input
-                  className="input"
-                  value={item.title}
-                  aria-label={`${t.title} ${i + 1}`}
-                  onChange={(e) => c((b) => void (b.items[i].title = e.target.value), k(`t-${item.id}`))}
-                />
-                <ItemTools
-                  index={i}
-                  count={block.items.length}
-                  labels={toolLabels}
-                  onMove={(to) => c((b) => move(b.items, i, to))}
-                  onRemove={block.items.length > 1 ? () => c((b) => void b.items.splice(i, 1)) : undefined}
-                />
-              </div>
-              <RichText label={item.title} value={item.html} onChange={(v) => c((b) => void (b.items[i].html = v), k(`h-${item.id}`))} />
-            </div>
-          ))}
-          <button
-            type="button"
-            className="btn btn-small btn-ghost"
-            onClick={() => c((b) => void b.items.push({ id: newId(), title: `${t.heading} ${b.items.length + 1}`, html: '' }))}
-          >
-            + {t.addItem}
-          </button>
-        </fieldset>
-      );
-    }
+    case 'tabs':
+      return <PanelsForm block={block} change={typed<'accordion'>(change)} />;
     case 'columns': {
       const c = typed<'columns'>(change);
       return (
         <>
           <LayoutPicker label={t.layout} value={block.layout} onChange={(v) => c((b) => applyLayout(b, v))} />
-          <RadioGroup
+          <Segmented
             label={t.align}
             value={block.align}
             onChange={(v) => c((b) => void (b.align = v))}
@@ -356,7 +407,7 @@ function Specific({ courseId, block, change, onUnwrap }: Props) {
               ['stretch', t.alignStretch],
             ]}
           />
-          <RadioGroup
+          <Segmented
             label={t.width}
             value={block.width}
             onChange={(v) => c((b) => void (b.width = v))}

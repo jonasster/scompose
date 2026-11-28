@@ -47,7 +47,8 @@ test('authors can delete a comment thread, also on a block that no longer exists
   await page.request.post(`/api/courses/${id}/comments`, { data: { lessonId, blockId: 'deleted-block', parentId: root.id, body: 'Fixed' } });
 
   await page.goto(`/courses/${id}`);
-  await page.getByRole('button', { name: /^Comments/ }).click();
+  await page.getByRole('button', { name: /^Review/ }).click();
+  await page.getByRole('menuitem', { name: /^Comments/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Comments' });
   await expect(dialog.getByText('the block no longer exists')).toBeVisible();
   await expect(dialog.getByText('Fixed')).toBeVisible();

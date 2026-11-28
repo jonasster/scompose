@@ -1,6 +1,6 @@
 import { newId, type BlockOf, type MessageFlag } from '@scomposer/schema';
 import { useI18n } from '../i18n';
-import { ItemTools, move, RadioGroup, Select, TextArea, TextInput } from './fields';
+import { ItemTools, move, Segmented, TextArea, TextInput } from './fields';
 import { RichText } from './RichText';
 
 type Change<T> = (fn: (b: T) => void, key?: string) => void;
@@ -10,7 +10,7 @@ export function SidenoteForm({ block, change }: { block: BlockOf<'sidenote'>; ch
   const k = (f: string) => `${block.id}-${f}`;
   return (
     <>
-      <RadioGroup
+      <Segmented
         label={t.sidenoteKind}
         value={block.kind}
         onChange={(v) => change((b) => void (b.kind = v))}
@@ -40,7 +40,7 @@ export function GlanceForm({ block, change }: { block: BlockOf<'glance'>; change
     <>
       <TextArea label={t.glanceObjective} value={block.objective} onChange={(v) => change((b) => void (b.objective = v), k('obj'))} />
       <TextInput label={t.glanceTime} placeholder="10 min" value={block.duration} onChange={(v) => change((b) => void (b.duration = v), k('time'))} />
-      <Select
+      <Segmented
         label={t.glanceRisk}
         value={block.risk}
         onChange={(v) => change((b) => void (b.risk = v))}
@@ -86,7 +86,7 @@ export function MessageForm({ block, change }: { block: BlockOf<'message'>; chan
   ];
   return (
     <>
-      <RadioGroup
+      <Segmented
         label={t.msgChannel}
         value={block.channel}
         onChange={(v) => change((b) => void (b.channel = v))}
