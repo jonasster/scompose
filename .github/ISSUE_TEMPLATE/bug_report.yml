@@ -39,7 +39,7 @@ body:
     id: version
     attributes:
       label: SCOmposer version or commit
-      placeholder: 0.1.0, or the commit you run
+      placeholder: 0.2.0, or the commit you run
     validations:
       required: true
   - type: input

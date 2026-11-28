@@ -6,6 +6,31 @@ Each release is published as a Docker image, `ghcr.io/jonasster/scomposer:<versi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
+A new editor: the SCOmposer look, text typed straight onto the lesson, and settings that fit the choice.
+
+### Added
+
+- **Edit text on the canvas.** Type headings, paragraphs, statements, quotes, list items, captions, labels, margin notes and process and timeline steps where they are, in the course's own style. A small toolbar appears over selected text; Enter moves from a heading to its text, Escape leaves the text. The side panel keeps every field.
+- **Partial credit** for quiz questions (an option per quiz): a partly right answer counts for part of the points and is reported to the LMS as a decimal result in SCORM 1.2 and 2004.
+- **A block picker with search** (Danish and English names, Enter inserts the first match), arrow keys, an icon per block, the blocks you used last, and one Columns entry that asks for the widths next.
+- **Duplicate a lesson** from its menu in the outline, and **fold sections** of the outline away.
+- **Take a block out of the columns** it sits in.
+- The Course menu opens each part of Course settings directly (details, design, progress and LMS, sharing), and a course owner can change a co-author's role in place.
+
+### Changed
+
+- The editor uses the SCOmposer brand: ink on chalk, the stacked-blocks logo, Instrument Sans, and the tomato button for the main action of a screen.
+- Fewer buttons on screen. In the top bar, Comments and History are under **Review**, and Settings, Media and Translate under **Course**. Blocks and lessons have a "⋯" menu for less frequent actions. The outline has one **+ Add** menu.
+- Block settings use controls that fit the choice: picture tiles for layouts and question types, segments for short choices, switches for on/off, steppers with units for numbers, and an Accessibility section that says when alt text, captions or a transcript are missing.
+- The scenario editor's scene form: an outcome in its colours, choices as cards you can drag, and New scene / New ending buttons beside "Goes to".
+
+### Fixed
+
+- An open block picker showed the insert buttons below it through its list.
+- In a new lesson or quiz, typing a name added to "Lesson" or "Quiz" instead of replacing it.
+
 ## [0.1.0] - 2026-11-27
 
 The first public release.
@@ -42,5 +67,6 @@ The first public release.
 - Accounts created by admins only (no public sign-up), sign-in throttling, and password change and reset.
 - Tested with unit tests and end-to-end browser tests, including an automated accessibility scan (WCAG 2.2 A and AA) of every block in every course style and a keyboard pass.
 
-[Unreleased]: https://github.com/jonasster/scomposer/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jonasster/scomposer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jonasster/scomposer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jonasster/scomposer/releases/tag/v0.1.0
