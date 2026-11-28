@@ -4,10 +4,14 @@ import type { InteractionRecord } from '@scomposer/scorm';
 /** a, b, … z, then a1, b1 … so tokens stay short and valid in SCORM 1.2 patterns. */
 const letter = (i: number) => String.fromCharCode(97 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26)) : '');
 
-/** Builds the LMS interaction record for an answered question. */
-export function interactionFor(q: Question, response: string[], id: string, latencyMs?: number): InteractionRecord {
-  const { correct } = gradeQuestion(q, response);
-  const base = { id, description: questionText(q), result: correct ? ('correct' as const) : ('incorrect' as const), latencyMs };
+/**
+ * Builds the LMS interaction record for an answered question. With partial credit, a partly right answer is
+ * reported as the share earned (0–1), which SCORM 1.2 and 2004 both accept as a result.
+ */
+export function interactionFor(q: Question, response: string[], id: string, latencyMs?: number, partialCredit = false): InteractionRecord {
+  const { correct, score } = gradeQuestion(q, response);
+  const result: InteractionRecord['result'] = correct ? 'correct' : partialCredit && score > 0 ? Math.round(score * 10000) / 10000 : 'incorrect';
+  const base = { id, description: questionText(q), result, latencyMs };
   switch (q.kind) {
     case 'truefalse':
       return {

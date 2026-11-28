@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState, useRef } from 'react';
 import { gradeQuestion, parseBlanks, type BlanksQuestion, type ChoiceQuestion, type MatchingQuestion, type OrderingQuestion, type Question } from '@scomposer/schema';
 import { safeHtml, usePlayerEnv } from '../context';
-import { IconCheck, IconGrip, IconX } from '../Icons';
+import { IconCheck, IconGrip, IconPartial, IconX } from '../Icons';
 import { fmt } from '../labels';
 import { HotspotView } from './HotspotView';
 import { DragDropQuestionView } from './DragDropView';
@@ -360,16 +360,19 @@ function OrderingView({ question, picked, onPick, submitted, revealAnswers, head
 }
 
 /** `text` may hold several messages: the question's own feedback plus feedback for the picked options. */
-export function Feedback({ correct, text }: { correct: boolean; text: string | string[] }) {
-  const messages = (Array.isArray(text) ? text : [text]).filter((m) => m?.trim());
+/** `partial`: the share earned (0–1) when a quiz gives partial credit and the answer is partly right. */
+export function Feedback({ correct, partial, text }: { correct: boolean; partial?: number | null; text: string | string[] }) {
   const { labels } = usePlayerEnv();
+  const isPartial = !correct && !!partial && partial > 0;
+  const messages = [...(isPartial ? [fmt(labels.partialPoints, { percent: Math.round(partial! * 100) })] : []), ...(Array.isArray(text) ? text : [text])].filter((m) => m?.trim());
+  const state = correct ? 'is-correct' : isPartial ? 'is-partial' : 'is-wrong';
   return (
-    <div className={`sb-feedback ${correct ? 'is-correct' : 'is-wrong'}`} role="status">
+    <div className={`sb-feedback ${state}`} role="status">
       <span className="sb-feedback-icon" aria-hidden="true">
-        {correct ? <IconCheck width={18} height={18} strokeWidth={3} /> : <IconX width={18} height={18} strokeWidth={3} />}
+        {correct ? <IconCheck width={18} height={18} strokeWidth={3} /> : isPartial ? <IconPartial width={18} height={18} strokeWidth={3} /> : <IconX width={18} height={18} strokeWidth={3} />}
       </span>
       <div>
-        <strong>{correct ? labels.correct : labels.incorrect}</strong>
+        <strong>{correct ? labels.correct : isPartial ? labels.partlyCorrect : labels.incorrect}</strong>
         {messages.map((m, i) => (
           <p key={i}>{m}</p>
         ))}

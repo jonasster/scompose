@@ -390,7 +390,7 @@ export function newQuizLesson(title = 'Quiz', lang: Lang = 'da'): Lesson {
     kind: 'lesson',
     lessonType: 'quiz',
     title,
-    quiz: { questions: [newQuestion('single', lang)], passPercent: 80, attempts: 0, shuffle: false, revealAnswers: true, drawCount: 0 },
+    quiz: { questions: [newQuestion('single', lang)], passPercent: 80, attempts: 0, shuffle: false, revealAnswers: true, drawCount: 0, partialCredit: false },
   };
 }
 

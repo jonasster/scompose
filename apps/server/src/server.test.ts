@@ -228,6 +228,12 @@ describe('server', () => {
     expect(src).not.toBe(up.ref);
     const copyMedia = (await inject({ method: 'GET', url: `/api/courses/${dup.json().id}/media`, headers: { cookie } })).json().media;
     expect(copyMedia.map((m: { ref: string }) => m.ref)).toEqual([src]);
+
+    // The course list carries each course's look, for its card.
+    const listed = (await inject({ method: 'GET', url: '/api/courses', headers: { cookie } })).json().courses.find((x: { id: string }) => x.id === created.id);
+    expect(listed.look).toMatchObject({ style: 'campus', mode: null });
+    expect(listed.look.accent).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(listed.doc).toBeUndefined();
   });
 
   it('downloads a course file with the course and the files it uses', async () => {

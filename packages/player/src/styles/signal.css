@@ -80,6 +80,7 @@
   & .sb-feedback { background: var(--sb-card); border-left: 3px solid var(--sb-correct); border-radius: 0 var(--sb-radius) var(--sb-radius) 0; }
   & .sb-feedback.is-wrong { border-left-color: var(--sb-accent); }
   & .sb-feedback.is-wrong .sb-feedback-icon { background: var(--sb-accent); color: var(--sb-on-accent); }
+  & .sb-feedback.is-partial { border-left-color: var(--sb-accent); }
   & .is-wrong > div > strong { color: var(--sb-accent); }
   & .sb-choice.is-wrong { animation: none; }
 

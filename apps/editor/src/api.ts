@@ -1,4 +1,4 @@
-import type { Block, BlocksLesson, BrandLock, Course, OrgBrand } from '@scomposer/schema';
+import type { Block, BlocksLesson, BrandLock, Course, OrgBrand, StyleId } from '@scomposer/schema';
 
 /**
  * A random id for this page load, sent with every request. The server uses it to keep the edit lock to one tab,
@@ -45,6 +45,8 @@ export interface CourseSummary {
   ownerId: string;
   ownerName: string | null;
   updatedAt: number;
+  /** the course's style and accent as rendered, for its card */
+  look?: { style: StyleId; accent: string; mode: 'dark' | 'light' | null } | null;
 }
 
 export interface MediaItem {

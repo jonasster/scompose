@@ -55,6 +55,12 @@ export function QuizEditor({ lesson, update, readOnly, contentLang, courseId }: 
         />
         <Checkbox label={t.shuffle} checked={s.shuffle} onChange={(v) => withQuiz((l) => void (l.quiz.shuffle = v))} />
         <Checkbox label={t.revealAnswers} checked={s.revealAnswers} onChange={(v) => withQuiz((l) => void (l.quiz.revealAnswers = v))} />
+        <Checkbox
+          label={t.partialCredit}
+          help={s.partialCredit ? t.partialCreditOn : t.partialCreditOff}
+          checked={s.partialCredit}
+          onChange={(v) => withQuiz((l) => void (l.quiz.partialCredit = v))}
+        />
       </fieldset>
 
       <h2 className="panel-title">

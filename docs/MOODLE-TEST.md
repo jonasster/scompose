@@ -71,6 +71,14 @@ Getting 6 of 8 right = 75 % → *failed*. 7 of 8 = 88 % → *passed*.
 - [ ] Link buttons open in a new tab.
 - [ ] Fonts load: headings in heavy Barlow Black, body text in Geist. If everything looks like Arial, the packaged fonts did not load.
 
+### Course styles
+- [ ] Duplicate the test course once per course style (Course settings → Design) and export each. In Moodle, each shows its own fonts and colours, as in the builder's preview. Check Signal in both its dark and light version.
+
+### Partial credit
+- [ ] Make a quiz with **Partial credit** switched on (quiz settings) and a multiple-response, an ordering and a matching question. Answer each partly right (for example one of two right options; two of four steps in place; one of three pairs).
+- [ ] The course shows "Partly right" with the share of points, and the score is the average of the questions' points.
+- [ ] Moodle's score matches. In the **Interactions report**, partly right answers have a number as their result (`0.5`, `0.3333`) instead of right/wrong: note how Moodle shows it.
+
 ### Moodle app (optional)
 - [ ] Open the course in the Moodle mobile app, online and after downloading for offline use.
 
@@ -88,3 +96,5 @@ Getting 6 of 8 right = 75 % → *failed*. 7 of 8 = 88 % → *passed*.
 | Video fullscreen | | | |
 | Embed | | | |
 | Fonts | | | |
+| Course styles | | | |
+| Partial credit (score and interactions) | | | |

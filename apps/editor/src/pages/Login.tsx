@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, type User } from '../api';
 import { useI18n } from '../i18n';
-import { LogoMark } from '../landing/Logo';
+import { LogoMark } from '../LogoMark';
 import { PRODUCT } from '../landing/copy';
 import '../landing/brand.css';
 import '../landing/login.css';

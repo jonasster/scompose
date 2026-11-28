@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { api, type User } from './api';
 import { I18nProvider, useI18n } from './i18n';
 import { Dashboard } from './pages/Dashboard';
@@ -9,6 +9,7 @@ import { Preview, PreviewFrame } from './pages/Preview';
 import { Review } from './pages/Review';
 import { Users } from './pages/Users';
 import { ChangePassword } from './ChangePassword';
+import { LogoMark } from './LogoMark';
 
 // The landing page (and its animation library) loads only when someone opens it.
 const LandingPage = lazy(() => import('./landing/Landing').then((m) => ({ default: m.Landing })));
@@ -24,13 +25,15 @@ function Shell({ user, onLogout, children }: { user: User; onLogout: () => void;
   return (
     <div className="shell">
       <header className="app-bar">
-        <Link to="/" className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+        <Link to="/" className="brand" translate="no">
+          <LogoMark size={26} />
           {t.appName}
         </Link>
         <nav className="app-nav">
-          <Link to="/">{t.courses}</Link>
-          {user.role === 'admin' && <Link to="/users">{t.users}</Link>}
+          <NavLink to="/" end>
+            {t.courses}
+          </NavLink>
+          {user.role === 'admin' && <NavLink to="/users">{t.users}</NavLink>}
         </nav>
         <button type="button" className="btn btn-ghost btn-small app-user" onClick={() => setPwOpen(true)} title={t.changePassword}>
           {user.name}

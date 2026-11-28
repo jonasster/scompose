@@ -6,7 +6,7 @@ import { usePlayerEnv } from './context';
 import { IconArrowRight } from './Icons';
 import { fmt } from './labels';
 import { confetti, useCountUp } from './motion';
-import { answerFeedback, gradeQuestion, isAnswered, questionsForAttempt } from '@scomposer/schema';
+import { answerFeedback, gradeQuestion, isAnswered, questionsForAttempt, quizScore } from '@scomposer/schema';
 import { interactionFor } from './interactions';
 
 export interface QuizResult {
@@ -155,11 +155,13 @@ export function QuizView({ lesson, accent, previous, onFinish, onInteraction }: 
 
   const q = questions[phase.index];
   const picked = answers[q.id] ?? [];
-  const isCorrect = gradeQuestion(q, picked).correct;
+  const grade = gradeQuestion(q, picked);
+  const isCorrect = grade.correct;
+  const partial = quiz.partialCredit ? grade.score : null;
   const isLast = phase.index + 1 >= questions.length;
 
   const submit = () => {
-    const record: InteractionRecord = interactionFor(q, picked, `${lesson.id}_${q.id}`, Date.now() - shownAt.current);
+    const record: InteractionRecord = interactionFor(q, picked, `${lesson.id}_${q.id}`, Date.now() - shownAt.current, quiz.partialCredit);
     onInteraction(record);
     setPhase({ ...phase, submitted: true });
   };
@@ -171,8 +173,7 @@ export function QuizView({ lesson, accent, previous, onFinish, onInteraction }: 
       focusTop();
       return;
     }
-    const correctCount = questions.filter((qq) => gradeQuestion(qq, answers[qq.id] ?? []).correct).length;
-    const score = questions.length ? (correctCount / questions.length) * 100 : 100;
+    const score = quizScore(questions, answers, quiz.partialCredit);
     const passed = score >= quiz.passPercent;
     onFinish(score, passed);
     setPhase({ kind: 'result', score, passed });
@@ -200,7 +201,7 @@ export function QuizView({ lesson, accent, previous, onFinish, onInteraction }: 
           revealAnswers={quiz.revealAnswers}
           headingLevel={2}
         />
-        {phase.submitted && quiz.revealAnswers && <Feedback correct={isCorrect} text={[isCorrect ? q.feedbackCorrect : q.feedbackIncorrect, ...answerFeedback(q, picked)]} />}
+        {phase.submitted && quiz.revealAnswers && <Feedback correct={isCorrect} partial={partial} text={[isCorrect ? q.feedbackCorrect : q.feedbackIncorrect, ...answerFeedback(q, picked)]} />}
         <div className="sb-actions">
           {!phase.submitted ? (
             <button type="button" className="sb-btn" disabled={!isAnswered(q, picked)} onClick={submit}>

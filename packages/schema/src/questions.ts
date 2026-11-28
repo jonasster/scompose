@@ -42,41 +42,72 @@ export interface Grade {
   correct: boolean;
   /** per part (choice, blank, pair or position), for marking answers after submit */
   parts: boolean[];
+  /**
+   * The share of the question that is right, 0–1, used when the quiz gives partial credit. 1 exactly when `correct`.
+   * Multiple response: (right picks − wrong picks) ÷ correct options, never below 0, so ticking everything earns nothing.
+   * Blanks, matching, ordering and drag and drop: the share of blanks, pairs, positions or items that are right.
+   * Single choice, true/false and hotspot have one part: 0 or 1.
+   */
+  score: number;
 }
+
+const share = (parts: boolean[]) => (parts.length ? parts.filter(Boolean).length / parts.length : 0);
+const graded = (correct: boolean, parts: boolean[], score: number): Grade => ({ correct, parts, score: correct ? 1 : Math.min(score, 0.999) });
 
 /** Grades a response. A question counts as correct only when every part is right. */
 export function gradeQuestion(q: Question, response: Response): Grade {
   switch (q.kind) {
     case 'single':
-    case 'multiple':
     case 'truefalse': {
       const picked = new Set(response);
       const parts = q.choices.map((c) => c.correct === picked.has(c.id));
-      return { correct: parts.every(Boolean) && response.length > 0, parts };
+      const correct = parts.every(Boolean) && response.length > 0;
+      return graded(correct, parts, 0);
+    }
+    case 'multiple': {
+      const picked = new Set(response);
+      const parts = q.choices.map((c) => c.correct === picked.has(c.id));
+      const correct = parts.every(Boolean) && response.length > 0;
+      const right = q.choices.filter((c) => c.correct && picked.has(c.id)).length;
+      const wrong = q.choices.filter((c) => !c.correct && picked.has(c.id)).length;
+      const total = q.choices.filter((c) => c.correct).length;
+      return graded(correct, parts, total ? Math.max(0, (right - wrong) / total) : 0);
     }
     case 'blanks': {
       const parts = blanksOf(q).map((answers, i) => answers.some((a) => norm(a, q.caseSensitive) === norm(response[i] ?? '', q.caseSensitive)));
-      return { correct: parts.length > 0 && parts.every(Boolean), parts };
+      return graded(parts.length > 0 && parts.every(Boolean), parts, share(parts));
     }
     case 'matching': {
       const parts = q.pairs.map((p, i) => response[i] === p.id);
-      return { correct: parts.every(Boolean), parts };
+      return graded(parts.every(Boolean), parts, share(parts));
     }
     case 'ordering': {
       const parts = q.items.map((it, i) => response[i] === it.id);
-      return { correct: response.length === q.items.length && parts.every(Boolean), parts };
+      return graded(response.length === q.items.length && parts.every(Boolean), parts, share(parts));
     }
     case 'hotspot': {
       const hit = hotspotHit(q, response);
       const correct = !!hit?.correct;
-      return { correct, parts: [correct] };
+      return graded(correct, [correct], 0);
     }
     case 'dragdrop': {
       // response[i] = zone id for item i ('' = still in the tray); distractors must stay in the tray
       const parts = q.items.map((it, i) => (response[i] || null) === it.zoneId);
-      return { correct: parts.every(Boolean), parts };
+      return graded(parts.every(Boolean), parts, share(parts));
     }
   }
+}
+
+/** Points for a question, 0–1: the share that is right with partial credit, otherwise 1 or 0. */
+export function questionPoints(q: Question, response: Response, partialCredit: boolean): number {
+  const g = gradeQuestion(q, response);
+  return partialCredit ? g.score : g.correct ? 1 : 0;
+}
+
+/** A quiz attempt's score in percent: the average of its questions' points. */
+export function quizScore(questions: Question[], answers: Record<string, Response>, partialCredit: boolean): number {
+  if (!questions.length) return 100;
+  return (questions.reduce((sum, q) => sum + questionPoints(q, answers[q.id] ?? [], partialCredit), 0) / questions.length) * 100;
 }
 
 /** Encodes a hotspot answer (percent of the image, one decimal). */

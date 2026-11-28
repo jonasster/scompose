@@ -628,6 +628,8 @@
 .sb-feedback-icon { flex: 0 0 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; animation: sb-pop 0.5s 0.1s var(--sb-spring) both; }
 .is-correct .sb-feedback-icon { background: var(--sb-correct); }
 .is-wrong .sb-feedback-icon { background: var(--sb-wrong); }
+.sb-feedback.is-partial { background: var(--sb-tint); }
+.is-partial .sb-feedback-icon { background: var(--sb-accent); color: var(--sb-on-accent); }
 .is-correct > div > strong { color: var(--sb-correct); }
 .is-wrong > div > strong { color: var(--sb-wrong); }
 

@@ -48,3 +48,17 @@ describe('drag and drop interaction', () => {
     expect(r).toMatchObject({ type: 'matching', response: ['1.a', '2.a', '4.b'], correct: ['1.a', '2.b', '3.a', '4.b'], result: 'incorrect' });
   });
 });
+
+describe('interaction results with partial credit', () => {
+  it('a partly right answer is reported as the share earned, only when the quiz gives partial credit', () => {
+    const q = newQuestion('ordering') as Extract<Question, { kind: 'ordering' }>;
+    const ids = q.items.map((i) => i.id);
+    const half = [ids[0], ids[1], ids[3], ids[2]];
+    expect(interactionFor(q, half, 'x', undefined, true).result).toBe(0.5);
+    expect(interactionFor(q, half, 'x', undefined, false).result).toBe('incorrect');
+    expect(interactionFor(q, ids, 'x', undefined, true).result).toBe('correct');
+    expect(interactionFor(q, [ids[1], ids[0], ids[3], ids[2]], 'x', undefined, true).result).toBe('incorrect');
+    const blanks = newQuestion('blanks', 'en');
+    expect(interactionFor(blanks, ['1974', 'x', 'y'], 'x', undefined, true).result).toBe(0.3333);
+  });
+});

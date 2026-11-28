@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { STYLES } from '@scomposer/schema';
 import { api, type CourseSummary } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';
@@ -83,7 +84,7 @@ export function Dashboard() {
               if (file) void runImport(file);
             }}
           />
-          <button type="button" className="btn" onClick={() => setCreating(true)}>
+          <button type="button" className="btn btn-kit" onClick={() => setCreating(true)}>
             + {t.newCourse}
           </button>
         </div>
@@ -94,7 +95,12 @@ export function Dashboard() {
         {courses?.map((c) => (
           <li key={c.id} className="course-card">
             <Link to={`/courses/${c.id}`} className="course-card-main">
-              <span className="course-card-band" aria-hidden="true" />
+              <span
+                className={`course-card-band${c.look?.mode === 'dark' ? ' is-dark' : ''}`}
+                style={c.look ? ({ '--card-accent': c.look.accent } as React.CSSProperties) : undefined}
+              >
+                {c.look && STYLES[c.look.style] && <span className="course-card-style">{STYLES[c.look.style].name[lang]}</span>}
+              </span>
               <h2>{c.title}</h2>
               <p className="muted">
                 {t.updated} {dateFmt.format(c.updatedAt)}

@@ -66,12 +66,20 @@ export function Select<T extends string>({ label, value, options, onChange }: { 
   );
 }
 
-export function Checkbox({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+export function Checkbox({ label, checked, onChange, help }: { label: string; checked: boolean; onChange: (v: boolean) => void; help?: string }) {
+  const helpId = useId();
   return (
-    <label className="checkbox">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span>{label}</span>
-    </label>
+    <div className="checkbox-field">
+      <label className="checkbox">
+        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-describedby={help ? helpId : undefined} />
+        <span>{label}</span>
+      </label>
+      {help && (
+        <p id={helpId} className="field-help checkbox-help">
+          {help}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -43,7 +43,8 @@ async function everyBlockCourse(page: Page): Promise<Course> {
   const { doc, revision } = await (await page.request.get(`/api/courses/${id}`)).json();
   doc.outline[0].blocks = blockCatalog.filter((e) => e.type !== 'continue').map((e) => e.create('en'));
   const quiz = newQuizLesson('Quiz', 'en') as any;
-  quiz.quiz.questions = (['single', 'multiple', 'truefalse', 'blanks', 'matching', 'ordering', 'hotspot', 'dragdrop'] as const).map((k) => newQuestion(k, 'en'));
+  quiz.quiz.questions = (['multiple', 'single', 'truefalse', 'blanks', 'matching', 'ordering', 'hotspot', 'dragdrop'] as const).map((k) => newQuestion(k, 'en'));
+  quiz.quiz.partialCredit = true; // so the 'partly right' feedback is scanned too
   doc.outline.push(quiz);
   expect((await page.request.put(`/api/courses/${id}`, { data: { revision, doc } })).ok()).toBe(true);
   return doc;

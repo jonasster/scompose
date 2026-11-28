@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blanksOf, cloneBlock, gradeQuestion, isAnswered, newQuestion, parseBlanks, type ChoiceQuestion, type Question } from './index';
+import { blanksOf, cloneBlock, gradeQuestion, isAnswered, newQuestion, parseBlanks, questionPoints, quizScore, type ChoiceQuestion, type Question } from './index';
 
 describe('fill in the blanks', () => {
   it('parses blanks and alternatives', () => {
@@ -15,7 +15,7 @@ describe('fill in the blanks', () => {
     const q = newQuestion('blanks', 'en') as Extract<Question, { kind: 'blanks' }>;
     expect(blanksOf(q)).toEqual([['1974'], ['Aalborg'], ['Copenhagen']]);
     expect(gradeQuestion(q, ['1974', ' aalborg ', 'COPENHAGEN']).correct).toBe(true);
-    expect(gradeQuestion(q, ['1974', 'Aarhus', 'Copenhagen'])).toEqual({ correct: false, parts: [true, false, true] });
+    expect(gradeQuestion(q, ['1974', 'Aarhus', 'Copenhagen'])).toMatchObject({ correct: false, parts: [true, false, true] });
     expect(gradeQuestion({ ...q, caseSensitive: true }, ['1974', 'aalborg', 'Copenhagen']).correct).toBe(false);
     expect(isAnswered(q, ['', ''])).toBe(false);
     expect(isAnswered(q, ['', 'x'])).toBe(true);
@@ -124,5 +124,59 @@ describe('drag and drop as a question', () => {
     expect(gradeQuestion(q, right).parts[0]).toBe(false);
     expect(gradeQuestion(q, ['', ...right.slice(1)]).correct).toBe(true);
     expect(isAnswered(q, ['', '', '', ''])).toBe(false);
+  });
+});
+
+describe('partial credit', () => {
+  it('multiple response: right picks minus wrong picks, over the correct options, never below 0', () => {
+    const q = newQuestion('multiple') as ChoiceQuestion; // A and B are correct, C is not
+    const [a, b, c] = q.choices.map((x) => x.id);
+    expect(gradeQuestion(q, [a, b]).score).toBe(1);
+    expect(gradeQuestion(q, [a]).score).toBe(0.5);
+    expect(gradeQuestion(q, [a, c]).score).toBe(0);
+    expect(gradeQuestion(q, [a, b, c]).score).toBe(0.5);
+    expect(gradeQuestion(q, [c]).score).toBe(0);
+  });
+
+  it('blanks, matching, ordering and drag and drop: the share of parts that are right', () => {
+    const blanks = newQuestion('blanks', 'en'); // 3 blanks: 1974, Aalborg, Copenhagen
+    expect(gradeQuestion(blanks, ['1974', 'Aalborg', 'Odense']).score).toBeCloseTo(2 / 3);
+    const matching = newQuestion('matching') as Extract<Question, { kind: 'matching' }>;
+    const [m1, m2, m3] = matching.pairs.map((p) => p.id);
+    expect(gradeQuestion(matching, [m1, m3, m2]).score).toBeCloseTo(1 / 3);
+    const ordering = newQuestion('ordering') as Extract<Question, { kind: 'ordering' }>;
+    const ids = ordering.items.map((i) => i.id);
+    expect(gradeQuestion(ordering, [ids[0], ids[1], ids[3], ids[2]]).score).toBe(0.5);
+    const dd = newQuestion('dragdrop') as Extract<Question, { kind: 'dragdrop' }>;
+    const right = dd.items.map((it) => it.zoneId ?? '');
+    expect(gradeQuestion(dd, ['', ...right.slice(1)]).score).toBe((dd.items.length - 1) / dd.items.length);
+  });
+
+  it('single choice, true/false and hotspot stay right or wrong', () => {
+    const single = newQuestion('single') as ChoiceQuestion;
+    expect(gradeQuestion(single, [single.choices[1].id]).score).toBe(0);
+    const tf = newQuestion('truefalse') as ChoiceQuestion;
+    expect(gradeQuestion(tf, [tf.choices[0].id]).score).toBe(1);
+  });
+
+  it('a score of 1 means correct, and a wrong answer never reaches 1', () => {
+    const q = newQuestion('ordering') as Extract<Question, { kind: 'ordering' }>;
+    const ids = q.items.map((i) => i.id);
+    expect(gradeQuestion(q, ids)).toMatchObject({ correct: true, score: 1 });
+    // a partly answered ordering (fewer items than there are) is not correct, even if every given position is right
+    expect(gradeQuestion(q, ids.slice(0, 3)).correct).toBe(false);
+    expect(gradeQuestion(q, ids.slice(0, 3)).score).toBeLessThan(1);
+  });
+
+  it('the quiz score is the average of the points, with or without partial credit', () => {
+    const multi = newQuestion('multiple') as ChoiceQuestion;
+    const single = newQuestion('single') as ChoiceQuestion;
+    const [a] = multi.choices.map((x) => x.id);
+    const answers = { [multi.id]: [a], [single.id]: [single.choices[0].id] };
+    expect(questionPoints(multi, [a], false)).toBe(0);
+    expect(questionPoints(multi, [a], true)).toBe(0.5);
+    expect(quizScore([multi, single], answers, false)).toBe(50);
+    expect(quizScore([multi, single], answers, true)).toBe(75);
+    expect(quizScore([], {}, true)).toBe(100);
   });
 });

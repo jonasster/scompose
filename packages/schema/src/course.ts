@@ -28,6 +28,8 @@ export const QuizSettings = z.object({
   revealAnswers: z.boolean().default(true),
   /** question bank: draw this many random questions per attempt (0 = use all, in order unless shuffled) */
   drawCount: z.number().int().min(0).default(0),
+  /** questions with several parts earn a share of their point (see `gradeQuestion`); off = right or wrong */
+  partialCredit: z.boolean().default(false),
 });
 export type QuizSettings = z.infer<typeof QuizSettings>;
 

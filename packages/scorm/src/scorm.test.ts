@@ -154,6 +154,24 @@ describe('SCORM 2004 runtime', () => {
   });
 });
 
+describe('partly right answers (partial credit)', () => {
+  it('are written as a decimal result in SCORM 1.2 and 2004', () => {
+    const f12 = fakeApi();
+    const rt12 = createScorm12Runtime(f12.api12);
+    rt12.start();
+    rt12.recordInteraction({ id: 'q1', type: 'sequencing', description: 'Q', response: ['a', 'b', 'd', 'c'], correct: ['a', 'b', 'c', 'd'], result: 0.5 });
+    rt12.recordInteraction({ id: 'q2', type: 'fill-in', description: 'Q', response: ['1974', 'x', 'y'], correct: ['1974', 'b', 'c'], result: 1 / 3 });
+    expect(f12.data['cmi.interactions.0.result']).toBe('0.5');
+    expect(f12.data['cmi.interactions.1.result']).toBe('0.3333');
+
+    const f04 = fakeApi();
+    const rt04 = createScorm2004Runtime(f04.api2004);
+    rt04.start();
+    rt04.recordInteraction({ id: 'q1', type: 'matching', description: 'Q', response: ['1.a', '2.c', '3.b'], correct: ['1.a', '2.b', '3.c'], result: 1 / 3 });
+    expect(f04.data['cmi.interactions.0.result']).toBe('0.3333');
+  });
+});
+
 describe('SCORM 1.2 interactions for new question types', () => {
   it('uses comma-separated responses', () => {
     const f = fakeApi();

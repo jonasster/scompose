@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { and, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 import { z } from 'zod';
-import { CourseValidationError, DEFAULT_BRAND, migrateCourse, newCourse, newId, themeProblems, type Course } from '@scomposer/schema';
+import { CourseValidationError, DEFAULT_BRAND, effectiveAccent, migrateCourse, modeOf, newCourse, newId, themeProblems, type Course, type StyleId } from '@scomposer/schema';
 import { readBrandLock } from './settings';
 import { autoSnapshot, lockedBody, lockHolder, TAB_HEADER } from './collab';
 import { canEdit, courseRole } from '../access';
@@ -29,12 +29,22 @@ export function courseRoutes(app: Hono<AppEnv>) {
         ? isNull(courses.deletedAt)
         : and(isNull(courses.deletedAt), ids.length ? or(eq(courses.ownerId, me.id), inArray(courses.id, ids)) : eq(courses.ownerId, me.id));
     const rows = await db
-      .select({ id: courses.id, title: courses.title, ownerId: courses.ownerId, ownerName: users.name, updatedAt: courses.updatedAt, revision: courses.revision })
+      .select({ id: courses.id, title: courses.title, ownerId: courses.ownerId, ownerName: users.name, updatedAt: courses.updatedAt, revision: courses.revision, doc: courses.doc })
       .from(courses)
       .leftJoin(users, eq(users.id, courses.ownerId))
       .where(where)
       .orderBy(desc(courses.updatedAt));
-    return c.json({ courses: rows });
+    // Each course's look (style, accent as rendered, dark or light), so the course list can show it.
+    const look = (doc: string) => {
+      try {
+        const theme = JSON.parse(doc).theme ?? {};
+        const style = (theme.style ?? 'campus') as StyleId;
+        return { style, accent: effectiveAccent({ ...theme, style }), mode: modeOf({ ...theme, style }) };
+      } catch {
+        return null;
+      }
+    };
+    return c.json({ courses: rows.map(({ doc, ...r }) => ({ ...r, look: look(doc) })) });
   });
 
   app.post('/api/courses', async (c) => {

@@ -35,7 +35,8 @@ export interface InteractionRecord {
   /** for true-false: whether the learner answered "true" */
   trueFalseResponse?: boolean;
   trueFalseCorrect?: boolean;
-  result: 'correct' | 'incorrect';
+  /** a number (0–1) is a partly right answer in a quiz with partial credit */
+  result: 'correct' | 'incorrect' | number;
   latencyMs?: number;
 }
 
@@ -120,6 +121,8 @@ function throttle(fn: () => void, ms: number) {
 }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+/** A 0–1 share as a plain decimal for an interaction result: at most 4 decimals, no exponent ("0.5", "0.3333"). */
+export const decimal = (n: number) => String(Math.round(clamp(n, 0, 1) * 10000) / 10000);
 
 // SCORM 1.2 choice responses must be short tokens; map choice ids to a, b, c …
 function letterTokens(all: string[], picked: string[]): string {
@@ -204,7 +207,8 @@ export function createScorm12Runtime(api: Api12): LmsRuntime {
         set(`${p}.student_response`, letterTokens(all, i.response));
         set(`${p}.correct_responses.0.pattern`, letterTokens(all, i.correct));
       }
-      set(`${p}.result`, i.result === 'correct' ? 'correct' : 'wrong');
+      // 1.2 result: correct, wrong, unanticipated, neutral or a CMIDecimal
+      set(`${p}.result`, typeof i.result === 'number' ? decimal(i.result) : i.result === 'correct' ? 'correct' : 'wrong');
       if (i.latencyMs !== undefined) set(`${p}.latency`, scorm12Duration(i.latencyMs));
       commit();
     },
@@ -300,7 +304,8 @@ export function createScorm2004Runtime(api: Api2004): LmsRuntime {
         set(`${p}.correct_responses.0.pattern`, i.correct.join('[,]'));
         set(`${p}.learner_response`, i.response.join('[,]'));
       }
-      set(`${p}.result`, i.result);
+      // 2004 result: correct, incorrect, unanticipated, neutral or a real(10,7)
+      set(`${p}.result`, typeof i.result === 'number' ? decimal(i.result) : i.result);
       if (i.latencyMs !== undefined) set(`${p}.latency`, scorm2004Duration(i.latencyMs));
       commit();
     },

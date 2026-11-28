@@ -8,6 +8,7 @@ import { BlockForm } from '../editor/BlockForm';
 import { CourseSettings } from '../editor/CourseSettings';
 import { ExportDialog } from '../editor/ExportDialog';
 import { TranslateDialog } from '../editor/TranslateDialog';
+import { LogoMark } from '../LogoMark';
 import { LessonCanvas } from '../editor/LessonCanvas';
 import { MediaLibrary } from '../editor/MediaLibrary';
 import { A11yPanel, useA11yIssues } from '../editor/A11yPanel';
@@ -104,8 +105,8 @@ export function EditorPage() {
   return (
     <div className="editor">
       <header className="editor-top">
-        <Link to="/" className="btn btn-ghost btn-small">
-          ← {t.courses}
+        <Link to="/" className="btn btn-ghost btn-small editor-home">
+          <LogoMark size={18} />← {t.courses}
         </Link>
         <input
           className="course-title-input"
@@ -154,7 +155,7 @@ export function EditorPage() {
           >
             {t.preview}
           </button>
-          <button type="button" className="btn btn-small" onClick={() => setDialog('export')}>
+          <button type="button" className="btn btn-small btn-kit" onClick={() => setDialog('export')}>
             {t.export}
           </button>
         </div>
