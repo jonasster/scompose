@@ -1,7 +1,7 @@
 {
   "name": "scoob",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "packageManager": "pnpm@10.17.0",
   "scripts": {
     "dev": "pnpm build:player && pnpm --parallel --filter @scoob/server --filter @scoob/editor dev",

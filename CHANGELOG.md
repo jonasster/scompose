@@ -6,10 +6,14 @@ Each release is published as a Docker image, `ghcr.io/jonasster/scoob:<version>`
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+A new name: SCOmposer is now Scoob, with a new repository and Docker image.
+
 ### Changed
 
 - SCOmposer is now called **Scoob**, one of the Toodls tools for Moodle (https://toodls.dev). The app, the landing page, the docs and the packages (`@scoob/*`) use the new name.
-- The repository moved to https://github.com/jonasster/scoob (the old address redirects), and from this release the Docker image is `ghcr.io/jonasster/scoob`. The old image, `ghcr.io/jonasster/scomposer`, stays up but gets no new versions: take the new `docker-compose.yml`, or change `image:` in yours, to keep getting updates.
+- The repository moved to https://github.com/jonasster/scoob (the old address redirects), and from 0.3.0 the Docker image is `ghcr.io/jonasster/scoob`. The old image, `ghcr.io/jonasster/scomposer`, stays up but gets no new versions: take the new `docker-compose.yml`, or change `image:` in yours, to keep getting updates.
 - Course files are now named `*.scoob.zip`, and XLIFF exports name the course `scoob:course:<id>`. Course files and translations made before the rename still import.
 - Docker Compose: the project is called `scoob` and the pin is `SCOOB_VERSION` (`SCOMPOSER_VERSION` still works). The data volume keeps its old name, `scomposer_scomposer-data`, so your courses stay where they are. Because the project name changed, stop the old container once before you start the new one: `docker compose -p scomposer down` (this keeps the volume), then `docker compose up -d`.
 
@@ -74,6 +78,7 @@ The first public release.
 - Accounts created by admins only (no public sign-up), sign-in throttling, and password change and reset.
 - Tested with unit tests and end-to-end browser tests, including an automated accessibility scan (WCAG 2.2 A and AA) of every block in every course style and a keyboard pass.
 
-[Unreleased]: https://github.com/jonasster/scoob/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/jonasster/scoob/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/jonasster/scoob/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jonasster/scoob/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jonasster/scoob/releases/tag/v0.1.0
