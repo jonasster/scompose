@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
 const da = {
-  appName: 'SCOmposer',
-  aboutApp: 'Om SCOmposer',
+  appName: 'Scoob',
+  aboutApp: 'Om Scoob',
   signIn: 'Log ind',
   signOut: 'Log ud',
   email: 'E-mail',
@@ -31,7 +31,7 @@ const da = {
   confirmDelete: 'Slet "{title}"? Det kan ikke fortrydes i PoC-versionen.',
   downloadShort: 'Hent',
   downloadCourseFile: 'Hent kursusfil',
-  downloadCourseFileHelp: 'Kurset og dets filer i én .zip, som kan importeres i SCOmposer igen. Kommentarer, versioner og deling kommer ikke med.',
+  downloadCourseFileHelp: 'Kurset og dets filer i én .zip, som kan importeres i Scoob igen. Kommentarer, versioner og deling kommer ikke med.',
   importCourse: 'Importer kursusfil',
   importingCourse: 'Importerer kursus',
   importProgress: 'Uploader fil {done} af {total}',
@@ -41,8 +41,8 @@ const da = {
   importThemeReset: 'Kursets design lå uden for den låste brandprofil og er erstattet af standarddesignet.',
   importOpen: 'Åbn kurset',
   importNotZip: 'Filen er ikke en .zip-fil.',
-  importNotCourseFile: 'Filen er ikke en SCOmposer-kursusfil. En SCORM-pakke kan ikke importeres.',
-  importNewer: 'Kursusfilen er lavet med en nyere version af SCOmposer. Opdater denne installation først.',
+  importNotCourseFile: 'Filen er ikke en Scoob-kursusfil. En SCORM-pakke kan ikke importeres.',
+  importNewer: 'Kursusfilen er lavet med en nyere version af Scoob. Opdater denne installation først.',
   importCompression: 'Zip-filen bruger en komprimering, som ikke understøttes. Brug den oprindelige fil.',
   importInvalid: 'Kurset i filen er ugyldigt og kan ikke importeres.',
   importFailed: 'Importen mislykkedes: {message}',
@@ -650,8 +650,8 @@ const da = {
 export type Strings = typeof da;
 
 const en: Strings = {
-  appName: 'SCOmposer',
-  aboutApp: 'About SCOmposer',
+  appName: 'Scoob',
+  aboutApp: 'About Scoob',
   signIn: 'Sign in',
   signOut: 'Sign out',
   email: 'Email',
@@ -680,7 +680,7 @@ const en: Strings = {
   confirmDelete: 'Delete "{title}"? This cannot be undone in the PoC.',
   downloadShort: 'Download',
   downloadCourseFile: 'Download course file',
-  downloadCourseFileHelp: 'The course and its files in one .zip that can be imported into SCOmposer again. Comments, versions and sharing are not included.',
+  downloadCourseFileHelp: 'The course and its files in one .zip that can be imported into Scoob again. Comments, versions and sharing are not included.',
   importCourse: 'Import course file',
   importingCourse: 'Importing course',
   importProgress: 'Uploading file {done} of {total}',
@@ -690,8 +690,8 @@ const en: Strings = {
   importThemeReset: 'The course design was outside the locked brand and has been replaced with the default design.',
   importOpen: 'Open the course',
   importNotZip: 'The file is not a .zip file.',
-  importNotCourseFile: 'The file is not a SCOmposer course file. A SCORM package cannot be imported.',
-  importNewer: 'The course file was made with a newer version of SCOmposer. Update this install first.',
+  importNotCourseFile: 'The file is not a Scoob course file. A SCORM package cannot be imported.',
+  importNewer: 'The course file was made with a newer version of Scoob. Update this install first.',
   importCompression: 'The zip uses a compression that is not supported. Use the original file.',
   importInvalid: 'The course in the file is invalid and cannot be imported.',
   importFailed: 'The import failed: {message}',

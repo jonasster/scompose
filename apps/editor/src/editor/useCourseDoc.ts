@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { produce } from 'immer';
-import type { Course } from '@scomposer/schema';
+import type { Course } from '@scoob/schema';
 import { api, ApiError, type CourseRole } from '../api';
 
 export type SaveStatus = 'saved' | 'saving' | 'unsaved' | 'error' | 'conflict';

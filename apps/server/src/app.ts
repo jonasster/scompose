@@ -1,7 +1,7 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie } from 'hono/cookie';
-import { CourseValidationError, DEFAULT_BRAND } from '@scomposer/schema';
+import { CourseValidationError, DEFAULT_BRAND } from '@scoob/schema';
 import { SESSION_COOKIE, userFromToken } from './auth';
 import type { AppEnv } from './env';
 import { authRoutes } from './routes/auth';

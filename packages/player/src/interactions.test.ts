@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newQuestion, type ChoiceQuestion, type Question } from '@scomposer/schema';
+import { newQuestion, type ChoiceQuestion, type Question } from '@scoob/schema';
 import { interactionFor } from './interactions';
 
 describe('interaction records for quiz answers', () => {

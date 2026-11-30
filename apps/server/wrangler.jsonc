@@ -3,7 +3,7 @@
 // Deploy with `pnpm deploy:cf` from the repository root.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "scomposer",
+  "name": "scoob",
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-25",
   // Serve it on your own domain: "routes": [{ "pattern": "courses.example.org", "custom_domain": true }],

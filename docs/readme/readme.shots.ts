@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { applyStyle, STYLE_IDS, type Course, type StyleId } from '@scomposer/schema';
+import { applyStyle, STYLE_IDS, type Course, type StyleId } from '@scoob/schema';
 import { README_ADMIN } from '../../playwright.readme.config';
 
 /**
@@ -143,7 +143,7 @@ const BANNER = `
         <rect x="9" y="11" width="19" height="10" rx="3" fill="#ffc93c" stroke="#f5f5f0" stroke-width="1.6"/>
         <rect x="4" y="2" width="13" height="10" rx="3" fill="#ff5a36" stroke="#f5f5f0" stroke-width="1.6"/>
       </svg>
-      <span style="font-family:var(--k-display);font-weight:900;font-size:96px;line-height:1;letter-spacing:-.015em;color:#f5f5f0">SCOmposer</span>
+      <span style="font-family:var(--k-display);font-weight:900;font-size:96px;line-height:1;letter-spacing:-.015em;color:#f5f5f0">Scoob</span>
     </div>
     <div style="margin-top:26px;font-family:var(--k-display);font-weight:900;font-size:54px;line-height:1;color:#f5f5f0">
       Blocks in. <span style="color:#ff5a36">SCORM out.</span>

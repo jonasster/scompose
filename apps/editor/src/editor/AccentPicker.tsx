@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { accentReadable, contrastRatio, type BrandColor, type BrandLock } from '@scomposer/schema';
+import { accentReadable, contrastRatio, type BrandColor, type BrandLock } from '@scoob/schema';
 import { useBrand } from '../brand';
 import { fmt, useI18n } from '../i18n';
 

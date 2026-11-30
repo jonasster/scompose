@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { BubbleMenu, EditorContent, Extension, Node, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
-import type { EditFieldSpec, FieldRole } from '@scomposer/player';
+import type { EditFieldSpec, FieldRole } from '@scoob/player';
 import { useI18n } from '../i18n';
 
 /*

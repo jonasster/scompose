@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { newQuestion, newQuizLesson, type ChoiceQuestion } from '@scomposer/schema';
+import { newQuestion, newQuizLesson, type ChoiceQuestion } from '@scoob/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /** Partial credit as a learner sees it: a partly right answer, its feedback, and the score it adds up to. */

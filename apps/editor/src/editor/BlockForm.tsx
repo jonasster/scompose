@@ -1,4 +1,4 @@
-import { applyLayout, blockCatalog, newId, toEmbedUrl, type Block, type BlockOf, type BlockStyle } from '@scomposer/schema';
+import { applyLayout, blockCatalog, newId, toEmbedUrl, type Block, type BlockOf, type BlockStyle } from '@scoob/schema';
 import { blockLabel } from './LessonCanvas';
 import { LayoutPicker } from './LayoutPicker';
 import { useI18n } from '../i18n';

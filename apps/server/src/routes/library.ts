@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { and, desc, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
-import { Block, BlocksLesson, cloneBlock, isServerMedia, mediaIdOf, MEDIA_PREFIX, migrateCourse, newBlocksLesson, newId } from '@scomposer/schema';
+import { Block, BlocksLesson, cloneBlock, isServerMedia, mediaIdOf, MEDIA_PREFIX, migrateCourse, newBlocksLesson, newId } from '@scoob/schema';
 import { canEdit, courseRole } from '../access';
 import { requireUser } from '../auth';
 import { courses, type Db, libraryItems, media, users } from '../db';

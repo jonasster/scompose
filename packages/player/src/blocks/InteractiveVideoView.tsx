@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { answerFeedback, formatTime, gradeQuestion, isAnswered, type BlockOf } from '@scomposer/schema';
+import { answerFeedback, formatTime, gradeQuestion, isAnswered, type BlockOf } from '@scoob/schema';
 import { safeHtml, usePlayerEnv } from '../context';
 import { IconArrowRight, IconCheck, IconCollapse, IconExpand } from '../Icons';
 import { fmt } from '../labels';

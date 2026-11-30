@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { readFontFile } from '@scomposer/fonts/node';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scomposer/schema';
+import { readFontFile } from '@scoob/fonts/node';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
 import { config, repoRoot, UPLOAD_LIMITS } from './config';
 import type { Db } from './db';
 import type { Deps, PackageAssets, RuntimeConfig } from './env';

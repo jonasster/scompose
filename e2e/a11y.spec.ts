@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { applyStyle, blockCatalog, newQuestion, newQuizLesson, STYLE_IDS, type Course } from '@scomposer/schema';
+import { applyStyle, blockCatalog, newQuestion, newQuizLesson, STYLE_IDS, type Course } from '@scoob/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /**

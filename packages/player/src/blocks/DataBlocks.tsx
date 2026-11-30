@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { toToolEmbedUrl, type BlockOf } from '@scomposer/schema';
+import { toToolEmbedUrl, type BlockOf } from '@scoob/schema';
 import { usePlayerEnv } from '../context';
 
 /** A data table with real header cells; wide tables scroll sideways instead of squeezing. */

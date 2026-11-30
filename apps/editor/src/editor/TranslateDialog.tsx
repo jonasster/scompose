@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { applyXliff, buildXliff, parseXliff, XliffError, type ApplyResult, type Course } from '@scomposer/schema';
+import { applyXliff, buildXliff, parseXliff, XliffError, type ApplyResult, type Course } from '@scoob/schema';
 import { api } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';

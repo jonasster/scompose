@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { newQuestion, questionText, type Course, type Question, type QuizLesson } from '@scomposer/schema';
+import { newQuestion, questionText, type Course, type Question, type QuizLesson } from '@scoob/schema';
 import { fmt, useI18n } from '../i18n';
 import { ItemTools, move, Stepper, Toggle } from './fields';
 import { QuestionEditor } from './QuestionEditor';

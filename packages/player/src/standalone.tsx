@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import type { Course } from '@scomposer/schema';
-import { detectRuntime } from '@scomposer/scorm';
+import type { Course } from '@scoob/schema';
+import { detectRuntime } from '@scoob/scorm';
 import { Player } from './Player';
 import './player.css';
 

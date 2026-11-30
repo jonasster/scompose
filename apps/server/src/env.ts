@@ -1,4 +1,4 @@
-import type { OrgBrand } from '@scomposer/schema';
+import type { OrgBrand } from '@scoob/schema';
 import type { Db } from './db';
 import type { StorageAdapter } from './storage';
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { findBlock, type Course } from '@scomposer/schema';
+import { findBlock, type Course } from '@scoob/schema';
 import { api, reviewUrl, type CourseComment, type CourseVersion, type NewComment, type ReviewLink } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';

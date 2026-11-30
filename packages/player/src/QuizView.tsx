@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Question, QuizLesson } from '@scomposer/schema';
-import type { InteractionRecord } from '@scomposer/scorm';
+import type { Question, QuizLesson } from '@scoob/schema';
+import type { InteractionRecord } from '@scoob/scorm';
 import { Feedback, QuestionView } from './blocks/QuestionView';
 import { usePlayerEnv } from './context';
 import { IconArrowRight } from './Icons';
 import { fmt } from './labels';
 import { confetti, useCountUp } from './motion';
-import { answerFeedback, gradeQuestion, isAnswered, questionsForAttempt, quizScore } from '@scomposer/schema';
+import { answerFeedback, gradeQuestion, isAnswered, questionsForAttempt, quizScore } from '@scoob/schema';
 import { interactionFor } from './interactions';
 
 export interface QuizResult {

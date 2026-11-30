@@ -31,7 +31,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
           labels: |
-            org.opencontainers.image.title=SCOmposer
+            org.opencontainers.image.title=Scoob
             org.opencontainers.image.description=Self-hosted authoring for interactive e-learning that exports SCORM 1.2 and 2004.
             org.opencontainers.image.licenses=MIT
       - uses: docker/build-push-action@v6
@@ -62,4 +62,4 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" --title "SCOmposer $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" --title "Scoob $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

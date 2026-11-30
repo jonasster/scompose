@@ -1,7 +1,7 @@
 import { and, eq, gt } from 'drizzle-orm';
 import type { Context, MiddlewareHandler } from 'hono';
 import { setCookie } from 'hono/cookie';
-import { newId } from '@scomposer/schema';
+import { newId } from '@scoob/schema';
 import { hashPassword, isPbkdf2, randomToken, sha256Hex, verifyPbkdf2 } from './crypto';
 import { type Db, loginAttempts, sessions, users } from './db';
 import type { AppEnv, RuntimeConfig, SessionUser } from './env';

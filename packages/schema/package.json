@@ -1,5 +1,5 @@
 {
-  "name": "@scomposer/schema",
+  "name": "@scoob/schema",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "zod": "^3.24.1",
-    "@scomposer/fonts": "workspace:*"
+    "@scoob/fonts": "workspace:*"
   }
 }

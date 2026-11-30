@@ -75,7 +75,7 @@ test('a translation for another course is refused and nothing is created', async
   const file = info.outputPath('a.xlf');
   fs.writeFileSync(
     file,
-    `<?xml version="1.0"?><xliff version="1.2"><file original="scomposer:course:${a}" source-language="da" target-language="en" datatype="plaintext"><body><trans-unit id="title"><source>Kursus A</source><target>Course A</target></trans-unit></body></file></xliff>`,
+    `<?xml version="1.0"?><xliff version="1.2"><file original="scoob:course:${a}" source-language="da" target-language="en" datatype="plaintext"><body><trans-unit id="title"><source>Kursus A</source><target>Course A</target></trans-unit></body></file></xliff>`,
   );
   const before = (await (await page.request.get('/api/courses')).json()).courses.length;
   await page.goto(`/courses/${b}`);

@@ -197,7 +197,9 @@ export interface XliffOptions {
   targetLanguage: string;
 }
 
-export const xliffOriginal = (courseId: string) => `scomposer:course:${courseId}`;
+export const xliffOriginal = (courseId: string) => `scoob:course:${courseId}`;
+/** The original written before the rename to Scoob; files sent out for translation then still apply. */
+const oldXliffOriginal = (courseId: string) => `scomposer:course:${courseId}`;
 
 /** The course's text as an XLIFF 1.2 document, ready for a translation tool. */
 export function buildXliff(course: Course, { targetLanguage }: XliffOptions): string {
@@ -212,9 +214,9 @@ export function buildXliff(course: Course, { targetLanguage }: XliffOptions): st
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
- <file original="${escAttr(xliffOriginal(course.id))}" source-language="${escAttr(course.language)}" target-language="${escAttr(targetLanguage)}" datatype="plaintext" product-name="SCOmposer">
+ <file original="${escAttr(xliffOriginal(course.id))}" source-language="${escAttr(course.language)}" target-language="${escAttr(targetLanguage)}" datatype="plaintext" product-name="Scoob">
   <header>
-   <tool tool-id="scomposer" tool-name="SCOmposer"/>
+   <tool tool-id="scoob" tool-name="Scoob"/>
    <note>${escXml(`Course: ${course.title}. Keep the placeholder tags (g and x) around the words they belong to.`)}</note>
   </header>
   <body>
@@ -333,7 +335,7 @@ export interface ApplyResult {
  * translation is applied to a duplicate.
  */
 export function applyXliff(course: Course, parsed: ParsedXliff, sourceCourseId: string = course.id): ApplyResult {
-  if (parsed.original !== xliffOriginal(sourceCourseId)) throw new XliffError('other-course');
+  if (parsed.original !== xliffOriginal(sourceCourseId) && parsed.original !== oldXliffOriginal(sourceCourseId)) throw new XliffError('other-course');
   const next = structuredClone(course) as Course;
   const current = new Map(extractUnits(course).map((u) => [u.id, u]));
   const done = new Set<string>();

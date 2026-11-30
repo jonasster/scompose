@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem
-    url: https://github.com/jonasster/scomposer/security/advisories/new
+    url: https://github.com/jonasster/scoob/security/advisories/new
     about: Please report security problems privately, not in an issue.
   - name: Self-hosting guide
-    url: https://github.com/jonasster/scomposer/blob/main/docs/SELF-HOSTING.md
+    url: https://github.com/jonasster/scoob/blob/main/docs/SELF-HOSTING.md
     about: Installing, HTTPS, backups and updates.

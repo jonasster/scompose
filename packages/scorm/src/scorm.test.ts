@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { newCourse } from '@scomposer/schema';
+import { newCourse } from '@scoob/schema';
 import { decodeState, emptyState, encodeState, encodeStateWithin, SCORM12_SUSPEND_LIMIT } from './state';
 import { createScorm12Runtime, createScorm2004Runtime } from './runtime';
 import { buildManifest, toXmlId } from './manifest';

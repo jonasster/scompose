@@ -1,7 +1,7 @@
 import type { Block, BlockOf, BlockType, ColumnLayout, ContentBlock, Question } from './blocks';
 import type { Course, Lesson, Section } from './course';
 import { CURRENT_SCHEMA_VERSION } from './course';
-import { DEFAULT_FONTS } from '@scomposer/fonts';
+import { DEFAULT_FONTS } from '@scoob/fonts';
 import { DEFAULT_ACCENT } from './brand';
 import { newId } from './ids';
 import { newColumns } from './tree';

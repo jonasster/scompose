@@ -1,4 +1,4 @@
-# SCOmposer on Node: the API server plus the built editor and player.
+# Scoob on Node: the API server plus the built editor and player.
 # Used by docker-compose.yml (see docs/SELF-HOSTING.md). Cloudflare Workers uses wrangler instead.
 
 FROM node:24-bookworm-slim AS base
@@ -25,7 +25,7 @@ RUN pnpm build
 # Runtime: only the server and the workspace packages it imports, production dependencies only.
 FROM manifests AS runtime
 ENV NODE_ENV=production
-RUN pnpm install --frozen-lockfile --prod --filter "@scomposer/server..." && rm -rf /root/.cache /root/.local/share/pnpm
+RUN pnpm install --frozen-lockfile --prod --filter "@scoob/server..." && rm -rf /root/.cache /root/.local/share/pnpm
 COPY . .
 COPY --from=build /app/packages/player/dist packages/player/dist
 COPY --from=build /app/apps/editor/dist apps/editor/dist

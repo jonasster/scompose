@@ -2,7 +2,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import type { Hono } from 'hono';
 import { deleteCookie, getCookie } from 'hono/cookie';
 import { z } from 'zod';
-import { newId } from '@scomposer/schema';
+import { newId } from '@scoob/schema';
 import {
   authenticate,
   clearLoginFailures,

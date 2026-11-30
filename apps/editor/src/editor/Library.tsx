@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { blockCatalog, type Block, type BlocksLesson } from '@scomposer/schema';
+import { blockCatalog, type Block, type BlocksLesson } from '@scoob/schema';
 import { api, type LibraryItem } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';

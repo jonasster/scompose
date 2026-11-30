@@ -1,4 +1,4 @@
-import type { Language } from '@scomposer/schema';
+import type { Language } from '@scoob/schema';
 
 const en = {
   start: 'Start course',

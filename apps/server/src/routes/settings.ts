@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
-import { DEFAULT_BRAND_LOCK, type BrandLock } from '@scomposer/schema';
+import { DEFAULT_BRAND_LOCK, type BrandLock } from '@scoob/schema';
 import { requireAdmin, requireUser } from '../auth';
 import { appSettings, type Db } from '../db';
 import type { AppEnv } from '../env';

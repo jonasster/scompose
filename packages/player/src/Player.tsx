@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import type { Course, Lesson } from '@scomposer/schema';
-import { createLocalRuntime, type InteractionRecord, type LearnerState, type LmsRuntime } from '@scomposer/scorm';
+import type { Course, Lesson } from '@scoob/schema';
+import { createLocalRuntime, type InteractionRecord, type LearnerState, type LmsRuntime } from '@scoob/scorm';
 import { PlayerEnvContext, usePlayerEnv, type MediaResolver } from './context';
 import { IconArrowLeft, IconArrowRight, IconCheck, IconLock, IconMenu, IconX } from './Icons';
 import { fmt, labelPacks } from './labels';

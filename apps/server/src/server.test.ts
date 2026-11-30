@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import type { Hono } from 'hono';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scomposer/schema';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
 import { buildApp } from './app';
 import { hashPassword } from './auth';
 import { users } from './db';
@@ -248,10 +248,10 @@ describe('server', () => {
 
     const res = await inject({ method: 'GET', url: `/api/courses/${created.id}/course-file`, headers: { cookie } });
     expect(res.statusCode).toBe(200);
-    expect(res.headers['content-disposition']).toContain('til-flytning.scomposer.zip');
+    expect(res.headers['content-disposition']).toContain('til-flytning.scoob.zip');
     const zip = await JSZip.loadAsync(res.rawPayload);
     const manifest = JSON.parse(await zip.file('course.json')!.async('string'));
-    expect(manifest).toMatchObject({ format: 'scomposer-course', version: 1, course: { id: created.id, title: 'Til flytning' } });
+    expect(manifest).toMatchObject({ format: 'scoob-course', version: 1, course: { id: created.id, title: 'Til flytning' } });
     expect(manifest.media).toEqual([{ id: up.id, filename: 'pic.png', mime: 'image/png', ext: 'png', size: png.byteLength, alt: 'Briller' }]);
     expect(new Uint8Array(await zip.file(`media/${up.id}.png`)!.async('uint8array'))).toEqual(png);
     expect(Object.keys(zip.files).filter((f) => f.startsWith('media/'))).toHaveLength(1);
@@ -486,7 +486,7 @@ describe('site info for the landing page', () => {
   });
 
   it('passes on an https link to the source code', async () => {
-    expect((await siteWith(' https://github.com/example/scomposer ')).body.sourceUrl).toBe('https://github.com/example/scomposer');
+    expect((await siteWith(' https://github.com/example/scoob ')).body.sourceUrl).toBe('https://github.com/example/scoob');
   });
 
   it('drops anything that is not an http(s) link', async () => {

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import type { Course } from '@scomposer/schema';
-import { createLocalRuntime } from '@scomposer/scorm';
-import { Player } from '@scomposer/player';
+import type { Course } from '@scoob/schema';
+import { createLocalRuntime } from '@scoob/scorm';
+import { Player } from '@scoob/player';
 import { api, resolveMedia } from '../api';
 import { useI18n } from '../i18n';
 

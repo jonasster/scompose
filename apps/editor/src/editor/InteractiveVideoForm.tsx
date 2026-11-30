@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { formatTime, newId, newQuestion, parseTime, type BlockOf } from '@scomposer/schema';
+import { formatTime, newId, newQuestion, parseTime, type BlockOf } from '@scoob/schema';
 import { resolveMedia } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { A11ySection, hasText, TextInput } from './fields';

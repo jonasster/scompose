@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { checkScenario, maxScenarioPoints, newId, sceneExcerpt, type BlockOf } from '@scomposer/schema';
+import { checkScenario, maxScenarioPoints, newId, sceneExcerpt, type BlockOf } from '@scoob/schema';
 import { fmt, useI18n } from '../i18n';
 import { ItemTools, move, TextInput, Toggle } from './fields';
 import { MediaField } from './MediaField';

@@ -1,14 +1,21 @@
 # Changelog
 
-What changed in each release of SCOmposer. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): until 1.0, a minor version (0.x) may change things you rely on, and those changes are listed under **Changed**.
+What changed in each release of Scoob (called SCOmposer up to 0.2.0). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): until 1.0, a minor version (0.x) may change things you rely on, and those changes are listed under **Changed**.
 
-Each release is published as a Docker image, `ghcr.io/jonasster/scomposer:<version>`. Database changes are applied when the server starts, so updating is: back up, pull the new image, start it (see [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md#update)).
+Each release is published as a Docker image, `ghcr.io/jonasster/scoob:<version>` (up to 0.2.0: `ghcr.io/jonasster/scomposer`). Database changes are applied when the server starts, so updating is: back up, pull the new image, start it (see [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md#update)).
 
 ## [Unreleased]
 
+### Changed
+
+- SCOmposer is now called **Scoob**, one of the Toodls tools for Moodle (https://toodls.dev). The app, the landing page, the docs and the packages (`@scoob/*`) use the new name.
+- The repository moved to https://github.com/jonasster/scoob (the old address redirects), and from this release the Docker image is `ghcr.io/jonasster/scoob`. The old image, `ghcr.io/jonasster/scomposer`, stays up but gets no new versions: take the new `docker-compose.yml`, or change `image:` in yours, to keep getting updates.
+- Course files are now named `*.scoob.zip`, and XLIFF exports name the course `scoob:course:<id>`. Course files and translations made before the rename still import.
+- Docker Compose: the project is called `scoob` and the pin is `SCOOB_VERSION` (`SCOMPOSER_VERSION` still works). The data volume keeps its old name, `scomposer_scomposer-data`, so your courses stay where they are. Because the project name changed, stop the old container once before you start the new one: `docker compose -p scomposer down` (this keeps the volume), then `docker compose up -d`.
+
 ## [0.2.0] - 2026-11-28
 
-A new editor: the SCOmposer look, text typed straight onto the lesson, and settings that fit the choice.
+A new editor: the Scoob look, text typed straight onto the lesson, and settings that fit the choice.
 
 ### Added
 
@@ -21,7 +28,7 @@ A new editor: the SCOmposer look, text typed straight onto the lesson, and setti
 
 ### Changed
 
-- The editor uses the SCOmposer brand: ink on chalk, the stacked-blocks logo, Instrument Sans, and the tomato button for the main action of a screen.
+- The editor uses the Scoob brand: ink on chalk, the stacked-blocks logo, Instrument Sans, and the tomato button for the main action of a screen.
 - Fewer buttons on screen. In the top bar, Comments and History are under **Review**, and Settings, Media and Translate under **Course**. Blocks and lessons have a "⋯" menu for less frequent actions. The outline has one **+ Add** menu.
 - Block settings use controls that fit the choice: picture tiles for layouts and question types, segments for short choices, switches for on/off, steppers with units for numbers, and an Accessibility section that says when alt text, captions or a transcript are missing.
 - The scenario editor's scene form: an outcome in its colours, choices as cards you can drag, and New scene / New ending buttons beside "Goes to".
@@ -47,7 +54,7 @@ The first public release.
 - Sharing with other authors as editor or viewer, edit locks with take-over, version history with restore.
 - Review links: subject experts open the course without an account and comment on blocks; authors reply and resolve.
 - A shared block library for blocks and whole lessons, with their media.
-- Course files: download a course with its media as one file and import it into another SCOmposer install.
+- Course files: download a course with its media as one file and import it into another Scoob install.
 - Translation with XLIFF 1.2: download the course's text for any translation tool and load the translation back as a copy of the course.
 
 ### Look
@@ -67,6 +74,6 @@ The first public release.
 - Accounts created by admins only (no public sign-up), sign-in throttling, and password change and reset.
 - Tested with unit tests and end-to-end browser tests, including an automated accessibility scan (WCAG 2.2 A and AA) of every block in every course style and a keyboard pass.
 
-[Unreleased]: https://github.com/jonasster/scomposer/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/jonasster/scomposer/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/jonasster/scomposer/releases/tag/v0.1.0
+[Unreleased]: https://github.com/jonasster/scoob/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jonasster/scoob/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/jonasster/scoob/releases/tag/v0.1.0

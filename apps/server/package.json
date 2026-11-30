@@ -1,5 +1,5 @@
 {
-  "name": "@scomposer/server",
+  "name": "@scoob/server",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -12,9 +12,9 @@
     "cf:deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@scomposer/fonts": "workspace:*",
-    "@scomposer/schema": "workspace:*",
-    "@scomposer/scorm": "workspace:*",
+    "@scoob/fonts": "workspace:*",
+    "@scoob/schema": "workspace:*",
+    "@scoob/scorm": "workspace:*",
     "@hono/node-server": "^2.1.11",
     "@node-rs/argon2": "^2.0.2",
     "better-sqlite3": "^12.2.0",

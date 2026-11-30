@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockCatalog, newQuestion, newQuizLesson } from '@scomposer/schema';
+import { blockCatalog, newQuestion, newQuizLesson } from '@scoob/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /**

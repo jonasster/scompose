@@ -1,5 +1,5 @@
-/* SCOmposer brand: a building kit. Shared by the landing page and the sign-in page.
-   Headings are Barlow Black (900), loaded with the app's fonts in main.tsx (@scomposer/fonts). */
+/* Scoob brand: a building kit. Shared by the landing page and the sign-in page.
+   Headings are Barlow Black (900), loaded with the app's fonts in main.tsx (@scoob/fonts). */
 @import '@fontsource-variable/instrument-sans';
 
 .k {

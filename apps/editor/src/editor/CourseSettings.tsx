@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_BRAND_LOCK, themeProblems, type BrandLock, type Course } from '@scomposer/schema';
+import { DEFAULT_BRAND_LOCK, themeProblems, type BrandLock, type Course } from '@scoob/schema';
 import { api } from '../api';
 import { useBrand } from '../brand';
 import { useI18n } from '../i18n';

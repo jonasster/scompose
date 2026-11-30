@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_FONTS, FONT_IDS } from '@scomposer/fonts';
+import { DEFAULT_FONTS, FONT_IDS } from '@scoob/fonts';
 import { Block, Question } from './blocks';
 import { DEFAULT_ACCENT } from './brand';
 import { STYLE_IDS } from './styles';

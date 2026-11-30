@@ -1,6 +1,6 @@
 import { GlanceView, MessageView, SidenoteView } from './StyleBlocks';
 import type { ReactNode } from 'react';
-import type { Block, ColumnsBlock, ContentBlock } from '@scomposer/schema';
+import type { Block, ColumnsBlock, ContentBlock } from '@scoob/schema';
 import { DragDropView } from './DragDropView';
 import { ScenarioView } from './ScenarioView';
 import { FlashcardsView } from './FlashcardsView';
@@ -10,7 +10,7 @@ import { AttachmentView, ButtonsView, GalleryView } from './ResourceBlocks';
 import { CodeView, EmbedView, TableView } from './DataBlocks';
 import { ChartView } from './ChartView';
 import { LabeledGraphicView } from './LabeledGraphicView';
-import { columnTracks } from '@scomposer/schema/tree';
+import { columnTracks } from '@scoob/schema/tree';
 import { usePlayerEnv } from '../context';
 import { useReveal } from '../motion';
 import { AudioView, ImageView, VideoView } from './MediaBlocks';

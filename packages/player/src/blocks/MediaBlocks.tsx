@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { BlockOf } from '@scomposer/schema';
-import { toEmbedUrl } from '@scomposer/schema/embed';
+import type { BlockOf } from '@scoob/schema';
+import { toEmbedUrl } from '@scoob/schema/embed';
 import { fmt } from '../labels';
 import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { IconCheck, IconX, IconZoom } from '../Icons';

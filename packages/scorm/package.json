@@ -1,5 +1,5 @@
 {
-  "name": "@scomposer/scorm",
+  "name": "@scoob/scorm",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@scomposer/schema": "workspace:*",
+    "@scoob/schema": "workspace:*",
     "client-zip": "^2.5.1",
     "jszip": "^3.10.1",
     "lz-string": "^1.5.0"

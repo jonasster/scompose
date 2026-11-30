@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { effectiveAccent, modeOf, styleOf, type Theme } from '@scomposer/schema';
-import { FONTS, fontStack } from '@scomposer/fonts';
+import { effectiveAccent, modeOf, styleOf, type Theme } from '@scoob/schema';
+import { FONTS, fontStack } from '@scoob/fonts';
 import { readableTextOn } from './context';
 
 const radius = { sharp: ['4px', '6px', '6px'], soft: ['10px', '16px', '999px'], round: ['16px', '28px', '999px'] } as const;

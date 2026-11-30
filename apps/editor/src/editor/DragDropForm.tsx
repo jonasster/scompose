@@ -1,4 +1,4 @@
-import { newId, type BlockOf, type DropZone } from '@scomposer/schema';
+import { newId, type BlockOf, type DropZone } from '@scoob/schema';
 import { fmt, useI18n } from '../i18n';
 import { A11ySection, ItemTools, move, TextArea, TextInput, Toggle } from './fields';
 import { MediaField } from './MediaField';

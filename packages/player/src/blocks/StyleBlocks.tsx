@@ -1,5 +1,5 @@
 import { Fragment, useId, useState } from 'react';
-import type { BlockOf, MessageFlag } from '@scomposer/schema';
+import type { BlockOf, MessageFlag } from '@scoob/schema';
 import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { fmt } from '../labels';
 

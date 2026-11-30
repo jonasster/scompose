@@ -1,5 +1,5 @@
 {
-  "name": "@scomposer/player",
+  "name": "@scoob/player",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -14,12 +14,12 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@scomposer/schema": "workspace:*",
-    "@scomposer/scorm": "workspace:*",
+    "@scoob/schema": "workspace:*",
+    "@scoob/scorm": "workspace:*",
     "dompurify": "^3.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@scomposer/fonts": "workspace:*"
+    "@scoob/fonts": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

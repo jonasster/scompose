@@ -1,5 +1,5 @@
 import { drizzle } from 'drizzle-orm/d1';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scomposer/schema';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
 import { buildApp } from './app';
 import { ensureAdmin } from './auth';
 import { migrate } from './db';

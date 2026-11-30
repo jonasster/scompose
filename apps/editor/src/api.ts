@@ -1,4 +1,4 @@
-import type { Block, BlocksLesson, BrandLock, Course, OrgBrand, StyleId } from '@scomposer/schema';
+import type { Block, BlocksLesson, BrandLock, Course, OrgBrand, StyleId } from '@scoob/schema';
 
 /**
  * A random id for this page load, sent with every request. The server uses it to keep the edit lock to one tab,

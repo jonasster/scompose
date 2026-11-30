@@ -2,13 +2,13 @@
 
 ## Reporting a problem
 
-Please **do not open a public issue** for a security problem. Report it privately through GitHub instead: on this repository, open the **Security** tab and choose **Report a vulnerability** (or go straight to [the form](https://github.com/jonasster/scomposer/security/advisories/new)).
+Please **do not open a public issue** for a security problem. Report it privately through GitHub instead: on this repository, open the **Security** tab and choose **Report a vulnerability** (or go straight to [the form](https://github.com/jonasster/scoob/security/advisories/new)).
 
 Please include what you found, how to reproduce it, and which version or commit you tested. You can expect a first answer within a week. Once a fix is released, the advisory is published with credit to you, unless you would rather not be named.
 
 ## Supported versions
 
-SCOmposer is young, and only the latest release gets security fixes. Update to it before reporting, if you can (see [the changelog](CHANGELOG.md) and [how to update](docs/SELF-HOSTING.md#update)).
+Scoob is young, and only the latest release gets security fixes. Update to it before reporting, if you can (see [the changelog](CHANGELOG.md) and [how to update](docs/SELF-HOSTING.md#update)).
 
 | Version | Security fixes |
 | --- | --- |
@@ -21,9 +21,9 @@ SCOmposer is young, and only the latest release gets security fixes. Update to i
 - The editor, and the learner player inside exported SCORM packages (for example script injection through course content).
 - The Docker image and the documented ways of running it.
 
-Out of scope: problems that need an admin account to begin with (admins can already do everything), denial of service through very large uploads on a server you configured without limits, and problems in your LMS, your reverse proxy or other software around SCOmposer.
+Out of scope: problems that need an admin account to begin with (admins can already do everything), denial of service through very large uploads on a server you configured without limits, and problems in your LMS, your reverse proxy or other software around Scoob.
 
-## How SCOmposer protects itself
+## How Scoob protects itself
 
 For people running it, so you know what to rely on and what to set up yourself:
 

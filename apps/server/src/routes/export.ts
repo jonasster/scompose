@@ -1,9 +1,9 @@
 import type { Hono } from 'hono';
 import { eq } from 'drizzle-orm';
-import { collectMediaIds, migrateCourse, ScormVersion } from '@scomposer/schema';
-import { streamScormPackage } from '@scomposer/scorm/package';
-import { streamCourseFile } from '@scomposer/scorm/course-file';
-import { fontsUsed, packageFonts } from '@scomposer/fonts';
+import { collectMediaIds, migrateCourse, ScormVersion } from '@scoob/schema';
+import { streamScormPackage } from '@scoob/scorm/package';
+import { streamCourseFile } from '@scoob/scorm/course-file';
+import { fontsUsed, packageFonts } from '@scoob/fonts';
 import { courseRole } from '../access';
 import { courses, courseVersions, exportsLog } from '../db';
 import type { AppEnv } from '../env';
@@ -84,7 +84,7 @@ export function exportRoutes(app: Hono<AppEnv>) {
     });
   });
 
-  /** The course and the files it uses, to import into SCOmposer again (another install, or a copy to keep). */
+  /** The course and the files it uses, to import into Scoob again (another install, or a copy to keep). */
   app.get('/api/courses/:id/course-file', async (c) => {
     const { db, storage } = c.var;
     const me = c.var.user!;
@@ -103,7 +103,7 @@ export function exportRoutes(app: Hono<AppEnv>) {
       .map((m) => ({ id: m.id, filename: m.filename, mime: m.mime, ext: m.ext, size: m.size, alt: m.alt ?? null, data: lazyFile(storage, m.storageKey) }));
 
     const zip = streamCourseFile({ course, media });
-    const name = `${slugify(course.title)}.scomposer.zip`;
+    const name = `${slugify(course.title)}.scoob.zip`;
     return new Response(zip.body, {
       headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${name}"`, 'Cache-Control': 'no-store' },
     });

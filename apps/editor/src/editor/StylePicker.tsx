@@ -1,5 +1,5 @@
-import { FONTS, fontStack } from '@scomposer/fonts';
-import { applyStyle, modeOf, STYLE_IDS, STYLES, styleAccents, styleOf, type BrandLock, type StyleId, type Theme } from '@scomposer/schema';
+import { FONTS, fontStack } from '@scoob/fonts';
+import { applyStyle, modeOf, STYLE_IDS, STYLES, styleAccents, styleOf, type BrandLock, type StyleId, type Theme } from '@scoob/schema';
 import { useBrand } from '../brand';
 import { useI18n } from '../i18n';
 import { RadioGroup } from './fields';

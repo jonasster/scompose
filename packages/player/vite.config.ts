@@ -15,7 +15,7 @@ export default defineConfig({
     lib: {
       entry: 'src/standalone.tsx',
       formats: ['iife'],
-      name: 'ScomposerPlayer',
+      name: 'ScoobPlayer',
       fileName: () => 'player.js',
       cssFileName: 'player',
     },

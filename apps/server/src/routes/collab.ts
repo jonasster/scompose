@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { and, desc, eq, gt, isNull, or } from 'drizzle-orm';
 import { z } from 'zod';
-import { migrateCourse, newId } from '@scomposer/schema';
+import { migrateCourse, newId } from '@scoob/schema';
 import { canEdit, courseRole } from '../access';
 import { randomToken } from '../crypto';
 import { comments, courses, courseVersions, type Db, editLocks, media, reviewLinks, users } from '../db';

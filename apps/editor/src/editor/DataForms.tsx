@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EMBED_SITES, newId, toToolEmbedUrl, type BlockOf } from '@scomposer/schema';
+import { EMBED_SITES, newId, toToolEmbedUrl, type BlockOf } from '@scoob/schema';
 import { fmt, useI18n } from '../i18n';
 import { Segmented, Stepper, TextInput, Toggle } from './fields';
 

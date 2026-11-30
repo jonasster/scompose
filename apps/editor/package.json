@@ -1,5 +1,5 @@
 {
-  "name": "@scomposer/editor",
+  "name": "@scoob/editor",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -9,10 +9,10 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@scomposer/fonts": "workspace:*",
-    "@scomposer/player": "workspace:*",
-    "@scomposer/schema": "workspace:*",
-    "@scomposer/scorm": "workspace:*",
+    "@scoob/fonts": "workspace:*",
+    "@scoob/player": "workspace:*",
+    "@scoob/schema": "workspace:*",
+    "@scoob/scorm": "workspace:*",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "@gsap/react": "^2.1.2",
     "@tiptap/extension-link": "^2.11.0",

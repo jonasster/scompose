@@ -1,4 +1,4 @@
-import { DEFAULT_FONTS, type FontRoles } from '@scomposer/fonts';
+import { DEFAULT_FONTS, type FontRoles } from '@scoob/fonts';
 import { contrastRatio, DEFAULT_BRAND, type BrandColor, type OrgBrand } from './brand';
 
 /**

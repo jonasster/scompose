@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { blanksOf, newId, newQuestion, type ChoiceQuestion, type Question } from '@scomposer/schema';
+import { blanksOf, newId, newQuestion, type ChoiceQuestion, type Question } from '@scoob/schema';
 import { fmt, useI18n } from '../i18n';
 import { ItemTools, move, RadioGroup, Section, TextArea, TextInput, Toggle, VariantTiles } from './fields';
 import { questionArt } from './variantArt';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { STYLES } from '@scomposer/schema';
+import { STYLES } from '@scoob/schema';
 import { api, type CourseSummary } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';

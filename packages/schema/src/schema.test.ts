@@ -120,7 +120,7 @@ describe('link buttons', () => {
 describe('brand lock', () => {
   it('only allows the brand colours and the curated font pairs when locked', async () => {
     const { themeProblems, parseBrand } = await import('./index');
-    const { DEFAULT_FONTS } = await import('@scomposer/fonts');
+    const { DEFAULT_FONTS } = await import('@scoob/fonts');
     const lock = { locked: true, allowLight: false };
     const fonts = { ...DEFAULT_FONTS };
     expect(themeProblems({ accent: '#1E3A5F', fonts }, lock)).toEqual([]);

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CatalogEntry } from '@scomposer/schema';
+import type { CatalogEntry } from '@scoob/schema';
 
 /*
  * One small icon per block in the picker (and the outline later), drawn on a 20 × 20 grid with a

@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { checkCourseA11y, type A11yIssue, type Course } from '@scomposer/schema';
+import { checkCourseA11y, type A11yIssue, type Course } from '@scoob/schema';
 import { fmt, useI18n, type Strings } from '../i18n';
 import { Modal } from '../Modal';
 import { blockLabel } from './LessonCanvas';
-import { findBlock } from '@scomposer/schema';
+import { findBlock } from '@scoob/schema';
 
 /** Issue text in the editor language; `detail` is an item number when the rule is about one item in a block. */
 export function issueText(t: Strings, issue: A11yIssue): string {

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, useRef } from 'react';
-import { gradeQuestion, parseBlanks, type BlanksQuestion, type ChoiceQuestion, type MatchingQuestion, type OrderingQuestion, type Question } from '@scomposer/schema';
+import { gradeQuestion, parseBlanks, type BlanksQuestion, type ChoiceQuestion, type MatchingQuestion, type OrderingQuestion, type Question } from '@scoob/schema';
 import { safeHtml, usePlayerEnv } from '../context';
 import { IconCheck, IconGrip, IconPartial, IconX } from '../Icons';
 import { fmt } from '../labels';
@@ -8,7 +8,7 @@ import { DragDropQuestionView } from './DragDropView';
 
 export interface QuestionViewProps {
   question: Question;
-  /** the learner's response, encoded as described in @scomposer/schema questions.ts */
+  /** the learner's response, encoded as described in @scoob/schema questions.ts */
   picked: string[];
   onPick: (response: string[]) => void;
   /** after submit: lock inputs and mark answers */

@@ -1,4 +1,4 @@
-import type { ScormVersion } from '@scomposer/schema';
+import type { ScormVersion } from '@scoob/schema';
 
 export interface ManifestInput {
   identifier: string;

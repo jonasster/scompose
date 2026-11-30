@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import type { BlockOf, DragDropQuestion, DragItem, DropZone } from '@scomposer/schema';
+import type { BlockOf, DragDropQuestion, DragItem, DropZone } from '@scoob/schema';
 import { fmt } from '../labels';
 import { safeHtml, usePlayerEnv } from '../context';
 import { IconCheck, IconX } from '../Icons';

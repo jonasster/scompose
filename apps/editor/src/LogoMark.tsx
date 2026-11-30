@@ -1,4 +1,4 @@
-/** Three blocks stacked: the SCOmposer mark. Used by the app bar and the landing page. */
+/** Three blocks stacked: the Scoob mark. Used by the app bar and the landing page. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
