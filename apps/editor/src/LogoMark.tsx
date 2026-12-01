@@ -1,10 +1,11 @@
-/** Three blocks stacked: the Scompose mark. Used by the app bar and the landing page. */
+/** The mark's own proportions (its viewBox is 654 × 348). */
+const MARK_RATIO = 654 / 348;
+
+/**
+ * The Scompose mark: the course workshop from toodls.dev (public/mark.svg, also the favicon).
+ * `size` is its height; the width follows. Used by the app bar, the editor's back button, the sign-in page
+ * and the landing page, always next to the name or a label, so it is decorative.
+ */
 export function LogoMark({ size = 32 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect x="2" y="20" width="28" height="10" rx="3" fill="#2b4bff" stroke="#14121f" strokeWidth="2" />
-      <rect x="9" y="11" width="19" height="10" rx="3" fill="#ffc93c" stroke="#14121f" strokeWidth="2" />
-      <rect className="k-logo-top" x="4" y="2" width="13" height="10" rx="3" fill="#ff5a36" stroke="#14121f" strokeWidth="2" />
-    </svg>
-  );
+  return <img className="logo-mark" src="/mark.svg" alt="" width={Math.round(size * MARK_RATIO)} height={size} draggable={false} />;
 }

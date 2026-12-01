@@ -41,14 +41,14 @@
 :where(.k) button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .k :focus-visible { outline: 3px solid var(--k-cobalt); outline-offset: 3px; border-radius: 6px; }
 
-/* Logo: three blocks stacked, next to the wordmark. */
+/* Logo: the Scompose mark (the course workshop from toodls.dev), next to the wordmark. */
 .k-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--k-ink); }
-.k-logo svg { flex: none; }
+.k-logo .logo-mark { flex: none; }
 .k-logo-word { font-family: var(--k-display); font-weight: 900; font-size: 1.6rem; letter-spacing: -.01em; line-height: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .k-logo:hover .k-logo-top { transform: translate(1px, -3px) rotate(-6deg); }
+  .k-logo:hover .logo-mark { transform: translateY(-3px) rotate(-3deg); }
 }
-.k-logo-top { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--k-spring); }
+.k-logo .logo-mark { transition: transform .35s var(--k-spring); }
 
 /* Buttons are blocks: a coloured face on a darker edge. They lift on hover and press down on click. */
 .k-btn {
@@ -82,5 +82,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .k-btn,
-  .k-logo-top { transition: none; }
+  .k-logo .logo-mark { transition: none; }
 }

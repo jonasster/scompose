@@ -443,7 +443,6 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 24px; }
 /* Footer */
 .k-foot { background: var(--k-ink); color: #bdb9cf; padding: clamp(56px, 8vw, 96px) 0 48px; font-size: 1rem; }
 .k-foot-mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
-.k-foot-mark svg rect { stroke: var(--k-chalk); }
 .k-foot-mark span { font-family: var(--k-display); font-weight: 900; font-size: clamp(2.6rem, 7vw, 5rem); line-height: .9; letter-spacing: -.015em; color: var(--k-chalk); }
 .k-foot-row { display: flex; gap: 24px 48px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .k-foot-row p { max-width: 64ch; }

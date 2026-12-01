@@ -11,10 +11,16 @@ test('landing page for signed-out visitors, sign-in and deep links', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Blocks in. SCORM out.');
   await expect(page).toHaveTitle(/Scompose/);
   // Every screenshot loads and has a text alternative.
-  for (const img of await page.locator('.lp img').all()) {
+  for (const img of await page.locator('.lp img:not(.logo-mark)').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveAttribute('alt', /.+/);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+  // The logo mark sits next to the name, so it is decorative (empty alt), and it loads.
+  for (const mark of await page.locator('.lp img.logo-mark').all()) {
+    await expect(mark).toHaveAttribute('alt', '');
+    await mark.scrollIntoViewIfNeeded();
+    await expect.poll(() => mark.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   }
   // The test server has no SOURCE_URL, so there are no GitHub links.
   await expect(page.getByRole('link', { name: /GitHub/ })).toHaveCount(0);

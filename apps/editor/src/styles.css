@@ -296,10 +296,12 @@ textarea.input { resize: vertical; }
 /* App shell */
 .app-bar { display: flex; align-items: center; gap: 16px; padding: 10px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; letter-spacing: -.01em; line-height: 1; }
-.brand svg { flex: none; }
-.brand .k-logo-top { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.brand .logo-mark { flex: none; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
 @media (hover: hover) and (pointer: fine) {
-  .brand:hover .k-logo-top { transform: translate(1px, -2px) rotate(-6deg); }
+  .brand:hover .logo-mark { transform: translateY(-2px) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand .logo-mark { transition: none; }
 }
 .app-nav { display: flex; gap: 16px; flex: 1; }
 .app-nav a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 4px 2px; border-bottom: 2px solid transparent; }

@@ -6,6 +6,10 @@ Each release is published as a Docker image, `ghcr.io/jonasster/scompose:<versio
 
 ## [Unreleased]
 
+### Changed
+
+- New logo: the Scompose mark from toodls.dev, a small course workshop, replaces the three stacked blocks in the app bar, on the sign-in and landing pages, as the favicon and in the README banner.
+
 ## [0.4.0] - 2026-12-01
 
 A new name again: Scoob is now Scompose, with a new repository and Docker image.

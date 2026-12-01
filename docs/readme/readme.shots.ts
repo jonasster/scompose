@@ -133,16 +133,15 @@ test('README images', async ({ page, browser }) => {
 const chip = (label: string, color: string, x: number, y: number, rot: number) =>
   `<span class="k-chip k-c-${color}" style="position:absolute;left:${x}px;top:${y}px;rotate:${rot}deg;font-size:21px">${label}</span>`;
 
+/** The Scompose mark (the editor's public/mark.svg), inlined so the banner page needs no server. */
+const MARK = `data:image/svg+xml;base64,${fs.readFileSync(path.join(here, '../../apps/editor/public/mark.svg')).toString('base64')}`;
+
 const BANNER = `
 <div id="banner" class="k" style="position:relative;width:1280px;height:400px;overflow:hidden;background:#14121f;
   background-image:radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.6px);background-size:26px 26px;">
   <div style="position:absolute;left:72px;top:58px;width:640px">
     <div style="display:flex;align-items:center;gap:20px">
-      <svg width="78" height="78" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="2" y="20" width="28" height="10" rx="3" fill="#2b4bff" stroke="#f5f5f0" stroke-width="1.6"/>
-        <rect x="9" y="11" width="19" height="10" rx="3" fill="#ffc93c" stroke="#f5f5f0" stroke-width="1.6"/>
-        <rect x="4" y="2" width="13" height="10" rx="3" fill="#ff5a36" stroke="#f5f5f0" stroke-width="1.6"/>
-      </svg>
+      <img src="${MARK}" width="147" height="78" alt="">
       <span style="font-family:var(--k-display);font-weight:900;font-size:96px;line-height:1;letter-spacing:-.015em;color:#f5f5f0">Scompose</span>
     </div>
     <div style="margin-top:26px;font-family:var(--k-display);font-weight:900;font-size:54px;line-height:1;color:#f5f5f0">
