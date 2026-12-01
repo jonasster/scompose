@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { BlockOf } from '@scoob/schema';
+import type { BlockOf } from '@scompose/schema';
 import { lineField, richField, showField, usePlayerEnv } from '../context';
 import { IconCheck, IconInfo, IconQuote } from '../Icons';
 

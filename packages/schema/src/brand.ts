@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FONT_PAIRS } from '@scoob/fonts';
+import { FONT_PAIRS } from '@scompose/fonts';
 
 /**
  * The organisation's brand: the accent colours authors pick from in the Campus style, and the colours

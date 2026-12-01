@@ -1,4 +1,4 @@
-import { newId, type BlockOf, type MessageFlag } from '@scoob/schema';
+import { newId, type BlockOf, type MessageFlag } from '@scompose/schema';
 import { useI18n } from '../i18n';
 import { ItemTools, move, Segmented, TextArea, TextInput } from './fields';
 import { RichText } from './RichText';

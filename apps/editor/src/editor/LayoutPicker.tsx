@@ -1,4 +1,4 @@
-import { COLUMN_LAYOUT_IDS, COLUMN_LAYOUTS, type ColumnLayout } from '@scoob/schema';
+import { COLUMN_LAYOUT_IDS, COLUMN_LAYOUTS, type ColumnLayout } from '@scompose/schema';
 
 /** Small proportional bars that show a layout at a glance. */
 export function LayoutIcon({ layout }: { layout: ColumnLayout }) {

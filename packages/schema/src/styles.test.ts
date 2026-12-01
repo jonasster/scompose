@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FONTS } from '@scoob/fonts';
+import { FONTS } from '@scompose/fonts';
 import { accentReadableIn, applyStyle, effectiveAccent, modeOf, STYLE_IDS, STYLES, Theme, themeProblems } from './index';
 
 const base = Theme.parse({});

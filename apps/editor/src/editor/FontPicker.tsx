@@ -1,5 +1,5 @@
-import { FONT_IDS, FONT_PAIRS, FONTS, fontStack, type FontId } from '@scoob/fonts';
-import type { ThemeFonts } from '@scoob/schema';
+import { FONT_IDS, FONT_PAIRS, FONTS, fontStack, type FontId } from '@scompose/fonts';
+import type { ThemeFonts } from '@scompose/schema';
 import { useI18n } from '../i18n';
 import { Select } from './fields';
 

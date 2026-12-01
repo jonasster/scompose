@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import type { BlockOf } from '@scoob/schema';
+import type { BlockOf } from '@scompose/schema';
 import { safeHtml } from '../context';
 
 export function AccordionView({ block }: { block: BlockOf<'accordion'> }) {

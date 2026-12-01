@@ -23,7 +23,7 @@ export default defineConfig({
   },
   webServer: {
     // Starts from an empty data folder each run, so the first admin is created with the test password.
-    command: 'node e2e/reset-data.mjs && pnpm --filter @scoob/server exec tsx src/index.ts',
+    command: 'node e2e/reset-data.mjs && pnpm --filter @scompose/server exec tsx src/index.ts',
     url: `http://127.0.0.1:${E2E_PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 60_000,

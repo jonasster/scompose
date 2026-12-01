@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Course, ScormVersion } from '@scoob/schema';
+import type { Course, ScormVersion } from '@scompose/schema';
 import { fmt, useI18n } from '../i18n';
 import { useA11yIssues } from './A11yPanel';
 import { Modal } from '../Modal';

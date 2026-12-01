@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { effectiveAccent, findBlock } from '@scoob/schema';
+import { effectiveAccent, findBlock } from '@scompose/schema';
 import { api, type CourseComment } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { CommentsDialog, HistoryDialog, openCountsByBlock } from '../editor/Collab';

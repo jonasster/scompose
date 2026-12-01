@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_BRAND, type OrgBrand } from '@scoob/schema';
+import { DEFAULT_BRAND, type OrgBrand } from '@scompose/schema';
 import { api } from './api';
 
 /** The server's brand (its BRAND_FILE), fetched once and shared by every component that asks. */

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { blockCatalog, newBlocksLesson, newSection } from '@scoob/schema';
+import { blockCatalog, newBlocksLesson, newSection } from '@scompose/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /** The editor's menus (editor/Menu.tsx): top bar, a block's "⋯", and the outline. */

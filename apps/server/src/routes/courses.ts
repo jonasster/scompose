@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { and, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 import { z } from 'zod';
-import { CourseValidationError, DEFAULT_BRAND, effectiveAccent, migrateCourse, modeOf, newCourse, newId, themeProblems, type Course, type StyleId } from '@scoob/schema';
+import { CourseValidationError, DEFAULT_BRAND, effectiveAccent, migrateCourse, modeOf, newCourse, newId, themeProblems, type Course, type StyleId } from '@scompose/schema';
 import { readBrandLock } from './settings';
 import { autoSnapshot, lockedBody, lockHolder, TAB_HEADER } from './collab';
 import { canEdit, courseRole } from '../access';

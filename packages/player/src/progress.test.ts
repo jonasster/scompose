@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { newBlocksLesson, newCourse, newQuizLesson } from '@scoob/schema';
-import { emptyState } from '@scoob/scorm';
+import { newBlocksLesson, newCourse, newQuizLesson } from '@scompose/schema';
+import { emptyState } from '@scompose/scorm';
 import { evaluate, isUnlocked, scoreDragDrop, scoreQuestion } from './progress';
 
 function courseWithQuiz(mode: 'lessons' | 'quiz' | 'both') {

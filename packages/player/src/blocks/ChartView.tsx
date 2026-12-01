@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { BlockOf } from '@scoob/schema';
+import type { BlockOf } from '@scompose/schema';
 import { usePlayerEnv } from '../context';
 
 /** Series colours after the course accent: dark colours that keep contrast on white. */

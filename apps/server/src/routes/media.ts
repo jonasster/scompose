@@ -1,7 +1,7 @@
 import type { Context, Hono } from 'hono';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
-import { collectMediaIds, newId } from '@scoob/schema';
+import { collectMediaIds, newId } from '@scompose/schema';
 import { canEdit, courseRole } from '../access';
 import { randomToken } from '../crypto';
 import { courses, type Db, media, uploads } from '../db';

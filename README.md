@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Scoob. Blocks in. SCORM out. Self-hosted authoring for interactive e-learning." width="100%">
+  <img src="docs/images/banner.png" alt="Scompose. Blocks in. SCORM out. Self-hosted authoring for interactive e-learning." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/jonasster/scoob/actions/workflows/ci.yml"><img src="https://github.com/jonasster/scoob/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/jonasster/scompose/actions/workflows/ci.yml"><img src="https://github.com/jonasster/scompose/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff5a36" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/SCORM-1.2%20%7C%202004-2b4bff" alt="SCORM 1.2 and 2004">
   <img src="https://img.shields.io/badge/tested%20in-Moodle-3ddbb0" alt="Tested in Moodle">
@@ -20,7 +20,7 @@
   <a href="SECURITY.md">Security</a>
 </p>
 
-Scoob is an authoring tool for interactive online courses. Authors build lessons from ready-made blocks, preview them on any screen, and download a **SCORM 1.2** or **SCORM 2004 (4th edition)** package that runs in Moodle or any other LMS.
+Scompose is an authoring tool for interactive online courses. Authors build lessons from ready-made blocks, preview them on any screen, and download a **SCORM 1.2** or **SCORM 2004 (4th edition)** package that runs in Moodle or any other LMS.
 
 It was built at Aalborg University for its course teams, where teaching runs in Moodle, and is shared under the [MIT license](LICENSE) so others can run their own. It is **self-hosted**: you install it on a server you control, and courses, media and accounts stay with you.
 
@@ -75,10 +75,10 @@ The registry is `packages/schema/src/styles.ts` and the CSS is in `packages/play
 ## Quick start (Docker)
 
 ```bash
-git clone https://github.com/jonasster/scoob.git
-cd scoob
+git clone https://github.com/jonasster/scompose.git
+cd scompose
 cp .env.example .env          # set ADMIN_EMAIL, and ADMIN_PASSWORD or leave it empty for a random one
-docker compose pull           # the published image (ghcr.io/jonasster/scoob), for amd64 and arm64
+docker compose pull           # the published image (ghcr.io/jonasster/scompose), for amd64 and arm64
 docker compose up -d          # or: docker compose up -d --build, to build it from source
 ```
 
@@ -111,6 +111,8 @@ pnpm readme:images  # recaptures the README banner and screenshots into docs/ima
 | Embeddable tools allowed in the embed block | `EMBED_SITES` in `packages/schema/src/embed.ts` |
 | Landing page text (Danish and English) | `apps/editor/src/landing/copy.ts`, screenshots in `apps/editor/public/landing/` |
 | Link to your fork on the landing page | `SOURCE_URL` |
+| "Part of Toodls" link on the landing and sign-in pages | `HUB_URL` (empty hides it) |
+| Keep your copy out of search results | `NOINDEX=true` (an `X-Robots-Tag` header on every response) |
 | Font pairs | `packages/fonts/src/index.ts` (self-hosted from Fontsource, OFL) |
 
 ## How it fits together

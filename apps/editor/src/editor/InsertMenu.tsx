@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { blockCatalog, familyLabels, type Block, type BlockFamily, type BlockType, type CatalogEntry, type Localized } from '@scoob/schema';
+import { blockCatalog, familyLabels, type Block, type BlockFamily, type BlockType, type CatalogEntry, type Localized } from '@scompose/schema';
 import type { LibraryItem } from '../api';
 import { BlockIcon } from './blockIcons';
 import { LayoutIcon } from './LayoutPicker';
@@ -20,13 +20,13 @@ interface Item {
 const COLUMNS: Item = { key: 'columns', type: 'columns', family: 'layout', label: { da: 'Kolonner', en: 'Columns' } };
 
 /** The last blocks this browser inserted, newest first (catalog keys, or "columns"). */
-const RECENT_KEY = 'scoob.recentBlocks';
-/** the key from before the rename to Scoob, read when the new one is empty */
-const OLD_RECENT_KEY = 'scomposer.recentBlocks';
+const RECENT_KEY = 'scompose.recentBlocks';
+/** keys from earlier names (Scoob, SCOmposer), read while the new one is empty */
+const OLD_RECENT_KEYS = ['scoob.recentBlocks', 'scomposer.recentBlocks'];
 const RECENT_MAX = 6;
 const readRecent = (): string[] => {
   try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) ?? localStorage.getItem(OLD_RECENT_KEY) ?? '[]');
+    const v = JSON.parse([RECENT_KEY, ...OLD_RECENT_KEYS].map((k) => localStorage.getItem(k)).find((v) => v != null) ?? '[]');
     return Array.isArray(v) ? v.filter((k) => typeof k === 'string') : [];
   } catch {
     return [];

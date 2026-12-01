@@ -1,7 +1,7 @@
 import { Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie } from 'hono/cookie';
-import { CourseValidationError, DEFAULT_BRAND } from '@scoob/schema';
+import { CourseValidationError, DEFAULT_BRAND } from '@scompose/schema';
 import { SESSION_COOKIE, userFromToken } from './auth';
 import type { AppEnv } from './env';
 import { authRoutes } from './routes/auth';
@@ -33,6 +33,12 @@ export function buildApp(setDeps: MiddlewareHandler<AppEnv>) {
 
   // First: the database, storage and config every handler below uses.
   app.use('*', setDeps);
+
+  // NOINDEX=true: keep this copy out of search results (the pages, the API and the built editor alike).
+  app.use('*', async (c, next) => {
+    await next();
+    if (c.var.config.noindex) c.header('X-Robots-Tag', 'noindex, nofollow');
+  });
 
   app.use('/api/*', async (c, next) => {
     await next();
@@ -67,11 +73,14 @@ export function buildApp(setDeps: MiddlewareHandler<AppEnv>) {
   });
 
   app.get('/api/health', (c) => c.json({ ok: true }));
-  // Public facts for the landing page and the editor: the source link (http(s) only) and the brand colours.
-  app.get('/api/site', (c) => {
-    const url = c.var.config.sourceUrl?.trim() ?? '';
-    return c.json({ sourceUrl: /^https?:\/\/[^\s"'<>]+$/i.test(url) ? url : null, brand: c.var.config.brand ?? DEFAULT_BRAND });
-  });
+  // Public facts for the landing page and the editor: the source and Toodls links (http(s) only) and the brand colours.
+  const safeUrl = (value?: string | null) => {
+    const url = value?.trim() ?? '';
+    return /^https?:\/\/[^\s"'<>]+$/i.test(url) ? url : null;
+  };
+  app.get('/api/site', (c) =>
+    c.json({ sourceUrl: safeUrl(c.var.config.sourceUrl), hubUrl: safeUrl(c.var.config.hubUrl), brand: c.var.config.brand ?? DEFAULT_BRAND }),
+  );
   authRoutes(app);
   courseRoutes(app);
   mediaRoutes(app);

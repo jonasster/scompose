@@ -1,5 +1,5 @@
-import type { Block, Course, DragItem, Lesson, QuizLesson } from '@scoob/schema';
-import type { LearnerState, StatusReport } from '@scoob/scorm';
+import type { Block, Course, DragItem, Lesson, QuizLesson } from '@scompose/schema';
+import type { LearnerState, StatusReport } from '@scompose/scorm';
 
 export const lessonsOf = (course: Course): Lesson[] =>
   course.outline.filter((i): i is Lesson => i.kind === 'lesson');

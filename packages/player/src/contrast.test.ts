@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contrastRatio } from '@scoob/schema';
+import { contrastRatio } from '@scompose/schema';
 
 /**
  * Every text colour of every course style must reach WCAG AA (4.5:1) on the backgrounds text sits on.

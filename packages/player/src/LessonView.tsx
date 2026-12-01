@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import type { Block, BlocksLesson } from '@scoob/schema';
-import { flattenBlocks } from '@scoob/schema/tree';
+import type { Block, BlocksLesson } from '@scompose/schema';
+import { flattenBlocks } from '@scompose/schema/tree';
 import { BlockView } from './blocks/BlockView';
 import { usePlayerEnv } from './context';
 import { IconArrowDown, IconCheck, IconLock } from './Icons';

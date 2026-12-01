@@ -11,8 +11,8 @@ import {
   type ColumnsBlock,
   type ContentBlock,
   type Course,
-} from '@scoob/schema';
-import { BlockView, labelPacks, PlayerEnvContext, themeAttrs, themeStyle, type EditFieldSpec } from '@scoob/player';
+} from '@scompose/schema';
+import { BlockView, labelPacks, PlayerEnvContext, themeAttrs, themeStyle, type EditFieldSpec } from '@scompose/player';
 import { InlineField } from './InlineField';
 import { api, resolveMedia, type CourseSummary } from '../api';
 import { SaveToLibraryDialog } from './Library';

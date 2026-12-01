@@ -1,6 +1,6 @@
-# Self-hosting Scoob
+# Self-hosting Scompose
 
-Scoob is one Node.js server that serves the editor, the landing page and the API, and stores everything in a SQLite database plus a media folder. Pick one of three ways to run it:
+Scompose is one Node.js server that serves the editor, the landing page and the API, and stores everything in a SQLite database plus a media folder. Pick one of three ways to run it:
 
 | Way | Good for |
 | --- | --- |
@@ -15,10 +15,10 @@ Whichever you choose: there is **no public sign-up**. The first admin is created
 Requires Docker with the Compose plugin.
 
 ```bash
-git clone https://github.com/jonasster/scoob.git
-cd scoob
+git clone https://github.com/jonasster/scompose.git
+cd scompose
 cp .env.example .env
-docker compose pull      # the published image, ghcr.io/jonasster/scoob (amd64 and arm64)
+docker compose pull      # the published image, ghcr.io/jonasster/scompose (amd64 and arm64)
 docker compose up -d
 docker compose ps        # wait for "healthy"
 docker compose logs app  # shows the admin password if you left ADMIN_PASSWORD empty
@@ -35,7 +35,7 @@ The app listens on http://127.0.0.1:3311. Settings are in `.env`:
 | `BRAND_FILE` | Your colours, see [brands/README.md](../brands/README.md) |
 | `SOURCE_URL` | Link to your copy of the source code on the landing page. Empty hides the links |
 | `BIND_ADDRESS`, `HOST_PORT` | Where the container is published. The default only allows connections from the same machine |
-| `SCOOB_VERSION` | Which published release to run, e.g. `0.1.0`. Empty means `latest`. (`SCOMPOSER_VERSION`, its name before the rename, still works.) See the [changelog](../CHANGELOG.md) |
+| `SCOMPOSE_VERSION` | Which published release to run, e.g. `0.1.0`. Empty means `latest`. (`SCOOB_VERSION` and `SCOMPOSER_VERSION`, from earlier names, still work.) See the [changelog](../CHANGELOG.md) |
 
 ### HTTPS
 
@@ -67,7 +67,7 @@ The site is unavailable for the few seconds the container restarts. Database cha
 
 ### Backups
 
-Everything is in the `scoob-data` volume (in Docker: `scomposer_scomposer-data`, its name from before the rename): `scorm-builder.sqlite` and the `media/` folder. Back up while the app runs with SQLite's own backup, then copy the media:
+Everything is in the `scompose-data` volume (in Docker: `scomposer_scomposer-data`, the name it got under the first name): `scorm-builder.sqlite` and the `media/` folder. Back up while the app runs with SQLite's own backup, then copy the media:
 
 ```bash
 docker compose exec app node -e "new (require('better-sqlite3'))('data-live/scorm-builder.sqlite').backup('data-live/backup.sqlite').then(()=>console.log('ok'))"
@@ -84,8 +84,8 @@ To keep the data in a folder on the host instead of a volume, replace the volume
 Requires Node 22 or later and pnpm 10 (`corepack enable`).
 
 ```bash
-git clone <repository-url> scoob
-cd scoob
+git clone <repository-url> scompose
+cd scompose
 pnpm install
 cp apps/server/.env.example apps/server/.env   # edit it: see the comments in the file
 pnpm build
@@ -99,7 +99,7 @@ The server listens on `HOST` and `PORT` from `apps/server/.env` (default 127.0.0
 The same server runs as a Cloudflare Worker, with the database in D1 and media in R2. Cloudflare's free plan allows too little CPU time per request for sign-in and export, so this needs the Workers Paid plan.
 
 1. Create the D1 database and the R2 bucket named in `apps/server/wrangler.jsonc` (or change the names there), and add your domain under `routes`.
-2. Set the admin account as secrets: `pnpm --filter @scoob/server exec wrangler secret put ADMIN_EMAIL`, and the same for `ADMIN_PASSWORD`.
+2. Set the admin account as secrets: `pnpm --filter @scompose/server exec wrangler secret put ADMIN_EMAIL`, and the same for `ADMIN_PASSWORD`.
 3. Optional: `SOURCE_URL` and `BRAND` (your brand file as one line of JSON) under `vars`.
 4. `pnpm deploy:cf`
 

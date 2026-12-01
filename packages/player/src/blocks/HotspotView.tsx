@@ -1,5 +1,5 @@
 import { useId, useRef, type KeyboardEvent, type MouseEvent } from 'react';
-import { hotspotHit, hotspotPoint, hotspotResponse, type HotspotQuestion } from '@scoob/schema';
+import { hotspotHit, hotspotPoint, hotspotResponse, type HotspotQuestion } from '@scompose/schema';
 import { safeHtml, usePlayerEnv } from '../context';
 import { IconCheck, IconX } from '../Icons';
 import { fmt } from '../labels';

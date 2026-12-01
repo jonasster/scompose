@@ -1,14 +1,14 @@
-# Scoob with Docker (see docs/SELF-HOSTING.md):
+# Scompose with Docker (see docs/SELF-HOSTING.md):
 #   cp .env.example .env    # then edit it
 #   docker compose pull && docker compose up -d   # the published image
 #   docker compose up -d --build                  # or build it from this folder
-name: scoob
+name: scompose
 
 services:
   app:
-    # The published image; set SCOOB_VERSION in .env to pin a release (e.g. 0.1.0).
-    # (SCOMPOSER_VERSION, the name from before the rename to Scoob, still works.)
-    image: ghcr.io/jonasster/scoob:${SCOOB_VERSION:-${SCOMPOSER_VERSION:-latest}}
+    # The published image; set SCOMPOSE_VERSION in .env to pin a release (e.g. 0.1.0).
+    # (SCOOB_VERSION and SCOMPOSER_VERSION, from earlier names, still work.)
+    image: ghcr.io/jonasster/scompose:${SCOMPOSE_VERSION:-${SCOOB_VERSION:-${SCOMPOSER_VERSION:-latest}}}
     # Used by `docker compose up --build` to build the same image from source instead.
     build: .
     restart: unless-stopped
@@ -20,15 +20,17 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       SOURCE_URL: ${SOURCE_URL:-}
+      HUB_URL: ${HUB_URL:-}
+      NOINDEX: ${NOINDEX:-false}
       BRAND_FILE: ${BRAND_FILE:-}
     ports:
       # Only reachable from this machine by default; put a reverse proxy with HTTPS in front.
       - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-3311}:3311"
     volumes:
-      - scoob-data:/app/apps/server/data-live
+      - scompose-data:/app/apps/server/data-live
 
 volumes:
   # The SQLite database and uploaded media. Back this up.
-  scoob-data:
-    # Named as it was before the rename to Scoob, so existing installs keep their data.
+  scompose-data:
+    # Named as it was under the first name, SCOmposer, so existing installs keep their data.
     name: scomposer_scomposer-data

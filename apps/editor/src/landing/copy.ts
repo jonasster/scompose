@@ -1,7 +1,7 @@
 type Lang = 'da' | 'en';
 
 /** Public product name, used on the landing page. */
-export const PRODUCT = 'Scoob';
+export const PRODUCT = 'Scompose';
 
 export interface BlockGroup {
   name: string;
@@ -237,7 +237,7 @@ const en: LandingCopy = {
     copy: 'Copy commands',
     copied: 'Copied',
     placeholderRepo: '<repository-url>',
-    folder: 'scoob',
+    folder: 'scompose',
   },
   footer: {
     origin: `${PRODUCT} was built at Aalborg University for its course teams, and is shared as open source so others can run their own.`,
@@ -393,7 +393,7 @@ const da: LandingCopy = {
     copy: 'Kopiér kommandoer',
     copied: 'Kopieret',
     placeholderRepo: '<repository-url>',
-    folder: 'scoob',
+    folder: 'scompose',
   },
   footer: {
     origin: `${PRODUCT} er udviklet på Aalborg Universitet til universitetets kursusteams og deles som open source, så andre kan køre deres egen.`,

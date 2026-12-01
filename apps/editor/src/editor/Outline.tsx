@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cloneBlock, cloneQuestion, newBlocksLesson, newId, newQuizLesson, newSection, type BlocksLesson, type Course, type OutlineItem } from '@scoob/schema';
+import { cloneBlock, cloneQuestion, newBlocksLesson, newId, newQuizLesson, newSection, type BlocksLesson, type Course, type OutlineItem } from '@scompose/schema';
 import { fmt, useI18n } from '../i18n';
 import { DragDots, move } from './fields';
 import { Menu } from './Menu';

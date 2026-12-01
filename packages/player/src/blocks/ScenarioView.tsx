@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { maxScenarioPoints, type BlockOf, type ScenarioChoice, type ScenarioScene } from '@scoob/schema';
+import { maxScenarioPoints, type BlockOf, type ScenarioChoice, type ScenarioScene } from '@scompose/schema';
 import { safeHtml, usePlayerEnv } from '../context';
 import { IconArrowRight, IconCheck, IconX } from '../Icons';
 import { fmt } from '../labels';

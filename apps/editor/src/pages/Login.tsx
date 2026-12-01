@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, type User } from '../api';
 import { useI18n } from '../i18n';
@@ -22,6 +22,14 @@ export function Login({ onLogin }: { onLogin: (u: User) => void }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [hubUrl, setHubUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .site()
+      .then((s) => setHubUrl(s.hubUrl ?? null))
+      .catch(() => setHubUrl(null));
+  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +81,7 @@ export function Login({ onLogin }: { onLogin: (u: User) => void }) {
         </form>
         <div className="k-login-foot">
           <Link to="/">{t.aboutApp}</Link>
+          {hubUrl && <a href={hubUrl}>{t.partOfToodls}</a>}
           <button type="button" className="k-text-btn" onClick={() => setLang(lang === 'da' ? 'en' : 'da')}>
             {t.uiLanguage}
           </button>

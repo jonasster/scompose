@@ -95,7 +95,7 @@ describe('XLIFF', () => {
     const xml = `﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- edited in a CAT tool -->
 <x:xliff xmlns:x="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <x:file original="scoob:course:${course.id}" source-language="da-DK" target-language="en-GB">
+  <x:file original="scompose:course:${course.id}" source-language="da-DK" target-language="en-GB">
     <x:body><x:group id="g1">
       <x:trans-unit id="title"><x:source>Velkommen</x:source><x:seg-source><x:mrk mtype="seg" mid="1">Velkommen</x:mrk></x:seg-source>
         <x:target><x:mrk mtype="seg" mid="1"><![CDATA[Welcome & hello]]></x:mrk></x:target></x:trans-unit>
@@ -109,10 +109,12 @@ describe('XLIFF', () => {
     expect(res.skipped).toBe(1);
   });
 
-  it('still applies files exported before the rename to Scoob', () => {
+  it('still applies files exported under the earlier names (Scoob, SCOmposer)', () => {
     const course = newCourse('Velkommen', 'da');
-    const xml = `<?xml version="1.0"?><xliff version="1.2"><file original="scomposer:course:${course.id}" source-language="da" target-language="en" datatype="plaintext"><body><trans-unit id="title"><source>Velkommen</source><target>Welcome</target></trans-unit></body></file></xliff>`;
-    expect(applyXliff(course, parseXliff(xml)).course.title).toBe('Welcome');
+    for (const prefix of ['scoob', 'scomposer']) {
+      const xml = `<?xml version="1.0"?><xliff version="1.2"><file original="${prefix}:course:${course.id}" source-language="da" target-language="en" datatype="plaintext"><body><trans-unit id="title"><source>Velkommen</source><target>Welcome</target></trans-unit></body></file></xliff>`;
+      expect(applyXliff(course, parseXliff(xml)).course.title).toBe('Welcome');
+    }
   });
 
   it('counts text that changed after export and refuses other files', () => {

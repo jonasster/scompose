@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
-import { COURSE_FILE_FORMAT, OLD_COURSE_FILE_FORMAT, CourseFileError, readCourseFile, readZipEntries, streamCourseFile, zipEntryBlob } from './courseFile';
+import { COURSE_FILE_FORMAT, OLD_COURSE_FILE_FORMATS, CourseFileError, readCourseFile, readZipEntries, streamCourseFile, zipEntryBlob } from './courseFile';
 
 const course = { id: 'c1', title: 'Æble og ål', blocks: ['media:img1', 'media:vid1'] };
 const img = new Uint8Array([137, 80, 78, 71, 1, 2, 3, 4]);
@@ -76,10 +76,13 @@ describe('course file', () => {
     expect(await problem(new Blob([(await sneaky.generateAsync({ type: 'uint8array' })) as Uint8Array<ArrayBuffer>]))).toBe('not-a-course-file');
   });
 
-  it('reads course files made before the rename to Scoob', async () => {
-    const old = new JSZip();
-    old.file('course.json', JSON.stringify({ format: OLD_COURSE_FILE_FORMAT, version: 1, course: { id: 'c1' }, media: [] }));
-    const read = await readCourseFile(new Blob([(await old.generateAsync({ type: 'uint8array' })) as Uint8Array<ArrayBuffer>]));
-    expect(read.manifest.format).toBe(OLD_COURSE_FILE_FORMAT);
+  it('reads course files made under the earlier names (Scoob, SCOmposer)', async () => {
+    expect(OLD_COURSE_FILE_FORMATS).toEqual(['scoob-course', 'scomposer-course']);
+    for (const format of OLD_COURSE_FILE_FORMATS) {
+      const old = new JSZip();
+      old.file('course.json', JSON.stringify({ format, version: 1, course: { id: 'c1' }, media: [] }));
+      const read = await readCourseFile(new Blob([(await old.generateAsync({ type: 'uint8array' })) as Uint8Array<ArrayBuffer>]));
+      expect(read.manifest.format).toBe(format);
+    }
   });
 });

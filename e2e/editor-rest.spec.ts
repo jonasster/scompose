@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockCatalog, newBlocksLesson, type Block } from '@scoob/schema';
+import { blockCatalog, newBlocksLesson, type Block } from '@scompose/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /** Pass 9: the course settings dialog, the scene form of the scenario editor, and the toolbar on blocks inside columns. */

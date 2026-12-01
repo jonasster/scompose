@@ -1,6 +1,6 @@
 {
-  "name": "@scoob/player",
-  "version": "0.3.0",
+  "name": "@scompose/player",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "src/index.ts",
@@ -14,12 +14,12 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@scoob/schema": "workspace:*",
-    "@scoob/scorm": "workspace:*",
+    "@scompose/schema": "workspace:*",
+    "@scompose/scorm": "workspace:*",
     "dompurify": "^3.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@scoob/fonts": "workspace:*"
+    "@scompose/fonts": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

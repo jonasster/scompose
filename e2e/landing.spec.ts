@@ -9,7 +9,7 @@ test('landing page for signed-out visitors, sign-in and deep links', async ({ pa
 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Blocks in. SCORM out.');
-  await expect(page).toHaveTitle(/Scoob/);
+  await expect(page).toHaveTitle(/Scompose/);
   // Every screenshot loads and has a text alternative.
   for (const img of await page.locator('.lp img').all()) {
     await img.scrollIntoViewIfNeeded();
@@ -36,7 +36,7 @@ test('landing page for signed-out visitors, sign-in and deep links', async ({ pa
   // The header link goes to the sign-in form, which links back.
   await page.getByRole('banner').getByRole('link', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await page.getByRole('link', { name: 'About Scoob' }).click();
+  await page.getByRole('link', { name: 'About Scompose' }).click();
   await expect(page).toHaveURL(/\/$/);
 
   // Signing in from /login lands on the course list.

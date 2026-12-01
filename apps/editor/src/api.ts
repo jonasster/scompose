@@ -1,4 +1,4 @@
-import type { Block, BlocksLesson, BrandLock, Course, OrgBrand, StyleId } from '@scoob/schema';
+import type { Block, BlocksLesson, BrandLock, Course, OrgBrand, StyleId } from '@scompose/schema';
 
 /**
  * A random id for this page load, sent with every request. The server uses it to keep the edit lock to one tab,
@@ -65,7 +65,7 @@ export type CourseRole = 'owner' | 'editor' | 'viewer';
 export const api = {
   me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
   /** public facts for the landing page */
-  site: () => request<{ sourceUrl: string | null; brand?: OrgBrand }>('GET', '/api/site'),
+  site: () => request<{ sourceUrl: string | null; hubUrl?: string | null; brand?: OrgBrand }>('GET', '/api/site'),
   login: (email: string, password: string) => request<{ user: User }>('POST', '/api/auth/login', { email, password }),
   logout: () => request('POST', '/api/auth/logout'),
 

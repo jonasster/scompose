@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import type { BlockOf } from '@scoob/schema';
+import type { BlockOf } from '@scompose/schema';
 import { lineField, richField, safeHtml, showField, usePlayerEnv } from '../context';
 import { IconArrowLeft, IconArrowRight } from '../Icons';
 import { fmt } from '../labels';

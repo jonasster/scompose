@@ -1,5 +1,5 @@
 import { drizzle } from 'drizzle-orm/d1';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scompose/schema';
 import { buildApp } from './app';
 import { ensureAdmin } from './auth';
 import { migrate } from './db';
@@ -72,9 +72,10 @@ const app = buildApp(async (c, next) => {
   c.set('db', drizzle(env.DB));
   c.set('storage', r2Storage(env.MEDIA));
   c.set('assets', assetsFrom(env));
-  // SOURCE_URL and BRAND are optional plain vars in wrangler.jsonc ("vars"), so they are not in the generated Env type.
-  const vars = env as Env & { SOURCE_URL?: string; BRAND?: string };
-  c.set('config', { ...runtimeConfig, sourceUrl: vars.SOURCE_URL, brand: workerBrand(vars.BRAND) });
+  // SOURCE_URL, HUB_URL, NOINDEX and BRAND are optional plain vars in wrangler.jsonc ("vars"), so they are not in the generated Env type.
+  // NOINDEX only reaches /api/* here: static assets bypass this code, so also add an X-Robots-Tag rule in the assets' _headers.
+  const vars = env as Env & { SOURCE_URL?: string; HUB_URL?: string; NOINDEX?: string; BRAND?: string };
+  c.set('config', { ...runtimeConfig, sourceUrl: vars.SOURCE_URL, hubUrl: vars.HUB_URL, noindex: vars.NOINDEX === 'true', brand: workerBrand(vars.BRAND) });
   await next();
 });
 

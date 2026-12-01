@@ -38,14 +38,14 @@ body:
   - type: input
     id: version
     attributes:
-      label: Scoob version or commit
-      placeholder: 0.3.0, or the commit you run
+      label: Scompose version or commit
+      placeholder: 0.4.0, or the commit you run
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Browser, LMS and how you run Scoob
+      label: Browser, LMS and how you run Scompose
       placeholder: Firefox 133, Moodle 4.5 with SCORM 1.2, Docker image
   - type: textarea
     id: extra

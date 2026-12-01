@@ -1,5 +1,5 @@
-import { CourseValidationError, mapMediaRefs, MEDIA_PREFIX, mediaIdOf, migrateCourse, type Course } from '@scoob/schema';
-import { CourseFileError, courseFileMediaPath, readCourseFile, zipEntryBlob } from '@scoob/scorm/course-file';
+import { CourseValidationError, mapMediaRefs, MEDIA_PREFIX, mediaIdOf, migrateCourse, type Course } from '@scompose/schema';
+import { CourseFileError, courseFileMediaPath, readCourseFile, zipEntryBlob } from '@scompose/scorm/course-file';
 import { api, ApiError } from './api';
 
 export type ImportProblem = 'not-a-zip' | 'not-a-course-file' | 'newer-version' | 'unsupported-compression' | 'invalid-course';

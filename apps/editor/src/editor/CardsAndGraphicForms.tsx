@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { newId, safeLinkUrl, type BlockOf } from '@scoob/schema';
+import { newId, safeLinkUrl, type BlockOf } from '@scompose/schema';
 import { resolveMedia } from '../api';
 import { useI18n } from '../i18n';
 import { A11ySection, ItemCard, ItemTools, move, Segmented, TextInput, VariantTiles } from './fields';

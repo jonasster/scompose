@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import JSZip from 'jszip';
-import { blockCatalog } from '@scoob/schema/catalog';
+import { blockCatalog } from '@scompose/schema/catalog';
 import { E2E_ADMIN } from '../playwright.config';
 
 /**

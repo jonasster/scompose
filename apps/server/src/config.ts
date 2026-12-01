@@ -21,6 +21,10 @@ export const config = {
   sessionDays: 14,
   /** Public repository shown on the landing page. Leave empty to hide the links. */
   sourceUrl: process.env.SOURCE_URL ?? '',
+  /** A site this copy belongs to, linked as "Part of Toodls" on the landing and sign-in pages. Leave empty to hide it. */
+  hubUrl: process.env.HUB_URL ?? '',
+  /** true asks search engines not to list this copy (an X-Robots-Tag header on every response). */
+  noindex: process.env.NOINDEX === 'true',
   /** JSON file with the organisation's brand colours (see brands/README.md); relative paths start at the repository root. Empty = the neutral default. */
   brandFile: process.env.BRAND_FILE ?? '',
   playerDist: path.join(repoRoot, 'packages/player/dist'),

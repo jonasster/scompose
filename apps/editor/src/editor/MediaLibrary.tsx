@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { collectMediaIds, type Course } from '@scoob/schema';
+import { collectMediaIds, type Course } from '@scompose/schema';
 import { api, type MediaItem, resolveMedia } from '../api';
 import { fmt, useI18n } from '../i18n';
 import { Modal } from '../Modal';

@@ -4,12 +4,12 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import type { Hono } from 'hono';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scompose/schema';
 import { buildApp } from './app';
 import { hashPassword } from './auth';
 import { users } from './db';
 import { openDb } from './db-node';
-import type { AppEnv } from './env';
+import type { AppEnv, RuntimeConfig } from './env';
 import { nodeDeps } from './node-deps';
 import { localStorage } from './storage-node';
 
@@ -248,10 +248,10 @@ describe('server', () => {
 
     const res = await inject({ method: 'GET', url: `/api/courses/${created.id}/course-file`, headers: { cookie } });
     expect(res.statusCode).toBe(200);
-    expect(res.headers['content-disposition']).toContain('til-flytning.scoob.zip');
+    expect(res.headers['content-disposition']).toContain('til-flytning.scompose.zip');
     const zip = await JSZip.loadAsync(res.rawPayload);
     const manifest = JSON.parse(await zip.file('course.json')!.async('string'));
-    expect(manifest).toMatchObject({ format: 'scoob-course', version: 1, course: { id: created.id, title: 'Til flytning' } });
+    expect(manifest).toMatchObject({ format: 'scompose-course', version: 1, course: { id: created.id, title: 'Til flytning' } });
     expect(manifest.media).toEqual([{ id: up.id, filename: 'pic.png', mime: 'image/png', ext: 'png', size: png.byteLength, alt: 'Briller' }]);
     expect(new Uint8Array(await zip.file(`media/${up.id}.png`)!.async('uint8array'))).toEqual(png);
     expect(Object.keys(zip.files).filter((f) => f.startsWith('media/'))).toHaveLength(1);
@@ -462,9 +462,21 @@ describe('server', () => {
 });
 
 describe('site info for the landing page', () => {
+  async function appWith(overrides: Partial<RuntimeConfig>) {
+    const db = await openDb(':memory:');
+    const deps = nodeDeps(db, localStorage(tmp), overrides);
+    return buildApp(async (c, next) => {
+      c.set('db', deps.db);
+      c.set('storage', deps.storage);
+      c.set('assets', deps.assets);
+      c.set('config', deps.config);
+      await next();
+    });
+  }
+
   async function siteWith(sourceUrl: string | undefined, brand?: OrgBrand) {
     const db = await openDb(':memory:');
-    const deps = nodeDeps(db, localStorage(tmp), { sourceUrl, ...(brand ? { brand } : {}) });
+    const deps = nodeDeps(db, localStorage(tmp), { sourceUrl, hubUrl: '', ...(brand ? { brand } : {}) });
     const site = buildApp(async (c, next) => {
       c.set('db', deps.db);
       c.set('storage', deps.storage);
@@ -477,7 +489,7 @@ describe('site info for the landing page', () => {
   }
 
   it('is public and hides the source link when none is set', async () => {
-    expect(await siteWith('')).toEqual({ status: 200, body: { sourceUrl: null, brand: DEFAULT_BRAND } });
+    expect(await siteWith('')).toEqual({ status: 200, body: { sourceUrl: null, hubUrl: null, brand: DEFAULT_BRAND } });
   });
 
   it('passes on the server’s brand', async () => {
@@ -486,11 +498,23 @@ describe('site info for the landing page', () => {
   });
 
   it('passes on an https link to the source code', async () => {
-    expect((await siteWith(' https://github.com/example/scoob ')).body.sourceUrl).toBe('https://github.com/example/scoob');
+    expect((await siteWith(' https://github.com/example/scompose ')).body.sourceUrl).toBe('https://github.com/example/scompose');
   });
 
   it('drops anything that is not an http(s) link', async () => {
     expect((await siteWith('javascript:alert(1)')).body.sourceUrl).toBeNull();
     expect((await siteWith('https://example.com/"><script>')).body.sourceUrl).toBeNull();
+  });
+
+  it('passes on the Toodls link, and drops one that is not http(s)', async () => {
+    const site = async (hubUrl: string) => (await (await appWith({ hubUrl })).request('/api/site')).json() as Promise<{ hubUrl: string | null }>;
+    expect((await site('https://toodls.dev/scompose/')).hubUrl).toBe('https://toodls.dev/scompose/');
+    expect((await site('javascript:alert(1)')).hubUrl).toBeNull();
+  });
+
+  it('asks search engines to stay away only when NOINDEX is on', async () => {
+    expect((await (await appWith({ noindex: true })).request('/api/site')).headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect((await (await appWith({ noindex: true })).request('/no-such-page')).headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect((await (await appWith({ noindex: false })).request('/api/site')).headers.get('X-Robots-Tag')).toBeNull();
   });
 });

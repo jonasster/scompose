@@ -1,4 +1,4 @@
-import type { OrgBrand } from '@scoob/schema';
+import type { OrgBrand } from '@scompose/schema';
 import type { Db } from './db';
 import type { StorageAdapter } from './storage';
 
@@ -26,6 +26,10 @@ export interface RuntimeConfig {
   maxUploadBytes: number;
   /** public link to the source code, shown on the landing page (SOURCE_URL); null hides the links */
   sourceUrl?: string | null;
+  /** the Toodls page this copy belongs to (HUB_URL); null hides the "Part of Toodls" link */
+  hubUrl?: string | null;
+  /** ask search engines not to list this copy (NOINDEX) */
+  noindex?: boolean;
   /** the organisation's brand colours (BRAND_FILE on Node, BRAND on Workers); the neutral default when missing */
   brand?: OrgBrand;
   /** verifies password hashes from before the move to PBKDF2 (Node only) */

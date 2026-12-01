@@ -18,7 +18,7 @@ import {
   type NodeProps,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { newId, newScene, removeScene, sceneExcerpt, type ScenarioScene } from '@scoob/schema';
+import { newId, newScene, removeScene, sceneExcerpt, type ScenarioScene } from '@scompose/schema';
 import { useI18n } from '../i18n';
 import { ItemCard, move, Segmented, Select, Stepper, TextArea, TextInput } from './fields';
 import { Menu } from './Menu';

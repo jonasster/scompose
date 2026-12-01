@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { BlockOf } from '@scoob/schema';
+import type { BlockOf } from '@scompose/schema';
 import { usePlayerEnv } from '../context';
-import { answerFeedback, gradeQuestion, isAnswered } from '@scoob/schema';
+import { answerFeedback, gradeQuestion, isAnswered } from '@scompose/schema';
 import { Feedback, QuestionView } from './QuestionView';
 
 export function KnowledgeCheckView({ block, onComplete }: { block: BlockOf<'knowledge-check'>; onComplete: () => void }) {

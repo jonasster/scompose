@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { safeLinkUrl, type BlockOf } from '@scoob/schema';
+import { safeLinkUrl, type BlockOf } from '@scompose/schema';
 import { usePlayerEnv } from '../context';
 import { IconArrowLeft, IconArrowRight, IconZoom } from '../Icons';
 import { fmt } from '../labels';

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_BRAND_LOCK, type BrandLock } from '@scoob/schema';
+import { DEFAULT_BRAND_LOCK, type BrandLock } from '@scompose/schema';
 import { api, type User } from '../api';
 import { useBrand } from '../brand';
 import { Checkbox } from '../editor/fields';

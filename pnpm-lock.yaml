@@ -14,7 +14,7 @@ importers:
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
-      '@scoob/schema':
+      '@scompose/schema':
         specifier: workspace:*
         version: link:packages/schema
       '@types/node':
@@ -38,16 +38,16 @@ importers:
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.1)(react@18.3.1)
-      '@scoob/fonts':
+      '@scompose/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@scoob/player':
+      '@scompose/player':
         specifier: workspace:*
         version: link:../../packages/player
-      '@scoob/schema':
+      '@scompose/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      '@scoob/scorm':
+      '@scompose/scorm':
         specifier: workspace:*
         version: link:../../packages/scorm
       '@tiptap/extension-link':
@@ -102,13 +102,13 @@ importers:
       '@node-rs/argon2':
         specifier: ^2.0.2
         version: 2.2.2
-      '@scoob/fonts':
+      '@scompose/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@scoob/schema':
+      '@scompose/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      '@scoob/scorm':
+      '@scompose/scorm':
         specifier: workspace:*
         version: link:../../packages/scorm
       better-sqlite3:
@@ -190,13 +190,13 @@ importers:
 
   packages/player:
     dependencies:
-      '@scoob/fonts':
+      '@scompose/fonts':
         specifier: workspace:*
         version: link:../fonts
-      '@scoob/schema':
+      '@scompose/schema':
         specifier: workspace:*
         version: link:../schema
-      '@scoob/scorm':
+      '@scompose/scorm':
         specifier: workspace:*
         version: link:../scorm
       dompurify:
@@ -224,7 +224,7 @@ importers:
 
   packages/schema:
     dependencies:
-      '@scoob/fonts':
+      '@scompose/fonts':
         specifier: workspace:*
         version: link:../fonts
       zod:
@@ -233,7 +233,7 @@ importers:
 
   packages/scorm:
     dependencies:
-      '@scoob/schema':
+      '@scompose/schema':
         specifier: workspace:*
         version: link:../schema
       client-zip:

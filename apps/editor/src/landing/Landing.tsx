@@ -72,12 +72,16 @@ export function Landing({ user }: { user: User | null }) {
   const logTl = useRef<gsap.core.Timeline | null>(null);
   const [motion, setMotion] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [hubUrl, setHubUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     api
       .site()
-      .then((s) => setSourceUrl(s.sourceUrl))
+      .then((s) => {
+        setSourceUrl(s.sourceUrl);
+        setHubUrl(s.hubUrl ?? null);
+      })
       .catch(() => setSourceUrl(null));
   }, []);
 
@@ -586,6 +590,7 @@ export function Landing({ user }: { user: User | null }) {
                   GitHub
                 </a>
               )}
+              {hubUrl && <a href={hubUrl}>{t.partOfToodls}</a>}
             </div>
           </div>
         </div>

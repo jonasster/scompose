@@ -1,8 +1,8 @@
 import { downloadZip } from 'client-zip';
 
 /**
- * A course file: one course and the media it uses, to move a course to another Scoob install
- * or keep a copy outside the server. Not a SCORM package; it can only be imported back into Scoob.
+ * A course file: one course and the media it uses, to move a course to another Scompose install
+ * or keep a copy outside the server. Not a SCORM package; it can only be imported back into Scompose.
  *
  *   course.json        the manifest below (the course document keeps its `media:<id>` refs)
  *   media/<id>.<ext>   one file per media item listed in the manifest
@@ -10,9 +10,9 @@ import { downloadZip } from 'client-zip';
  * Files are stored uncompressed, so the importer can slice them straight out of the zip; a zip
  * that was re-packed with deflate also reads (the browser inflates it).
  */
-export const COURSE_FILE_FORMAT = 'scoob-course';
-/** The format id written before the rename to Scoob; such files still import. */
-export const OLD_COURSE_FILE_FORMAT = 'scomposer-course';
+export const COURSE_FILE_FORMAT = 'scompose-course';
+/** Format ids written under earlier names (Scoob in 0.3.0, SCOmposer up to 0.2.0); such files still import. */
+export const OLD_COURSE_FILE_FORMATS = ['scoob-course', 'scomposer-course'] as const;
 export const COURSE_FILE_VERSION = 1;
 export const COURSE_FILE_MANIFEST = 'course.json';
 
@@ -26,7 +26,7 @@ export interface CourseFileMedia {
 }
 
 export interface CourseFileManifest {
-  format: typeof COURSE_FILE_FORMAT | typeof OLD_COURSE_FILE_FORMAT;
+  format: typeof COURSE_FILE_FORMAT | (typeof OLD_COURSE_FILE_FORMATS)[number];
   version: number;
   exportedAt: string;
   /** the course document as stored (validated and migrated again on import) */
@@ -57,7 +57,7 @@ export class CourseFileError extends Error {}
 /** Checks the manifest's shape; the course document itself is validated by `migrateCourse`. */
 export function parseCourseFileManifest(raw: unknown): CourseFileManifest {
   const m = raw as Partial<CourseFileManifest> | null;
-  if (!m || (m.format !== COURSE_FILE_FORMAT && m.format !== OLD_COURSE_FILE_FORMAT)) throw new CourseFileError('not-a-course-file');
+  if (!m || (m.format !== COURSE_FILE_FORMAT && !(OLD_COURSE_FILE_FORMATS as readonly string[]).includes(m.format ?? ''))) throw new CourseFileError('not-a-course-file');
   if (typeof m.version !== 'number' || m.version > COURSE_FILE_VERSION) throw new CourseFileError('newer-version');
   if (!m.course || typeof m.course !== 'object') throw new CourseFileError('not-a-course-file');
   const media = Array.isArray(m.media) ? m.media : [];

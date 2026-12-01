@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { findBlock, type Course } from '@scoob/schema';
-import { createLocalRuntime } from '@scoob/scorm';
-import { Player } from '@scoob/player';
+import { findBlock, type Course } from '@scompose/schema';
+import { createLocalRuntime } from '@scompose/scorm';
+import { Player } from '@scompose/player';
 import { api, type CourseComment } from '../api';
 import { CommentThreads, commentTarget } from '../editor/Collab';
 import { fmt, useI18n } from '../i18n';

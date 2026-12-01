@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t scoob:ci .
+      - run: docker build -t scompose:ci .
 
   e2e:
     runs-on: ubuntu-latest

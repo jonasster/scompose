@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { blockCatalog, newBlocksLesson } from '@scoob/schema';
+import { blockCatalog, newBlocksLesson } from '@scompose/schema';
 import { E2E_ADMIN } from '../playwright.config';
 
 /** The editor's form controls (fields.tsx): what they are to a screen reader and the keyboard, and that they change the block. */
@@ -127,7 +127,7 @@ test('block picker: search, arrow keys, recently used and the Columns step', asy
   lesson.blocks = [make('paragraph')];
   doc.outline = [lesson];
   expect((await page.request.put(`/api/courses/${id}`, { data: { revision, doc } })).ok()).toBe(true);
-  await page.evaluate(() => localStorage.removeItem('scoob.recentBlocks')).catch(() => undefined);
+  await page.evaluate(() => localStorage.removeItem('scompose.recentBlocks')).catch(() => undefined);
 
   await page.goto(`/courses/${id}`);
   const menu = page.locator('.insert-menu');

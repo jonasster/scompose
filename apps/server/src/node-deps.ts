@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { readFontFile } from '@scoob/fonts/node';
-import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scoob/schema';
+import { readFontFile } from '@scompose/fonts/node';
+import { DEFAULT_BRAND, parseBrand, type OrgBrand } from '@scompose/schema';
 import { config, repoRoot, UPLOAD_LIMITS } from './config';
 import type { Db } from './db';
 import type { Deps, PackageAssets, RuntimeConfig } from './env';
@@ -53,6 +53,8 @@ export const nodeRuntimeConfig = (overrides: Partial<RuntimeConfig> = {}): Runti
   allowedOrigins: config.allowedOrigins,
   sessionDays: config.sessionDays,
   sourceUrl: config.sourceUrl,
+  hubUrl: config.hubUrl,
+  noindex: config.noindex,
   brand: nodeBrand(),
   ...UPLOAD_LIMITS,
   verifyLegacyPassword: verifyArgon2,

@@ -1,5 +1,5 @@
 import { downloadZip } from 'client-zip';
-import { type Course, mapMediaRefs, mediaIdOf, type ScormVersion } from '@scoob/schema';
+import { type Course, mapMediaRefs, mediaIdOf, type ScormVersion } from '@scompose/schema';
 import { buildManifest, escapeXml } from './manifest';
 
 export interface PackageMedia {

@@ -1,5 +1,5 @@
-import { blanksOf, gradeQuestion, hotspotHit, questionText, type Question } from '@scoob/schema';
-import type { InteractionRecord } from '@scoob/scorm';
+import { blanksOf, gradeQuestion, hotspotHit, questionText, type Question } from '@scompose/schema';
+import type { InteractionRecord } from '@scompose/scorm';
 
 /** a, b, … z, then a1, b1 … so tokens stay short and valid in SCORM 1.2 patterns. */
 const letter = (i: number) => String.fromCharCode(97 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26)) : '');

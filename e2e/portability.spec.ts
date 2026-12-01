@@ -39,7 +39,7 @@ test('a downloaded course file imports again as a new course with its files', as
 
   const card = page.locator('.course-card', { hasText: 'Moving house' });
   const [download] = await Promise.all([page.waitForEvent('download'), card.getByRole('link', { name: 'Download course file' }).click()]);
-  expect(download.suggestedFilename()).toBe('moving-house.scoob.zip');
+  expect(download.suggestedFilename()).toBe('moving-house.scompose.zip');
   const file = info.outputPath(download.suggestedFilename());
   await download.saveAs(file);
   expect(fs.statSync(file).size).toBeGreaterThan(media.size);

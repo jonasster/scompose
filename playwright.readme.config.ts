@@ -28,7 +28,7 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   webServer: {
-    command: 'node e2e/reset-data.mjs docs/readme/.data && pnpm --filter @scoob/server exec tsx src/index.ts',
+    command: 'node e2e/reset-data.mjs docs/readme/.data && pnpm --filter @scompose/server exec tsx src/index.ts',
     url: `http://127.0.0.1:${README_PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 60_000,

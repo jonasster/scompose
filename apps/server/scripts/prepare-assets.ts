@@ -5,8 +5,8 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { allFontFiles } from '@scoob/fonts';
-import { fontPath } from '@scoob/fonts/node';
+import { allFontFiles } from '@scompose/fonts';
+import { fontPath } from '@scompose/fonts/node';
 import { config } from '../src/config';
 
 const out = path.join(config.editorDist, '_pkg');
