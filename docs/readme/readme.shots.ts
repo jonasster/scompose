@@ -7,6 +7,8 @@ import { README_ADMIN } from '../../playwright.readme.config';
 /**
  * Captures the README images from the real app: `pnpm readme:images`.
  * The demo course and its pictures are in docs/readme/fixture; the images go to docs/images.
+ * The banner (docs/images/banner.png) isn't captured here: it's the shared Toodls README header,
+ * rendered by scripts/readme-banners.mjs in the toodls.dev repository.
  */
 const here = path.resolve('docs/readme'); // Playwright runs from the repository root
 const fixtureDir = path.join(here, 'fixture');
@@ -74,17 +76,6 @@ test('README images', async ({ page, browser }) => {
   await page.screenshot({ path: path.join(outDir, 'editor.jpg'), type: 'jpeg', quality: 85 });
 
 
-  // The banner, drawn in the landing page's brand (its fonts and colours are loaded on /about).
-  await page.setViewportSize({ width: 1280, height: 400 });
-  await page.goto('/about');
-  await expect(page.locator('.lp')).toBeVisible();
-  await page.evaluate((html) => {
-    document.body.innerHTML = html;
-    document.body.style.margin = '0';
-  }, BANNER);
-  await settle(page);
-  await page.locator('#banner').screenshot({ path: path.join(outDir, 'banner.png') });
-
   // The landing page's pictures of the editor (apps/editor/public/landing): 1440 × 900 at 2×, as WebP.
   // Last, once the first page has left the editor and released its edit lock (or this one would open read-only).
   // Playwright writes PNG, so the page's own canvas encodes each one as WebP.
@@ -129,49 +120,3 @@ test('README images', async ({ page, browser }) => {
   await saveWebp(await w.locator('dialog[open]').screenshot(), 'export.webp');
   await wide.close();
 });
-
-const chip = (label: string, color: string, x: number, y: number, rot: number) =>
-  `<span class="k-chip k-c-${color}" style="position:absolute;left:${x}px;top:${y}px;rotate:${rot}deg;font-size:21px">${label}</span>`;
-
-/** The Scompose mark (the editor's public/mark.svg), inlined so the banner page needs no server. */
-const MARK = `data:image/svg+xml;base64,${fs.readFileSync(path.join(here, '../../apps/editor/public/mark.svg')).toString('base64')}`;
-
-const BANNER = `
-<div id="banner" class="k" style="position:relative;width:1280px;height:400px;overflow:hidden;background:#14121f;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.6px);background-size:26px 26px;">
-  <div style="position:absolute;left:72px;top:58px;width:640px">
-    <div style="display:flex;align-items:center;gap:20px">
-      <img src="${MARK}" width="147" height="78" alt="">
-      <span style="font-family:var(--k-display);font-weight:900;font-size:96px;line-height:1;letter-spacing:-.015em;color:#f5f5f0">Scompose</span>
-    </div>
-    <div style="margin-top:26px;font-family:var(--k-display);font-weight:900;font-size:54px;line-height:1;color:#f5f5f0">
-      Blocks in. <span style="color:#ff5a36">SCORM out.</span>
-    </div>
-    <div style="margin-top:20px;font-family:var(--k-body);font-size:22px;color:#bdb9cf">Self-hosted authoring for interactive e-learning</div>
-    <div style="margin-top:24px;display:flex;gap:10px;font-family:var(--k-body);font-weight:600;font-size:16px;color:#f5f5f0">
-      ${['SCORM 1.2 + 2004', 'Built for Moodle', 'Danish + English', 'MIT'].map((t) => `<span style="padding:5px 13px;border:2px solid rgba(245,245,240,.35);border-radius:99px">${t}</span>`).join('')}
-    </div>
-  </div>
-
-  <div style="position:absolute;left:820px;top:96px;width:330px;height:250px;rotate:-4deg;background:#fff;border:2.5px solid #14121f;border-radius:18px;box-shadow:0 10px 0 #ff5a36;padding:16px">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
-      <i style="width:10px;height:10px;border-radius:50%;background:#ff5a36;box-shadow:16px 0 0 #ffc93c,32px 0 0 #3ddbb0;margin-right:36px"></i>
-      <b style="font-family:var(--k-display);font-size:17px;color:#14121f">Lab safety basics</b>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:38px 52px 52px;gap:10px">
-      <div style="grid-column:1/3;border:2px solid #14121f;border-radius:10px;box-shadow:0 4px 0 #14121f;display:flex;align-items:center;padding:0 12px;font-family:var(--k-display);font-weight:900;font-size:22px;color:#14121f">Aa</div>
-      <div style="background:#3ddbb0;border:2px solid #14121f;border-radius:10px;box-shadow:0 4px 0 #14121f"></div>
-      <div style="grid-row:2/4;grid-column:2;background:#ff5a36;border:2px solid #14121f;border-radius:10px;box-shadow:0 4px 0 #14121f"></div>
-      <div style="background:#2b4bff;border:2px solid #14121f;border-radius:10px;box-shadow:0 4px 0 #14121f"></div>
-    </div>
-  </div>
-  <div style="position:absolute;left:1100px;top:262px;width:120px;height:96px;rotate:7deg;background:#ffc93c;border:2.5px solid #14121f;border-radius:12px;box-shadow:0 7px 0 #14121f;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-family:var(--k-display);font-weight:900;font-size:24px;color:#14121f">
-    <i style="position:absolute;left:44%;top:-2px;bottom:36%;width:14%;background:#ff5a36;border-inline:2.5px solid #14121f"></i>.zip
-  </div>
-  <div style="position:absolute;left:1040px;top:44px;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;rotate:5deg;background:#3ddbb0;border:2.5px solid #14121f;border-radius:99px;box-shadow:0 4px 0 #14121f;font-family:var(--k-display);font-weight:700;font-size:19px;color:#14121f">
-    <svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#14121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Completed 92 %
-  </div>
-  ${chip('Flashcards', 'cobalt', 742, 40, -9)}
-  ${chip('Quiz', 'sun', 760, 318, 6)}
-  ${chip('Scenario', 'tomato', 918, 352, -3)}
-</div>`;

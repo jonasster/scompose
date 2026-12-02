@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Scompose. Blocks in. SCORM out. Self-hosted authoring for interactive e-learning." width="100%">
+  <img src="docs/images/banner.png" alt="Scompose, part of Toodls. Blocks in. SCORM out. Self-hosted authoring for interactive e-learning: SCORM 1.2 and 2004, tested in Moodle, runs on Docker, Node or Cloudflare Workers, MIT licence. Moodle gets a SCORM activity (course.zip)." width="100%">
 </p>
 
 <p align="center">
@@ -100,7 +100,7 @@ Open http://localhost:5173. If `ADMIN_PASSWORD` is empty, a random password is p
 pnpm test         # unit and API tests
 pnpm typecheck
 pnpm e2e          # end-to-end tests in a browser (see e2e/README.md)
-pnpm readme:images  # recaptures the README banner and screenshots into docs/images
+pnpm readme:images  # recaptures the README screenshots into docs/images
 ```
 
 ## Make it yours

@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * README images (the banner, the editor, every course style and the phone view) and the landing page's pictures
+ * README images (the editor, every course style and the phone view) and the landing page's pictures
  * of the editor (apps/editor/public/landing), captured from the real
  * app with the demo course in docs/readme/fixture. Run with `pnpm readme:images` (builds first); the
  * images land in docs/images/.
